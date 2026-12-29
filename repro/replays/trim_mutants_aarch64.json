@@ -1,0 +1,309 @@
+{
+ "package": "agent-memory-bounds-and-certified-expert-trimming-trim",
+ "part": "mutants",
+ "isa": "aarch64",
+ "tar_sha256": "327ea39074b9c1a8049d04b36932e4b8a0ef5a29a4436d88e462619cccb6baff",
+ "verdict": "PASS",
+ "complete": true,
+ "steps": {
+  "build": {
+   "rc": 0,
+   "wall_s": 11.55
+  }
+ },
+ "digest_of": {
+  "mutants": [
+   [
+    "capacity: one setting fewer than worlds is enough",
+    "Worlds.lean",
+    3
+   ],
+   [
+    "counting: a wrong answer can have one value fewer",
+    "Worlds.lean",
+    2
+   ],
+   [
+    "counting: one model more than is counted",
+    "Worlds.lean",
+    5
+   ],
+   [
+    "without a tool the facts are free",
+    "Agent.lean",
+    2
+   ],
+   [
+    "with a tool the skills are free",
+    "Agent.lean",
+    2
+   ],
+   [
+    "conservation: settings and transcripts add up",
+    "Agent.lean",
+    2
+   ],
+   [
+    "knowing which facts are kept costs as much as keeping all",
+    "Agent.lean",
+    2
+   ],
+   [
+    "capacity of a block understated by one bit",
+    "Storage.lean",
+    1
+   ],
+   [
+    "router: place k counts as chosen",
+    "Route.lean",
+    3
+   ],
+   [
+    "router: a cut expert may be the last chosen one",
+    "Route.lean",
+    2
+   ],
+   [
+    "router: ties go to neither expert",
+    "Route.lean",
+    1
+   ],
+   [
+    "network: the last layer is not checked",
+    "Network.lean",
+    2
+   ],
+   [
+    "network: the touched position itself is claimed",
+    "Network.lean",
+    1
+   ],
+   [
+    "margin: error of only one of the two scores",
+    "Margin.lean",
+    2
+   ],
+   [
+    "mass: rerouting costs no more than dropping",
+    "Mass.lean",
+    1
+   ],
+   [
+    "mass: the other weights may shrink",
+    "Mass.lean",
+    1
+   ],
+   [
+    "dense: error of only one of the two logits",
+    "Dense.lean",
+    1
+   ],
+   [
+    "dense: distance of the activations left out",
+    "Dense.lean",
+    1
+   ],
+   [
+    "floor: the part outside the span is left out",
+    "Entangle.lean",
+    2
+   ],
+   [
+    "rigidity: one direction is not spanned",
+    "Entangle.lean",
+    1
+   ],
+   [
+    "checker: the same expert may be named twice",
+    "Cert.lean",
+    1
+   ],
+   [
+    "checker: slack ignored",
+    "Cert.lean",
+    1
+   ],
+   [
+    "checker: slack for one of the two scores",
+    "Cert.lean",
+    2
+   ],
+   [
+    "checker: number of the expert not limited",
+    "Cert.lean",
+    1
+   ],
+   [
+    "example: the factor of rerouting is 3",
+    "Sharp.lean",
+    1
+   ],
+   [
+    "example: a cut expert can leave the softmax",
+    "Sharp.lean",
+    1
+   ]
+  ]
+ },
+ "files": 24,
+ "mutants": [
+  {
+   "mutant": "capacity: one setting fewer than worlds is enough",
+   "rejected_in": "Worlds.lean",
+   "errors": 3,
+   "wall_s": 0.77
+  },
+  {
+   "mutant": "counting: a wrong answer can have one value fewer",
+   "rejected_in": "Worlds.lean",
+   "errors": 2,
+   "wall_s": 0.77
+  },
+  {
+   "mutant": "counting: one model more than is counted",
+   "rejected_in": "Worlds.lean",
+   "errors": 5,
+   "wall_s": 0.77
+  },
+  {
+   "mutant": "without a tool the facts are free",
+   "rejected_in": "Agent.lean",
+   "errors": 2,
+   "wall_s": 0.97
+  },
+  {
+   "mutant": "with a tool the skills are free",
+   "rejected_in": "Agent.lean",
+   "errors": 2,
+   "wall_s": 0.97
+  },
+  {
+   "mutant": "conservation: settings and transcripts add up",
+   "rejected_in": "Agent.lean",
+   "errors": 2,
+   "wall_s": 0.97
+  },
+  {
+   "mutant": "knowing which facts are kept costs as much as keeping all",
+   "rejected_in": "Agent.lean",
+   "errors": 2,
+   "wall_s": 0.97
+  },
+  {
+   "mutant": "capacity of a block understated by one bit",
+   "rejected_in": "Storage.lean",
+   "errors": 1,
+   "wall_s": 0.77
+  },
+  {
+   "mutant": "router: place k counts as chosen",
+   "rejected_in": "Route.lean",
+   "errors": 3,
+   "wall_s": 0.47
+  },
+  {
+   "mutant": "router: a cut expert may be the last chosen one",
+   "rejected_in": "Route.lean",
+   "errors": 2,
+   "wall_s": 0.47
+  },
+  {
+   "mutant": "router: ties go to neither expert",
+   "rejected_in": "Route.lean",
+   "errors": 1,
+   "wall_s": 0.63
+  },
+  {
+   "mutant": "network: the last layer is not checked",
+   "rejected_in": "Network.lean",
+   "errors": 2,
+   "wall_s": 0.57
+  },
+  {
+   "mutant": "network: the touched position itself is claimed",
+   "rejected_in": "Network.lean",
+   "errors": 1,
+   "wall_s": 0.57
+  },
+  {
+   "mutant": "margin: error of only one of the two scores",
+   "rejected_in": "Margin.lean",
+   "errors": 2,
+   "wall_s": 0.47
+  },
+  {
+   "mutant": "mass: rerouting costs no more than dropping",
+   "rejected_in": "Mass.lean",
+   "errors": 1,
+   "wall_s": 0.67
+  },
+  {
+   "mutant": "mass: the other weights may shrink",
+   "rejected_in": "Mass.lean",
+   "errors": 1,
+   "wall_s": 0.8
+  },
+  {
+   "mutant": "dense: error of only one of the two logits",
+   "rejected_in": "Dense.lean",
+   "errors": 1,
+   "wall_s": 0.57
+  },
+  {
+   "mutant": "dense: distance of the activations left out",
+   "rejected_in": "Dense.lean",
+   "errors": 1,
+   "wall_s": 0.67
+  },
+  {
+   "mutant": "floor: the part outside the span is left out",
+   "rejected_in": "Entangle.lean",
+   "errors": 2,
+   "wall_s": 0.47
+  },
+  {
+   "mutant": "rigidity: one direction is not spanned",
+   "rejected_in": "Entangle.lean",
+   "errors": 1,
+   "wall_s": 0.47
+  },
+  {
+   "mutant": "checker: the same expert may be named twice",
+   "rejected_in": "Cert.lean",
+   "errors": 1,
+   "wall_s": 1.17
+  },
+  {
+   "mutant": "checker: slack ignored",
+   "rejected_in": "Cert.lean",
+   "errors": 1,
+   "wall_s": 1.27
+  },
+  {
+   "mutant": "checker: slack for one of the two scores",
+   "rejected_in": "Cert.lean",
+   "errors": 2,
+   "wall_s": 1.27
+  },
+  {
+   "mutant": "checker: number of the expert not limited",
+   "rejected_in": "Cert.lean",
+   "errors": 1,
+   "wall_s": 1.16
+  },
+  {
+   "mutant": "example: the factor of rerouting is 3",
+   "rejected_in": "Sharp.lean",
+   "errors": 1,
+   "wall_s": 0.57
+  },
+  {
+   "mutant": "example: a cut expert can leave the softmax",
+   "rejected_in": "Sharp.lean",
+   "errors": 1,
+   "wall_s": 0.57
+  }
+ ],
+ "cross_isa_digest": "a63e1af78ea2fd61f60baf7bf5c9160f8fd183bb8bee124edff0657b3ce4bfa2",
+ "wall_s": 35.8
+}

@@ -1,0 +1,108 @@
+{
+ "package": "agent-memory-bounds-and-certified-expert-trimming-probe",
+ "isa": "aarch64",
+ "tar_sha256": "a74465c6680083dbe083193fa43251eed0657052cdc6c1f40ec71ef53818ba58",
+ "verdict": "PASS",
+ "complete": true,
+ "cross_isa_digest": "6a173dac9559ee9d625815a4db1c860f1f8536b78d5168d92672a1e800e6c7e2",
+ "digests": {
+  "engine": "b08fc27c8d5f7baa",
+  "cuts.glimmer": "c15ad6390f5db56373c0bd997dcdcd1622cd59f2efa5cbc024dc6dae12037792",
+  "cuts.olmoe": "f61971bb225562a0ce15aa9d084804db66afcb8ad0bbe7c8b45e466a62ea5795",
+  "cuts.qwen35": "5f8ed28ad2be38a67cb96a607e3e5e2675dfc17e31e399a6c976ad8e4ca6012b",
+  "cuts.qwen4": "e534c0e2a94ebf936a6e8ef1f1b16a4355934b43c71caf9b49964029e44c1ca8",
+  "results": "17ff5bd0d19f2986af5bd46fe2bf1a4f2479f39f8c71d7265f4055974a914749",
+  "sessions": "5e510c142eee2a57d3cbc05a361fc4c2a11f495605c9948cd795222a860c690f",
+  "cert.OlmoeOwn.lean": "9295e0410c866040476d1087bb55a21d9e05a89735c4bc5cfbca5c89f9cf0b76",
+  "cert.Qwen4Own.lean": "c9f97aa08e5cfdac9ea4321e6bf2f249b93e91dcbd23a72b5561cac6bcd1c0a8",
+  "cert.Qwen4Agent.lean": "26d8a2a0c9f492bc2a55c74480cac0a863c6c699406553727ed54384b336d0aa",
+  "router": "ce0a1495724651584066dcc4fe3d578f7ffd7dad897fd122ae9c7f79d8c47b4a",
+  "engine_error": [
+   33,
+   0
+  ]
+ },
+ "checks": [
+  {
+   "name": "every file has its listed hash",
+   "ok": true,
+   "seen": "264"
+  },
+  {
+   "name": "engine: compiles without a warning",
+   "ok": true,
+   "seen": ""
+  },
+  {
+   "name": "engine: self-test passes with the pinned digest",
+   "ok": true,
+   "seen": "b08fc27c8d5f7baa"
+  },
+  {
+   "name": "cuts of glimmer come out the same",
+   "ok": true,
+   "seen": "trivia-1,trivia-3,trivia-10,random-10"
+  },
+  {
+   "name": "cuts of olmoe come out the same",
+   "ok": true,
+   "seen": "trivia-0.3,trivia-1,trivia-3,trivia-10,trivia-20,skill-10,idle-10,idle-20,idle-40,random-10,random-10-2,random-10-3,random-20,oracle-10"
+  },
+  {
+   "name": "cuts of qwen35 come out the same",
+   "ok": true,
+   "seen": "trivia-0.3,trivia-1,trivia-3,trivia-10,trivia-20,skill-10,idle-10,idle-20,idle-40,random-10,random-10-2,random-10-3,random-20,oracle-10"
+  },
+  {
+   "name": "cuts of qwen4 come out the same",
+   "ok": true,
+   "seen": "trivia-1,trivia-3,trivia-10,skill-10,idle-40,idle-60,random-10,agent"
+  },
+  {
+   "name": "results and tables come out the same",
+   "ok": true,
+   "seen": "long to these texts b59f5cf8c31f3265\n    10 s  ok  the token ids belong to these texts b59f5cf8c31f3265\n    14 s  ok  the token ids belong to these texts b59f5cf8c31f3265\nresults and tables reproduced"
+  },
+  {
+   "name": "recorded agent sessions give the same table",
+   "ok": true,
+   "seen": "sessions reproduced"
+  },
+  {
+   "name": "certificates in OlmoeOwn.lean",
+   "ok": true,
+   "seen": "{'texts': 2, 'layers_times_positions': 3680, 'faults': 0, 'smallest_gap': 0.01595371961593628, 'slack': 0.013671875}"
+  },
+  {
+   "name": "certificates in Qwen4Own.lean",
+   "ok": true,
+   "seen": "{'texts': 2, 'layers_times_positions': 8360, 'faults': 0, 'smallest_gap': 0.04694318771362305, 'slack': 0.044921875}"
+  },
+  {
+   "name": "certificates in Qwen4Agent.lean",
+   "ok": true,
+   "seen": "{'texts': 1, 'layers_times_positions': 4080, 'faults': 0, 'smallest_gap': 0.06417083740234375, 'slack': 0.044921875}"
+  },
+  {
+   "name": "ties and weights of a router in BF16",
+   "ok": true,
+   "seen": "{\"texts\": [3, 1723], \"ties\": {\"tokens\": 209, \"choices\": 8360, \"level_in_binary32\": 0, \"level_in_BF16\": 2673, \"tokens_with_a_tie_in_BF16\": 209, \"by_layer_in_BF16\": [81, 62, 81, 66, 65, 69, 48, 56, 77, 70, 58, 74, 73, 81, 56, 64, 74, 58, 58, 72, 59, 64, 64, 76, 62, 64, 68, 47, 50, 68, 66, 62, 73, 67, "
+  },
+  {
+   "name": "recount: the error in an earlier engine touched 33 look-ups of the first pass and nothing else",
+   "ok": true,
+   "seen": "(33, 0)"
+  },
+  {
+   "name": "control: other use of the units in one layer, other cuts",
+   "ok": true,
+   "seen": ""
+  },
+  {
+   "name": "control: one other first choice, other results",
+   "ok": true,
+   "seen": "31f3265\n    14 s  ok  the token ids belong to these texts b59f5cf8c31f3265\nresults and tables DIFFER"
+  }
+ ],
+ "wall_s": 84.7
+}

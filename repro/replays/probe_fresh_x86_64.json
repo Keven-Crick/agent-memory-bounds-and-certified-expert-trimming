@@ -1,0 +1,25 @@
+{
+ "package": "agent-memory-bounds-and-certified-expert-trimming-probe",
+ "part": "fresh",
+ "isa": "x86_64",
+ "tar_sha256": "a3462c874cdb6a734d30d04087c772e42ec2fb7ce9ce7a238a9ef9a140f6701a",
+ "verdict": "PASS",
+ "complete": true,
+ "steps": {
+  "build": {
+   "rc": 0,
+   "wall_s": 113.46
+  },
+  "leanchecker --fresh": {
+   "rc": 0,
+   "wall_s": 129.63
+  }
+ },
+ "digest_of": {
+  "fresh": "MsrProbe",
+  "init": "b169f478e14243e0acc14d96a55f381b4b7627a1ee1d30266666311c75602c5c"
+ },
+ "files": 28,
+ "cross_isa_digest": "dcc6b9ee354483494ac5194155510603e6d51ed22d5a767672154424103c7985",
+ "wall_s": 244.9
+}

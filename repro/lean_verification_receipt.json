@@ -1,0 +1,257 @@
+{
+ "what": "Unified Dual-ISA Lean 4.37.0 verification receipt for both zero-dependency pure-Init packages: lean/trim (MsrTrim, 17 library modules, 170 public audited theorems) and lean/probe (MsrProbe, 21 library modules, 178 public audited theorems, including regenerated MsrProbe/Qwen4Use.lean with 0/10,240 diffs vs. final recorded/base_qwen4.npz). Deduplicating the 109 cross-package verbatim module duplicates (68 CertEdit.* + 41 MsrTrim.*) yields 239 distinct public audited theorems across 28 distinct library modules: 68 verbatim imported CertEdit.* theorems from the published companion release (10.5281/zenodo.25734298 / Concept 25734297) plus 171 genuinely new theorems (102 MsrTrim + 57 MsrProbe theory/checker + 12 MsrProbe kernel-evaluated model data theorems). Both MsrTrim and the regenerated MsrProbe package settled Dual-ISA PASS (x86_64 and aarch64) across leanchecker --fresh, independent Rust kernel nanoda (5,461 declarations for MsrTrim; 5,747 declarations for regenerated MsrProbe, digest f8d54768a0e3713aee6775b3209579c1428ec04f5e7445c1709c5029ec4eadeb), and all 59/59 localized semantic mutants (26 MsrTrim + 33 MsrProbe, digest 82f6d9b9adbc327fbf024771aad29e58142542c20a12080756e75ac2a6c61b29; 0/33 mutants touch Qwen4Use.lean).",
+ "date": "2026-12-29",
+ "toolchain": "leanprover/lean4:v4.37.0",
+ "lean_version": "4.37.0",
+ "lean_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+ "init_sha256": "b169f478e14243e0acc14d96a55f381b4b7627a1ee1d30266666311c75602c5c",
+ "dependencies": [],
+ "disposition": "VERIFIED",
+ "verdict": "PASS",
+ "exit_code": 0,
+ "complete": true,
+ "leanchecker_mode": "lake env leanchecker -v --fresh Audit (regenerated MsrProbe and verify.py --with-lean); historical pre-regeneration Dual-ISA runs verified --fresh MsrTrim and --fresh MsrProbe",
+ "leanchecker_fresh_pass": true,
+ "leanchecker_fresh_isa": [
+  "x86_64",
+  "aarch64"
+ ],
+ "leanchecker_fresh_wall_s": {
+  "trim_x86_64": 120.49,
+  "trim_aarch64": 71.69,
+  "probe_v100_audit_x86_64": 67.5,
+  "probe_v100_audit_aarch64": 97.67,
+  "probe_historical_x86_64": 129.63,
+  "probe_historical_aarch64": 72.59
+ },
+ "total_theorems": 239,
+ "audited_count": 239,
+ "theorem_decomposition": {
+  "naive_sum_across_audit_files": 348,
+  "cross_package_duplicates": 109,
+  "cross_package_duplicate_breakdown": {
+   "certedit_verbatim_in_both": 68,
+   "msrtrim_verbatim_in_both": 41
+  },
+  "excess_over_genuinely_new": 177,
+  "distinct_public_audited": 239,
+  "distinct_library_modules": 28,
+  "imported_certedit": 68,
+  "imported_certedit_source_doi": "10.5281/zenodo.25734298",
+  "imported_certedit_concept_doi": "10.5281/zenodo.25734297",
+  "new_total": 171,
+  "new_msrtrim": 102,
+  "new_msrprobe_theory": 57,
+  "new_msrprobe_data": 12
+ },
+ "axioms_reported": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "nonstandard_axioms": [],
+ "forbidden_tokens_in_code": [],
+ "nanoda_dual_isa": {
+  "ran_on_both_isas": true,
+  "trim_declarations": 5461,
+  "trim_wall_s": {
+   "x86_64": 2.66,
+   "aarch64": 5.43
+  },
+  "probe_v100_declarations": 5747,
+  "probe_v100_wall_s": {
+   "x86_64": 14.89,
+   "aarch64": 19.07
+  },
+  "probe_historical_declarations": 5747,
+  "probe_historical_wall_s": {
+   "x86_64": 29.78,
+   "aarch64": 14.49
+  }
+ },
+ "scope": {
+  "covers": "lean/trim (MsrTrim): architecture-free agent storage lower bounds (Worlds, Agent, Storage), depth-independent causal prefix invariance from routing order alone (Route, Network), margin balls and attained mB/2mB drop/reroute bounds (Margin, Mass), signed last-layer dense top-1 certificates (Dense), linear-span entanglement floor (Entangle), 16-bit router certificate checker (Cert), and sharpness witnesses (Sharp). lean/probe (MsrProbe): ratio-ranking optimality and dual collateral floors (Choice), packed 32-token bit-arithmetic checker (Packed, Strip), BF16-rounding robustness at 46/1024 slack (Rounded), exact tie/renumbering/softmax-renormalization iff theorems and BF16 weight-drift witness (Ties), kernel-evaluated whole-text certificates for 88 texts (14 OLMoE + 14 Qwen4Own + 60 Qwen4Agent), and kernel-evaluated unit-share floors for OLMoE (1,024 units), Qwen4 (10,240 units), and Qwen3.5-2B (147,456 units).",
+  "does_not_cover": "Muse-Glimmer-1.5-30B's 39.21% half-trivia floor (1,038,336 neurons) is computed by exact-integer Python replay, NOT Lean kernel evaluation. Lean proves properties of abstract routers/networks given an expert order and layer step; fidelity of the C++20 engine is evidenced empirically by Dual-ISA bit-identity (5 matched full model-run twins + arithmetic self-test) and external implementation comparisons, not proved in Lean. OLMoE certificates use 14/1024 slack (not BF16-safe). Contradictory-source 40/40 lookup retention certifies context-override obedience, not conflict-free open-book reading retention."
+ },
+ "settled_dual_isa_runs": {
+  "trim_check": {
+   "cross_isa_digest": "fdf88d67b1dc2898f0bd4a04c812ce9ab64aa96291cb9ca07c0cc451937592e0",
+   "x86_64_equal_aarch64": true,
+   "x86_64_wall_s": 28.0,
+   "aarch64_wall_s": 59.5,
+   "nanoda_declarations": 5461,
+   "theorems": 170,
+   "modules": 17
+  },
+  "trim_mutants": {
+   "cross_isa_digest": "a63e1af78ea2fd61f60baf7bf5c9160f8fd183bb8bee124edff0657b3ce4bfa2",
+   "x86_64_equal_aarch64": true,
+   "x86_64_wall_s": 33.2,
+   "aarch64_wall_s": 35.8,
+   "mutants_refused": 26
+  },
+  "trim_fresh": {
+   "cross_isa_digest": "c59f962ba2cc10595df331502a6330bc9eb4eb376a006aee0802fe0faf250253",
+   "x86_64_equal_aarch64": true,
+   "x86_64_wall_s": 133.4,
+   "aarch64_wall_s": 83.8
+  },
+  "probe_v100_check_fresh": {
+   "cross_isa_digest": "f8d54768a0e3713aee6775b3209579c1428ec04f5e7445c1709c5029ec4eadeb",
+   "x86_64_equal_aarch64": true,
+   "x86_64_wall_s": 167.2,
+   "aarch64_wall_s": 238.6,
+   "fresh_target": "Audit",
+   "nanoda_declarations": 5747,
+   "theorems": 178,
+   "modules": 21,
+   "qwen4use_sha256": "79772300f5d11e760ece8202e9b06e8fd0bc65adb9905b715d70e0cea29e6ebc"
+  },
+  "probe_v100_mutants": {
+   "cross_isa_digest": "82f6d9b9adbc327fbf024771aad29e58142542c20a12080756e75ac2a6c61b29",
+   "x86_64_equal_aarch64": true,
+   "x86_64_wall_s": 150.8,
+   "aarch64_wall_s": 158.2,
+   "mutants_refused": 33,
+   "mutants_touching_qwen4use": 0
+  },
+  "probe_settled_check": {
+   "cross_isa_digest": "918a725410c576c19635a33cb7243d359046e38d10cd2c14a4fb19192dc04fca",
+   "x86_64_equal_aarch64": true,
+   "x86_64_wall_s": 222.0,
+   "aarch64_wall_s": 2293.4,
+   "nanoda_declarations": 5747,
+   "theorems": 178,
+   "modules": 21,
+   "note": "Settled prior to regenerating MsrProbe/Qwen4Use.lean from final post-prefix-fix base_qwen4.npz; all other 20 library modules are 100% byte-identical."
+  },
+  "probe_settled_mutants": {
+   "cross_isa_digest": "82f6d9b9adbc327fbf024771aad29e58142542c20a12080756e75ac2a6c61b29",
+   "x86_64_equal_aarch64": true,
+   "x86_64_wall_s": 204.4,
+   "aarch64_wall_s": 2299.1,
+   "mutants_refused": 33
+  },
+  "probe_settled_fresh": {
+   "cross_isa_digest": "dcc6b9ee354483494ac5194155510603e6d51ed22d5a767672154424103c7985",
+   "x86_64_equal_aarch64": true,
+   "x86_64_wall_s": 244.9,
+   "aarch64_wall_s": 640.4
+  },
+  "probe_settled_replay": {
+   "cross_isa_digest": "6a173dac9559ee9d625815a4db1c860f1f8536b78d5168d92672a1e800e6c7e2",
+   "x86_64_equal_aarch64": true,
+   "x86_64_wall_s": 143.0,
+   "aarch64_wall_s": 84.7
+  }
+ },
+ "replay_of_regenerated_probe": {
+  "status": "complete",
+  "missing": [],
+  "reason": "MsrProbe/Qwen4Use.lean regenerated via engine/tools/make_lean.py bank from final recorded/base_qwen4.npz (0/10,240 diffs; floor_4=1,462,332,502 [3.4048%], floor_2=4,200,206,417 [9.7794%]); all other 20 library modules in lean/probe are byte-identical to the historical Dual-ISA tree.",
+  "regenerated_file": "lean/probe/MsrProbe/Qwen4Use.lean",
+  "prior_settled_sha256": "d45899b80b18685ddb0917383fc00ea28ebaae746b0124b8532af42009637ba6",
+  "regenerated_sha256": "79772300f5d11e760ece8202e9b06e8fd0bc65adb9905b715d70e0cea29e6ebc",
+  "check_fresh_dual_isa_settled": true,
+  "check_fresh_fresh_target": "Audit",
+  "check_fresh_cross_isa_digest": "f8d54768a0e3713aee6775b3209579c1428ec04f5e7445c1709c5029ec4eadeb",
+  "check_fresh_x86_64_wall_s": 167.2,
+  "check_fresh_aarch64_wall_s": 238.6,
+  "check_fresh_nanoda_declarations": 5747,
+  "check_fresh_receipts": [
+   "replays/probe_v100_check_fresh_x86_64.json",
+   "replays/probe_v100_check_fresh_aarch64.json"
+  ],
+  "mutants_dual_isa_settled": true,
+  "mutants_cross_isa_digest": "82f6d9b9adbc327fbf024771aad29e58142542c20a12080756e75ac2a6c61b29",
+  "mutants_refused": 33,
+  "mutants_touching_qwen4use": 0,
+  "mutants_x86_64_wall_s": 150.8,
+  "mutants_aarch64_wall_s": 158.2,
+  "mutants_receipts": [
+   "replays/probe_v100_mutants_x86_64.json",
+   "replays/probe_v100_mutants_aarch64.json"
+  ]
+ },
+ "packages": {
+  "trim": {
+   "path": "lean/trim",
+   "library": "MsrTrim",
+   "library_modules": 17,
+   "public_theorems": 170,
+   "imported_certedit_theorems": 68,
+   "new_theorems": 102,
+   "nanoda_declarations": 5461,
+   "mutants_refused": 26,
+   "lean_files_modified_since_settled_dual_isa": 0,
+   "files_sha256": {
+    "Audit.lean": "a457cb1c3bd7267d4986a8aa35c3ea647c937885312c263c0cbea152c4b03f7c",
+    "CertEdit/Edit.lean": "3fd7016dd189d35a8104afd45a8413f13be58279cc11629e2e3961e7cbf2cbfb",
+    "CertEdit/Field.lean": "d6ebcbe2942d1a3cd412670734a70b0fe02f730bd68724d7497d8edb18172cad",
+    "CertEdit/Greedy.lean": "b747c9eb96062793d25d27003666e84fa359b58294593f6a77a41fbda1073d1f",
+    "CertEdit/Norm.lean": "593298ce61bb9f46328b295a588b3b5930ff78dcb6e5359e43dcdf0804ea787a",
+    "CertEdit/Sum.lean": "87c305ad7cd26d010a60b27714930e335da77757b0a4a6155b0563ed0d2735a2",
+    "CertEdit/Top1.lean": "da298f58aaa43818ad75edefe1090046aba2bd56f660c99af797869443497e16",
+    "MsrTrim/Agent.lean": "d088d88c83f86432f3c5b12f9e9042f6bc1ba3cd0e0f0e7a97b08426d78ceef1",
+    "MsrTrim/Cert.lean": "20080bbf2a95b2d6b946902a862091a6bf0da2549f1dd914b27f0f7b4e07dc40",
+    "MsrTrim/Dense.lean": "8300061464b8f4a4984ba6a7c59457637434d289087813bdf05ffe12bdb4dc3a",
+    "MsrTrim/Entangle.lean": "1ef73c03c49951844c4b373619e0adf1467a6a61fce250d319d1c17ec057649d",
+    "MsrTrim/Margin.lean": "988da6acf9c35cb7959e21e66ef359cbb7dab659c6a0572e9d8bd0c11c0c4d5b",
+    "MsrTrim/Mass.lean": "e588963826e4012bd5d52f6c9d5295cc842e3e386dfc8b8447558b300e4d8245",
+    "MsrTrim/Network.lean": "df93409f7e4ac287a516c51155230ad2e63ad1fc67a21b567e72b8c09551d201",
+    "MsrTrim/Route.lean": "9a7665570d137b9a3831d3df71758928bdba5e4deb7cdcb2bef5dec0bb94afe9",
+    "MsrTrim/Sharp.lean": "b334cdae3fd0e976bfcb56ff929f221577f0f5a7aa721ba2fd5b78f7dbb2191b",
+    "MsrTrim/Storage.lean": "5738bf6fd23c78199c8bc2d78079a926c32ead7631e5c404737553daa599544c",
+    "MsrTrim/Worlds.lean": "3c7994f47da6d404b31d7a8e28b0c76358ed87e1cb132a018df6d047f0301779",
+    "MsrTrim.lean": "2bd55166c5837a23e5bb0571a4613c64e8da6b7cdab423ca647880c78a50c838",
+    "lake-manifest.json": "4c1fb173208bae0b94dd5e59cf28f3d727afc53641255b3c35dfd84bc8f644cf",
+    "lakefile.toml": "eeb0b5af21b83a8e8824457cf961a206502142c1536171ae424ba4873975a313",
+    "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+   }
+  },
+  "probe": {
+   "path": "lean/probe",
+   "library": "MsrProbe",
+   "library_modules": 21,
+   "public_theorems": 178,
+   "imported_certedit_theorems": 68,
+   "shared_msrtrim_theorems": 41,
+   "new_probe_theory_theorems": 57,
+   "new_probe_data_theorems": 12,
+   "nanoda_declarations": 5747,
+   "mutants_refused": 33,
+   "lean_files_modified_since_settled_dual_isa": 1,
+   "modified_lean_files": [
+    "MsrProbe/Qwen4Use.lean"
+   ],
+   "files_sha256": {
+    "Audit.lean": "685bd5faa029533f25a0b5491a5742c4b2903b9ee2841a2c602686e85e323a02",
+    "CertEdit/Edit.lean": "3fd7016dd189d35a8104afd45a8413f13be58279cc11629e2e3961e7cbf2cbfb",
+    "CertEdit/Field.lean": "d6ebcbe2942d1a3cd412670734a70b0fe02f730bd68724d7497d8edb18172cad",
+    "CertEdit/Greedy.lean": "b747c9eb96062793d25d27003666e84fa359b58294593f6a77a41fbda1073d1f",
+    "CertEdit/Norm.lean": "593298ce61bb9f46328b295a588b3b5930ff78dcb6e5359e43dcdf0804ea787a",
+    "CertEdit/Sum.lean": "87c305ad7cd26d010a60b27714930e335da77757b0a4a6155b0563ed0d2735a2",
+    "CertEdit/Top1.lean": "da298f58aaa43818ad75edefe1090046aba2bd56f660c99af797869443497e16",
+    "MsrProbe/Choice.lean": "cda27abb8136ecd84dab8c823af99c8a3e04239cf8947d302a32aab312499147",
+    "MsrProbe/OlmoeOwn.lean": "ef5d29b0435b9f0148c364140cf8c27ae63f831e426052d80e76876352c7a780",
+    "MsrProbe/OlmoeUse.lean": "4e6964a6d40cfb2a5c211dc631b52333c5ad24797c76c072c245ea97e5e55a29",
+    "MsrProbe/Packed.lean": "ecff3595e83e7a8df66d886bb7624b043b26a7cd7bc5e9987f4cac2686277a63",
+    "MsrProbe/Qwen35Use.lean": "978764af3f8cef71d9ee157de163b5cd72cb4016d9965face3baaf5aff8cee27",
+    "MsrProbe/Qwen4Agent.lean": "b70044d32b955b502c8a538b18ff554fdcf1060333a4bc44bcab75206b674821",
+    "MsrProbe/Qwen4Own.lean": "6b43f0789ddb07745133a5afa0df5fe9ce6f97bbeffd0153b7688b1793441bcc",
+    "MsrProbe/Qwen4Use.lean": "79772300f5d11e760ece8202e9b06e8fd0bc65adb9905b715d70e0cea29e6ebc",
+    "MsrProbe/Rounded.lean": "6d0b77234cc849bcf995448f8d7f1115a3c67f9744a08808ae22eb37ff50013a",
+    "MsrProbe/Strip.lean": "27eefd45daeec634e242517a575bbabf4a1635005f0b323900fc4da0ad7e1a51",
+    "MsrProbe/Ties.lean": "cc04cb9dd2dceb2ab320f367e509bb3e04ce06b9a3d3749f2a8208ec4737e461",
+    "MsrProbe.lean": "9482de1d5ce16092722952f938a99545a764cd59c29489822a02791fc1af753a",
+    "MsrTrim/Cert.lean": "20080bbf2a95b2d6b946902a862091a6bf0da2549f1dd914b27f0f7b4e07dc40",
+    "MsrTrim/Network.lean": "df93409f7e4ac287a516c51155230ad2e63ad1fc67a21b567e72b8c09551d201",
+    "MsrTrim/Route.lean": "9a7665570d137b9a3831d3df71758928bdba5e4deb7cdcb2bef5dec0bb94afe9",
+    "MsrTrim/Worlds.lean": "3c7994f47da6d404b31d7a8e28b0c76358ed87e1cb132a018df6d047f0301779",
+    "lake-manifest.json": "08d235a411a75bdaa4de0e0f8fb95e4992fea5f8c965abfbec046547bd656cea",
+    "lakefile.toml": "b13472877510d2c3b01858dfbd082577bdc77ae5a5d12f7802e0cb6aea0efc44",
+    "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+   }
+  }
+ }
+}

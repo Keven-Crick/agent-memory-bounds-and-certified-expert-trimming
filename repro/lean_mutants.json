@@ -1,0 +1,602 @@
+{
+ "what": "All 59 localized semantic Lean 4.37.0 source mutants (26 in lean/trim + 33 in lean/probe). Each mutant must fail `lake build <module>` strictly inside its targeted .lean file.",
+ "total_mutants": 59,
+ "trim_count": 26,
+ "probe_count": 33,
+ "mutants": [
+  {
+   "id": "trim-01",
+   "package": "trim",
+   "name": "capacity: one setting fewer than worlds is enough",
+   "module": "MsrTrim.Worlds",
+   "file": "MsrTrim/Worlds.lean",
+   "kind": "replace",
+   "old": "theorem knows_iff {P : Nat} {as : List Nat} : Knows P as 0 ↔ size as ≤ P := by",
+   "new": "theorem knows_iff {P : Nat} {as : List Nat} : Knows P as 0 ↔ size as ≤ P + 1 := by"
+  },
+  {
+   "id": "trim-02",
+   "package": "trim",
+   "name": "counting: a wrong answer can have one value fewer",
+   "module": "MsrTrim.Worlds",
+   "file": "MsrTrim/Worlds.lean",
+   "kind": "replace",
+   "old": "| a :: as, e + 1 => ball as (e + 1) + (a - 1) * ball as e",
+   "new": "| a :: as, e + 1 => ball as (e + 1) + (a - 2) * ball as e"
+  },
+  {
+   "id": "trim-03",
+   "package": "trim",
+   "name": "counting: one model more than is counted",
+   "module": "MsrTrim.Worlds",
+   "file": "MsrTrim/Worlds.lean",
+   "kind": "replace",
+   "old": "(worlds as).countP (fun t => (List.range P).any fun θ => decide (wrong (eval θ) t ≤ e)) ≤ P * ball as e := by",
+   "new": "(worlds as).countP (fun t => (List.range (P + 1)).any fun θ => decide (wrong (eval θ) t ≤ e)) ≤ P * ball as e := by"
+  },
+  {
+   "id": "trim-04",
+   "package": "trim",
+   "name": "without a tool the facts are free",
+   "module": "MsrTrim.Agent",
+   "file": "MsrTrim/Agent.lean",
+   "kind": "replace",
+   "old": "ClosedBook P skills facts ↔ size skills * size facts ≤ P := by",
+   "new": "ClosedBook P skills facts ↔ size skills ≤ P := by"
+  },
+  {
+   "id": "trim-05",
+   "package": "trim",
+   "name": "with a tool the skills are free",
+   "module": "MsrTrim.Agent",
+   "file": "MsrTrim/Agent.lean",
+   "kind": "replace",
+   "old": "theorem open_iff {P : Nat} {skills : List Nat} : OpenBook P skills ↔ size skills ≤ P := by",
+   "new": "theorem open_iff {P : Nat} {skills : List Nat} : OpenBook P skills ↔ 1 ≤ P := by"
+  },
+  {
+   "id": "trim-06",
+   "package": "trim",
+   "name": "conservation: settings and transcripts add up",
+   "module": "MsrTrim.Agent",
+   "file": "MsrTrim/Agent.lean",
+   "kind": "replace",
+   "old": "(h : ∀ t, t ∈ worlds as → weights t < P ∧ transcript t < Q ∧ wrong (read (weights t) (transcript t)) t = 0) : size as ≤ P * Q := by",
+   "new": "(h : ∀ t, t ∈ worlds as → weights t < P ∧ transcript t < Q ∧ wrong (read (weights t) (transcript t)) t = 0) : size as ≤ P + Q := by"
+  },
+  {
+   "id": "trim-07",
+   "package": "trim",
+   "name": "knowing which facts are kept costs as much as keeping all",
+   "module": "MsrTrim.Agent",
+   "file": "MsrTrim/Agent.lean",
+   "kind": "replace",
+   "old": "    binom n m * a ^ m ≤ P := by",
+   "new": "    binom n m * a ^ n ≤ P := by"
+  },
+  {
+   "id": "trim-08",
+   "package": "trim",
+   "name": "capacity of a block understated by one bit",
+   "module": "MsrTrim.Storage",
+   "file": "MsrTrim/Storage.lean",
+   "kind": "replace",
+   "old": "(H : Knows (blockValues ^ b) (List.replicate n (2 ^ h)) 0) : n * h ≤ 70 * b := by",
+   "new": "(H : Knows (blockValues ^ b) (List.replicate n (2 ^ h)) 0) : n * h ≤ 69 * b := by"
+  },
+  {
+   "id": "trim-09",
+   "package": "trim",
+   "name": "router: place k counts as chosen",
+   "module": "MsrTrim.Route",
+   "file": "MsrTrim/Route.lean",
+   "kind": "replace",
+   "old": "!cut e && decide (rank before cut E e < k)",
+   "new": "!cut e && decide (rank before cut E e ≤ k)"
+  },
+  {
+   "id": "trim-10",
+   "package": "trim",
+   "name": "router: a cut expert may be the last chosen one",
+   "module": "MsrTrim.Route",
+   "file": "MsrTrim/Route.lean",
+   "kind": "replace",
+   "old": "theorem route_eq (hb : IsOrder before) (h : ∀ e, e < E → cut e = true → k ≤ rank before whole E e)",
+   "new": "theorem route_eq (hb : IsOrder before) (h : ∀ e, e < E → cut e = true → k ≤ rank before whole E e + 1)"
+  },
+  {
+   "id": "trim-11",
+   "package": "trim",
+   "name": "router: ties go to neither expert",
+   "module": "MsrTrim.Route",
+   "file": "MsrTrim/Route.lean",
+   "kind": "replace",
+   "old": "(decide (g j = g e) && decide (j < e))",
+   "new": "(decide (g j = g e) && decide (j ≤ e))"
+  },
+  {
+   "id": "trim-12",
+   "package": "trim",
+   "name": "network: the last layer is not checked",
+   "module": "MsrTrim.Network",
+   "file": "MsrTrim/Network.lean",
+   "kind": "replace",
+   "old": "  ∀ l, l < L → ∀ p, p < T → ∀ e, e < E → cut l e = true",
+   "new": "  ∀ l, l + 1 < L → ∀ p, p < T → ∀ e, e < E → cut l e = true"
+  },
+  {
+   "id": "trim-13",
+   "package": "trim",
+   "name": "network: the touched position itself is claimed",
+   "module": "MsrTrim.Network",
+   "file": "MsrTrim/Network.lean",
+   "kind": "replace",
+   "old": "    ∀ l, l ≤ L → ∀ p, p < T → N.run cut E k s0 l p = N.full E k s0 l p := by",
+   "new": "    ∀ l, l ≤ L → ∀ p, p ≤ T → N.run cut E k s0 l p = N.full E k s0 l p := by"
+  },
+  {
+   "id": "trim-14",
+   "package": "trim",
+   "name": "margin: error of only one of the two scores",
+   "module": "MsrTrim.Margin",
+   "file": "MsrTrim/Margin.lean",
+   "kind": "replace",
+   "old": "    (hm : L * r + 2 * τ < dot n (w j) x0 - dot n (w e) x0) : g e < g j := by",
+   "new": "    (hm : L * r + τ < dot n (w j) x0 - dot n (w e) x0) : g e < g j := by"
+  },
+  {
+   "id": "trim-15",
+   "package": "trim",
+   "name": "mass: rerouting costs no more than dropping",
+   "module": "MsrTrim.Mass",
+   "file": "MsrTrim/Mass.lean",
+   "kind": "replace",
+   "old": "NormLe d (fun i => mix E p v i - mix E q v i) (2 * cutMass cut p E * B) := by",
+   "new": "NormLe d (fun i => mix E p v i - mix E q v i) (cutMass cut p E * B) := by"
+  },
+  {
+   "id": "trim-16",
+   "package": "trim",
+   "name": "mass: the other weights may shrink",
+   "module": "MsrTrim.Mass",
+   "file": "MsrTrim/Mass.lean",
+   "kind": "replace",
+   "old": "(hq : ∀ e, e < E → cut e = false → p e ≤ q e)",
+   "new": "(_hq : ∀ e, e < E → cut e = false → 0 ≤ q e)"
+  },
+  {
+   "id": "trim-17",
+   "package": "trim",
+   "name": "dense: error of only one of the two logits",
+   "module": "MsrTrim.Dense",
+   "file": "MsrTrim/Dense.lean",
+   "kind": "replace",
+   "old": "c0 + L * r + (τ j + τ t) < s t - s j) :",
+   "new": "c0 + L * r + τ j < s t - s j) :"
+  },
+  {
+   "id": "trim-18",
+   "package": "trim",
+   "name": "dense: distance of the activations left out",
+   "module": "MsrTrim.Dense",
+   "file": "MsrTrim/Dense.lean",
+   "kind": "replace",
+   "old": "c0 + L * r + (τ j + τ t) < s t - s j) :",
+   "new": "c0 + (τ j + τ t) < s t - s j) :"
+  },
+  {
+   "id": "trim-19",
+   "package": "trim",
+   "name": "floor: the part outside the span is left out",
+   "module": "MsrTrim.Entangle",
+   "file": "MsrTrim/Entangle.lean",
+   "kind": "replace",
+   "old": "NormLe d (mulVec M n x) (D * A + F * R) := by",
+   "new": "NormLe d (mulVec M n x) (D * A) := by"
+  },
+  {
+   "id": "trim-20",
+   "package": "trim",
+   "name": "rigidity: one direction is not spanned",
+   "module": "MsrTrim.Entangle",
+   "file": "MsrTrim/Entangle.lean",
+   "kind": "replace",
+   "old": "    (hX : ∀ j, j < n → ∃ α",
+   "new": "    (hX : ∀ j, j + 1 < n → ∃ α"
+  },
+  {
+   "id": "trim-21",
+   "package": "trim",
+   "name": "checker: the same expert may be named twice",
+   "module": "MsrTrim.Cert",
+   "file": "MsrTrim/Cert.lean",
+   "kind": "replace",
+   "old": "  increasing 0 ids && ids.all",
+   "new": "  true && ids.all"
+  },
+  {
+   "id": "trim-22",
+   "package": "trim",
+   "name": "checker: slack ignored",
+   "module": "MsrTrim.Cert",
+   "file": "MsrTrim/Cert.lean",
+   "kind": "replace",
+   "old": "Nat.blt (Nat.add low slack) s",
+   "new": "Nat.blt low s"
+  },
+  {
+   "id": "trim-23",
+   "package": "trim",
+   "name": "checker: slack for one of the two scores",
+   "module": "MsrTrim.Cert",
+   "file": "MsrTrim/Cert.lean",
+   "kind": "replace",
+   "old": "theorem Sheet.excluded {S : Sheet} {E k slack scale offset tol p : Nat} (h : S.ok E k slack = true) (hs : 0 < scale) (ht : 2 * tol ≤ slack)",
+   "new": "theorem Sheet.excluded {S : Sheet} {E k slack scale offset tol p : Nat} (h : S.ok E k slack = true) (hs : 0 < scale) (ht : tol ≤ slack)"
+  },
+  {
+   "id": "trim-24",
+   "package": "trim",
+   "name": "checker: number of the expert not limited",
+   "module": "MsrTrim.Cert",
+   "file": "MsrTrim/Cert.lean",
+   "kind": "replace",
+   "old": "ids.all (fun j => Nat.blt j E)",
+   "new": "ids.all (fun _ => true)"
+  },
+  {
+   "id": "trim-25",
+   "package": "trim",
+   "name": "example: the factor of rerouting is 3",
+   "module": "MsrTrim.Sharp",
+   "file": "MsrTrim/Sharp.lean",
+   "kind": "replace",
+   "old": "mix 3 q v 0 - mix 3 p v 0 = 2 * cutMass cut p 3 * 1",
+   "new": "mix 3 q v 0 - mix 3 p v 0 = 3 * cutMass cut p 3 * 1"
+  },
+  {
+   "id": "trim-26",
+   "package": "trim",
+   "name": "example: a cut expert can leave the softmax",
+   "module": "MsrTrim.Sharp",
+   "file": "MsrTrim/Sharp.lean",
+   "kind": "replace",
+   "old": "s 0 / sumTo s 3 ≠ s 0 /",
+   "new": "s 0 / sumTo s 3 = s 0 /"
+  },
+  {
+   "id": "probe-01",
+   "package": "probe",
+   "name": "choice: the gain is left out",
+   "module": "MsrProbe.Choice",
+   "file": "MsrProbe/Choice.lean",
+   "kind": "replace",
+   "old": "q * taken S (·.1) b l ≤ p * taken S (·.2) b l + gain p q l := by\n  induction",
+   "new": "q * taken S (·.1) b l ≤ p * taken S (·.2) b l := by\n  induction"
+  },
+  {
+   "id": "probe-02",
+   "package": "probe",
+   "name": "choice: the gain of a unit counts its core part once only",
+   "module": "MsrProbe.Choice",
+   "file": "MsrProbe/Choice.lean",
+   "kind": "replace",
+   "old": "  | x :: l => (q * x.1 - p * x.2) + gain p q l",
+   "new": "  | x :: l => (q * x.1 - p * x.2 - x.2) + gain p q l"
+  },
+  {
+   "id": "probe-03",
+   "package": "probe",
+   "name": "choice: ties with a smaller core part are forgotten",
+   "module": "MsrProbe.Choice",
+   "file": "MsrProbe/Choice.lean",
+   "kind": "replace",
+   "old": "(h : taken S (·.2) b l ≤ taken (byRatio p q l b) (·.2) b l) :",
+   "new": "(_h : taken S (·.2) b l ≤ taken (byRatio p q l b) (·.2) b l + 1) :"
+  },
+  {
+   "id": "probe-04",
+   "package": "probe",
+   "name": "data: the core part is read from the wrong bits",
+   "module": "MsrProbe.Choice",
+   "file": "MsrProbe/Choice.lean",
+   "kind": "replace",
+   "old": "(z % 2 ^ 32, z / 2 ^ 32 % 2 ^ 32) :: units n",
+   "new": "(z % 2 ^ 32, z / 2 ^ 31 % 2 ^ 32) :: units n"
+  },
+  {
+   "id": "probe-05",
+   "package": "probe",
+   "name": "data: the first row of units is left out of the sum",
+   "module": "MsrProbe.Choice",
+   "file": "MsrProbe/Choice.lean",
+   "kind": "replace",
+   "old": "  | r :: rows => Nat.add (gainRow p q r) (gainAll p q rows)",
+   "new": "  | _ :: rows => gainAll p q rows"
+  },
+  {
+   "id": "probe-06",
+   "package": "probe",
+   "name": "packed: equal digits count as smaller",
+   "module": "MsrProbe.Packed",
+   "file": "MsrProbe/Packed.lean",
+   "kind": "replace",
+   "old": "(h : (b + val (fun _ => 32768) n - (a + val (fun _ => 1) n)) &&& m = m)",
+   "new": "(h : (b + val (fun _ => 32768) n - (a + val (fun _ => 0) n)) &&& m = m)"
+  },
+  {
+   "id": "probe-07",
+   "package": "probe",
+   "name": "packed: the limit is too low by one",
+   "module": "MsrProbe.Packed",
+   "file": "MsrProbe/Packed.lean",
+   "kind": "replace",
+   "old": "(hE : dig c i = 32768 - E) : dig z i < E := by",
+   "new": "(hE : dig c i = 32768 - E) : dig z i + 1 < E := by"
+  },
+  {
+   "id": "probe-08",
+   "package": "probe",
+   "name": "packed: another bit is taken for the top bit",
+   "module": "MsrProbe.Packed",
+   "file": "MsrProbe/Packed.lean",
+   "kind": "replace",
+   "old": "z.testBit (16 * i + 15) = decide (32768 ≤ dig z i) := by",
+   "new": "z.testBit (16 * i + 14) = decide (32768 ≤ dig z i) := by"
+  },
+  {
+   "id": "probe-09",
+   "package": "probe",
+   "name": "prompt: the last two experts of a position are not compared",
+   "module": "MsrProbe.Strip",
+   "file": "MsrProbe/Strip.lean",
+   "kind": "replace",
+   "old": "theorem pairs_eq : pairs = val (fun i => if i % 10 < 7 ∨",
+   "new": "theorem pairs_eq : pairs = val (fun i => if i % 10 < 6 ∨"
+  },
+  {
+   "id": "probe-10",
+   "package": "probe",
+   "name": "prompt: the number of an expert may be too high by one",
+   "module": "MsrProbe.Strip",
+   "file": "MsrProbe/Strip.lean",
+   "kind": "replace",
+   "old": "(Nat.mul (Nat.sub 32768 E) lasts)",
+   "new": "(Nat.mul (Nat.sub 32767 E) lasts)"
+  },
+  {
+   "id": "probe-11",
+   "package": "probe",
+   "name": "prompt: positions behind the last block count as checked",
+   "module": "MsrProbe.Strip",
+   "file": "MsrProbe/Strip.lean",
+   "kind": "replace",
+   "old": "Nat.ble T (32 * S.length) &&",
+   "new": "Nat.ble T (33 * S.length) &&"
+  },
+  {
+   "id": "probe-12",
+   "package": "probe",
+   "name": "prompt: scores may be off by the whole slack",
+   "module": "MsrProbe.Strip",
+   "file": "MsrProbe/Strip.lean",
+   "kind": "replace",
+   "old": "(h : S.ok E T = true) (hs : 0 < scale) (ht : 2 * tol ≤ slack) (hp : p < T)",
+   "new": "(h : S.ok E T = true) (hs : 0 < scale) (ht : tol ≤ slack) (hp : p < T)"
+  },
+  {
+   "id": "probe-13",
+   "package": "probe",
+   "name": "text: the last layer is not covered",
+   "module": "MsrProbe.Strip",
+   "file": "MsrProbe/Strip.lean",
+   "kind": "replace",
+   "old": "  ∀ l, l < L → (∀ p, p < x.prefixLength →",
+   "new": "  ∀ l, l + 1 < L → (∀ p, p < x.prefixLength →"
+  },
+  {
+   "id": "probe-14",
+   "package": "probe",
+   "name": "text: the scores behind the prefix are read one position late",
+   "module": "MsrProbe.Strip",
+   "file": "MsrProbe/Strip.lean",
+   "kind": "replace",
+   "old": "tol p (score l (x.prefixLength + p))",
+   "new": "tol p (score l (x.prefixLength + p + 1))"
+  },
+  {
+   "id": "probe-15",
+   "package": "probe",
+   "name": "text: the number of layers is not compared",
+   "module": "MsrProbe.Strip",
+   "file": "MsrProbe/Strip.lean",
+   "kind": "replace",
+   "old": "Nat.beq x.strips.length L && (promptOk",
+   "new": "Nat.beq L L && (promptOk"
+  },
+  {
+   "id": "probe-16",
+   "package": "probe",
+   "name": "text: one position more is claimed",
+   "module": "MsrProbe.Strip",
+   "file": "MsrProbe/Strip.lean",
+   "kind": "replace",
+   "old": "    ∀ l, l ≤ L → ∀ p, p < x.prefixLength + x.length → N.run (inCuts x.cuts)",
+   "new": "    ∀ l, l ≤ L → ∀ p, p ≤ x.prefixLength + x.length → N.run (inCuts x.cuts)"
+  },
+  {
+   "id": "probe-17",
+   "package": "probe",
+   "name": "rounding: the slack is one unit too small",
+   "module": "MsrProbe.Rounded",
+   "file": "MsrProbe/Rounded.lean",
+   "kind": "replace",
+   "old": "(slack := 46) (tol := 23)",
+   "new": "(slack := 45) (tol := 23)"
+  },
+  {
+   "id": "probe-18",
+   "package": "probe",
+   "name": "rounding: the format has steps of 1/16 only",
+   "module": "MsrProbe.Rounded",
+   "file": "MsrProbe/Rounded.lean",
+   "kind": "replace",
+   "old": "∃ f, F f ∧ ofInt 32 * f = ofInt m",
+   "new": "∃ f, F f ∧ ofInt 16 * f = ofInt m"
+  },
+  {
+   "id": "probe-19",
+   "package": "probe",
+   "name": "rounding: the error may be twice as large",
+   "module": "MsrProbe.Rounded",
+   "file": "MsrProbe/Rounded.lean",
+   "kind": "replace",
+   "old": "Near (f - a) d → Near (rd a - a) d\n",
+   "new": "Near (f - a) d → Near (rd a - a) (d + d)\n"
+  },
+  {
+   "id": "probe-20",
+   "package": "probe",
+   "name": "rounding: the range of the limits is misread by one unit",
+   "module": "MsrProbe.Rounded",
+   "file": "MsrProbe/Rounded.lean",
+   "kind": "replace",
+   "old": "8231 ≤ dig z (10 * p + 8) ∧",
+   "new": "8232 ≤ dig z (10 * p + 8) ∧"
+  },
+  {
+   "id": "probe-21",
+   "package": "probe",
+   "name": "ties: a level score counts as a gap",
+   "module": "MsrProbe.Ties",
+   "file": "MsrProbe/Ties.lean",
+   "kind": "replace",
+   "old": "(S : Nat → Bool) : Prop := ∀ i j, j < E → S i = true → S j = false → cut j = false → g j < g i",
+   "new": "(S : Nat → Bool) : Prop := ∀ i j, j < E → S i = true → S j = false → cut j = false → g j ≤ g i"
+  },
+  {
+   "id": "probe-22",
+   "package": "probe",
+   "name": "ties: a chosen expert may be cut",
+   "module": "MsrProbe.Ties",
+   "file": "MsrProbe/Ties.lean",
+   "kind": "replace",
+   "old": "↔ (∀ e, S e = true → cut e = false) ∧ Gap g whole E S := by",
+   "new": "↔ (∀ e, S e = true → cut e = false ∨ cut e = true) ∧ Gap g whole E S := by"
+  },
+  {
+   "id": "probe-23",
+   "package": "probe",
+   "name": "ties: the gap is not needed",
+   "module": "MsrProbe.Ties",
+   "file": "MsrProbe/Ties.lean",
+   "kind": "replace",
+   "old": "↔ (∀ e, S e = true → cut e = false) ∧ Gap g whole E S := by",
+   "new": "↔ (∀ e, S e = true → cut e = false) ∧ Gap g cut E S := by"
+  },
+  {
+   "id": "probe-24",
+   "package": "probe",
+   "name": "ties: the experts may change their order when they are renumbered",
+   "module": "MsrProbe.Ties",
+   "file": "MsrProbe/Ties.lean",
+   "kind": "replace",
+   "old": "(hm : ∀ i j, i < j → f i < f j)",
+   "new": "(hm : ∀ i j, i < j → f i ≠ f j)"
+  },
+  {
+   "id": "probe-25",
+   "package": "probe",
+   "name": "ties: the network is exact one position further",
+   "module": "MsrProbe.Ties",
+   "file": "MsrProbe/Ties.lean",
+   "kind": "replace",
+   "old": "    ∀ l, l ≤ L → ∀ p, p < T → N.run pick' s0 l p = N.run pick s0 l p := by",
+   "new": "    ∀ l, l ≤ L → ∀ p, p ≤ T → N.run pick' s0 l p = N.run pick s0 l p := by"
+  },
+  {
+   "id": "probe-26",
+   "package": "probe",
+   "name": "weights: the sum over all experts may be zero",
+   "module": "MsrProbe.Ties",
+   "file": "MsrProbe/Ties.lean",
+   "kind": "replace",
+   "old": "{z : K} (hz : z ≠ 0)",
+   "new": "{z : K} (hz : z ≠ 1)"
+  },
+  {
+   "id": "probe-27",
+   "package": "probe",
+   "name": "weights: the example shows no drift",
+   "module": "MsrProbe.Ties",
+   "file": "MsrProbe/Ties.lean",
+   "kind": "replace",
+   "old": "Rounds (205 * 2 ^ 7) (128 * 2 ^ 9) 205 9",
+   "new": "Rounds (205 * 2 ^ 7) (128 * 2 ^ 9) 204 9"
+  },
+  {
+   "id": "probe-28",
+   "package": "probe",
+   "name": "certificate: the experts are not in order",
+   "module": "MsrProbe.OlmoeOwn",
+   "file": "MsrProbe/OlmoeOwn.lean",
+   "kind": "first_block",
+   "op": "or",
+   "val": "0x7fff"
+  },
+  {
+   "id": "probe-29",
+   "package": "probe",
+   "name": "certificate: a number that no expert has",
+   "module": "MsrProbe.OlmoeOwn",
+   "file": "MsrProbe/OlmoeOwn.lean",
+   "kind": "first_block",
+   "op": "or_shift",
+   "val": 32000,
+   "shift": 112
+  },
+  {
+   "id": "probe-30",
+   "package": "probe",
+   "name": "certificate: the chosen experts have the score zero",
+   "module": "MsrProbe.OlmoeOwn",
+   "file": "MsrProbe/OlmoeOwn.lean",
+   "kind": "first_block",
+   "op": "and_not_shift",
+   "val": 65535,
+   "shift": 144
+  },
+  {
+   "id": "probe-31",
+   "package": "probe",
+   "name": "certificate: a cut expert may have the largest score",
+   "module": "MsrProbe.OlmoeOwn",
+   "file": "MsrProbe/OlmoeOwn.lean",
+   "kind": "first_block",
+   "op": "or_shift",
+   "val": 32767,
+   "shift": 128
+  },
+  {
+   "id": "probe-32",
+   "package": "probe",
+   "name": "certificate: a top bit is set",
+   "module": "MsrProbe.OlmoeOwn",
+   "file": "MsrProbe/OlmoeOwn.lean",
+   "kind": "first_block",
+   "op": "or_shift",
+   "val": 32768,
+   "shift": 144
+  },
+  {
+   "id": "probe-33",
+   "package": "probe",
+   "name": "use: a share is halved",
+   "module": "MsrProbe.OlmoeUse",
+   "file": "MsrProbe/OlmoeUse.lean",
+   "kind": "first_block",
+   "op": "rshift",
+   "shift": 1
+  }
+ ]
+}

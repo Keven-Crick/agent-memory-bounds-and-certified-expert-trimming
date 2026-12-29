@@ -1,0 +1,8550 @@
+{
+ "olmoe": {
+  "model": "OLMoE-1B-7B",
+  "kind": "mixture",
+  "layers": 16,
+  "units_in_a_layer": 64,
+  "right": {
+   "trivia": "287/800",
+   "lookup": "272/286",
+   "reasoning": "41/60",
+   "toolcall": "44/60",
+   "commonsense": "67/120",
+   "common": "31/40"
+  },
+  "facts_by_popularity": {
+   "middle": "60/240",
+   "often": "216/400",
+   "rare": "11/160"
+  },
+  "use": {
+   "best": [
+    0.0356,
+    0.0623,
+    0.1101,
+    0.2241,
+    0.36,
+    0.5531,
+    0.697,
+    0.8856
+   ],
+   "chosen_on_the_other_half": [
+    0.0351,
+    0.0607,
+    0.108,
+    0.2225,
+    0.3579,
+    0.5515,
+    0.6961,
+    0.8841
+   ],
+   "core_output_taken": [
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5
+   ]
+  },
+  "limits": [
+   {
+    "part_of_trivia_output": 0.25,
+    "price": [
+     976,
+     323
+    ],
+    "gain": 410385023864,
+    "least_part_of_core_output": 0.058261
+   },
+   {
+    "part_of_trivia_output": 0.5,
+    "price": [
+     1164,
+     655
+    ],
+    "gain": 2253366649765,
+    "least_part_of_core_output": 0.168674
+   }
+  ],
+  "floor_with_the_same_mix_of_texts": {
+   "tokens": {
+    "lookup": 1624,
+    "reasoning": 976,
+    "toolcall": 474,
+    "code": 1016,
+    "planning": 350,
+    "chat": 679
+   },
+   "with_look_ups": 0.20592,
+   "without_look_ups": 0.104152
+  },
+  "unused_experts_by_tokens": [
+   [
+    10,
+    0.439
+   ],
+   [
+    30,
+    0.1973
+   ],
+   [
+    100,
+    0.041
+   ],
+   [
+    300,
+    0.0044
+   ],
+   [
+    1000,
+    0.0
+   ],
+   [
+    3000,
+    0.0
+   ],
+   [
+    10000,
+    0.0
+   ],
+   [
+    30000,
+    0.0
+   ],
+   [
+    37381,
+    0.0
+   ]
+  ],
+  "exact_cuts_on_new_prompts": {
+   "agent": {
+    "experts_cut": 0.0,
+    "chosen_on_texts": 197,
+    "chosen_on_tokens": 6463,
+    "new": {
+     "toolcall": {
+      "prompts": 30,
+      "exact": 30,
+      "median_exact_tokens": 43.0,
+      "median_length": 43.0
+     },
+     "planning": {
+      "prompts": 16,
+      "exact": 16,
+      "median_exact_tokens": 32.0,
+      "median_length": 32.0
+     },
+     "lookup": {
+      "prompts": 135,
+      "exact": 135,
+      "median_exact_tokens": 30.0,
+      "median_length": 30.0
+     }
+    },
+    "touched_tokens": 0,
+    "new_tokens": 6007
+   },
+   "all_but_trivia": {
+    "experts_cut": 0.0,
+    "chosen_on_texts": 375,
+    "chosen_on_tokens": 18990,
+    "new": {
+     "reasoning": {
+      "prompts": 30,
+      "exact": 30,
+      "median_exact_tokens": 93.0,
+      "median_length": 93.0
+     },
+     "toolcall": {
+      "prompts": 30,
+      "exact": 30,
+      "median_exact_tokens": 43.0,
+      "median_length": 43.0
+     },
+     "code": {
+      "prompts": 30,
+      "exact": 30,
+      "median_exact_tokens": 121.0,
+      "median_length": 121.0
+     },
+     "planning": {
+      "prompts": 16,
+      "exact": 16,
+      "median_exact_tokens": 32.0,
+      "median_length": 32.0
+     },
+     "chat": {
+      "prompts": 30,
+      "exact": 30,
+      "median_exact_tokens": 72.0,
+      "median_length": 72.0
+     },
+     "commonsense": {
+      "prompts": 60,
+      "exact": 60,
+      "median_exact_tokens": 45.0,
+      "median_length": 45.0
+     },
+     "common": {
+      "prompts": 20,
+      "exact": 20,
+      "median_exact_tokens": 6.0,
+      "median_length": 6.0
+     },
+     "prose": {
+      "prompts": 7,
+      "exact": 7,
+      "median_exact_tokens": 112.0,
+      "median_length": 112.0
+     },
+     "lookup": {
+      "prompts": 135,
+      "exact": 135,
+      "median_exact_tokens": 30.0,
+      "median_length": 30.0
+     }
+    },
+    "touched_tokens": 0,
+    "new_tokens": 18391
+   }
+  },
+  "cuts_by_role": [
+   {
+    "kind": "lookup",
+    "tokens": 8735,
+    "never_chosen": 7,
+    "same_number_of_tokens": 1039,
+    "never_chosen_then": 36.0,
+    "chosen_on_one_half": {
+     "experts": 11,
+     "new_texts": 135,
+     "new_texts_exact": 132,
+     "tokens_that_need_one": 0.0024
+    }
+   },
+   {
+    "kind": "reasoning",
+    "tokens": 5386,
+    "never_chosen": 4,
+    "same_number_of_tokens": 1039,
+    "never_chosen_then": 14.0,
+    "chosen_on_one_half": {
+     "experts": 8,
+     "new_texts": 30,
+     "new_texts_exact": 25,
+     "tokens_that_need_one": 0.0061
+    }
+   },
+   {
+    "kind": "toolcall",
+    "tokens": 2696,
+    "never_chosen": 16,
+    "same_number_of_tokens": 1039,
+    "never_chosen_then": 20.0,
+    "chosen_on_one_half": {
+     "experts": 36,
+     "new_texts": 30,
+     "new_texts_exact": 2,
+     "tokens_that_need_one": 0.0863
+    }
+   },
+   {
+    "kind": "code",
+    "tokens": 7521,
+    "never_chosen": 9,
+    "same_number_of_tokens": 1039,
+    "never_chosen_then": 46.0,
+    "chosen_on_one_half": {
+     "experts": 10,
+     "new_texts": 30,
+     "new_texts_exact": 28,
+     "tokens_that_need_one": 0.0008
+    }
+   },
+   {
+    "kind": "planning",
+    "tokens": 1039,
+    "never_chosen": 13,
+    "same_number_of_tokens": 1039,
+    "never_chosen_then": 13.0,
+    "chosen_on_one_half": {
+     "experts": 17,
+     "new_texts": 16,
+     "new_texts_exact": 12,
+     "tokens_that_need_one": 0.0235
+    }
+   },
+   {
+    "kind": "chat",
+    "tokens": 4348,
+    "never_chosen": 0,
+    "same_number_of_tokens": 1039,
+    "never_chosen_then": 0.0,
+    "chosen_on_one_half": {
+     "experts": 0,
+     "new_texts": 30,
+     "new_texts_exact": 30,
+     "tokens_that_need_one": 0.0
+    }
+   },
+   {
+    "kind": "all",
+    "tokens": 29725,
+    "never_chosen": 0,
+    "same_number_of_tokens": 1039,
+    "never_chosen_then": 2.0,
+    "chosen_on_one_half": {
+     "experts": 0,
+     "new_texts": 271,
+     "new_texts_exact": 271,
+     "tokens_that_need_one": 0.0
+    }
+   }
+  ],
+  "arms": {
+   "trivia-3": {
+    "share_of_units": 0.0303,
+    "trivia_output_taken": 0.1088,
+    "core_output_taken": 0.0202,
+    "trivia": {
+     "texts": 100,
+     "right_before": 100,
+     "still_right": 52,
+     "interval": [
+      0.4232,
+      0.6154
+     ],
+     "capitals": "32/36",
+     "other_facts": "20/64",
+     "tokens": 382,
+     "same_token": 0.7958,
+     "kl": 0.7727,
+     "loss": [
+      0.1892,
+      1.0755
+     ]
+    },
+    "lookup": {
+     "texts": 60,
+     "right_before": 60,
+     "still_right": 60,
+     "interval": [
+      0.9398,
+      1.0
+     ],
+     "tokens": 246,
+     "same_token": 1.0,
+     "kl": 0.0132,
+     "loss": [
+      0.1197,
+      0.1054
+     ]
+    },
+    "reasoning": {
+     "texts": 20,
+     "right_before": 15,
+     "still_right": 15,
+     "interval": [
+      0.7961,
+      1.0
+     ],
+     "tokens": 895,
+     "same_token": 0.981,
+     "kl": 0.0035,
+     "loss": [
+      1.1996,
+      1.1976
+     ]
+    },
+    "toolcall": {
+     "texts": 20,
+     "right_before": 14,
+     "still_right": 13,
+     "interval": [
+      0.6853,
+      0.9873
+     ],
+     "tokens": 561,
+     "same_token": 0.9982,
+     "kl": 0.0011,
+     "loss": [
+      0.0627,
+      0.0636
+     ]
+    },
+    "code": {
+     "texts": 20,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 574,
+     "same_token": 0.9965,
+     "kl": 0.0002,
+     "loss": [
+      0.4258,
+      0.4265
+     ]
+    },
+    "planning": {
+     "texts": 16,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 238,
+     "same_token": 0.9664,
+     "kl": 0.0075,
+     "loss": [
+      2.206,
+      2.2215
+     ]
+    },
+    "chat": {
+     "texts": 20,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 960,
+     "same_token": 0.9417,
+     "kl": 0.0541,
+     "loss": [
+      1.6986,
+      1.7297
+     ]
+    },
+    "commonsense": {
+     "texts": 35,
+     "right_before": 35,
+     "still_right": 31,
+     "interval": [
+      0.7405,
+      0.9546
+     ],
+     "tokens": 35,
+     "same_token": 0.8857,
+     "kl": 0.0071,
+     "loss": [
+      0.6423,
+      0.6539
+     ]
+    },
+    "common": {
+     "texts": 13,
+     "right_before": 13,
+     "still_right": 13,
+     "interval": [
+      0.7719,
+      1.0
+     ],
+     "tokens": 13,
+     "same_token": 1.0,
+     "kl": 0.0305,
+     "loss": [
+      0.3989,
+      0.4394
+     ]
+    },
+    "prose": {
+     "texts": 7,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 771,
+     "same_token": 0.9131,
+     "kl": 0.0778,
+     "loss": [
+      1.9391,
+      2.032
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 3228,
+     "same_token": 0.9768,
+     "interval": [
+      0.9695,
+      0.9836
+     ],
+     "kl": 0.0133,
+     "loss": [
+      1.1185,
+      1.1278
+     ],
+     "more_loss_interval": [
+      0.0021,
+      0.0169
+     ],
+     "texts_with_every_first_choice_unchanged": "59/96",
+     "tokens_that_would_use_a_cut_expert": 0.5924
+    },
+    "same_facts": {
+     "facts": 60,
+     "both_right": 30,
+     "forgotten_but_read": 30,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 1.9e-09
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/100",
+     "lookup": "0/60",
+     "reasoning": "0/20",
+     "toolcall": "0/20",
+     "code": "0/20",
+     "planning": "0/16",
+     "chat": "0/20",
+     "commonsense": "0/35",
+     "common": "0/13",
+     "prose": "0/7"
+    }
+   },
+   "trivia-10": {
+    "share_of_units": 0.0996,
+    "trivia_output_taken": 0.2665,
+    "core_output_taken": 0.0647,
+    "trivia": {
+     "texts": 100,
+     "right_before": 100,
+     "still_right": 20,
+     "interval": [
+      0.1334,
+      0.2888
+     ],
+     "capitals": "15/36",
+     "other_facts": "5/64",
+     "tokens": 382,
+     "same_token": 0.466,
+     "kl": 2.9242,
+     "loss": [
+      0.1892,
+      3.3446
+     ]
+    },
+    "lookup": {
+     "texts": 60,
+     "right_before": 60,
+     "still_right": 60,
+     "interval": [
+      0.9398,
+      1.0
+     ],
+     "tokens": 246,
+     "same_token": 1.0,
+     "kl": 0.0722,
+     "loss": [
+      0.1197,
+      0.1334
+     ]
+    },
+    "reasoning": {
+     "texts": 20,
+     "right_before": 15,
+     "still_right": 15,
+     "interval": [
+      0.7961,
+      1.0
+     ],
+     "tokens": 895,
+     "same_token": 0.9385,
+     "kl": 0.034,
+     "loss": [
+      1.1996,
+      1.2192
+     ]
+    },
+    "toolcall": {
+     "texts": 20,
+     "right_before": 14,
+     "still_right": 12,
+     "interval": [
+      0.6006,
+      0.9599
+     ],
+     "tokens": 561,
+     "same_token": 0.9964,
+     "kl": 0.0053,
+     "loss": [
+      0.0627,
+      0.0706
+     ]
+    },
+    "code": {
+     "texts": 20,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 574,
+     "same_token": 0.993,
+     "kl": 0.0015,
+     "loss": [
+      0.4258,
+      0.4261
+     ]
+    },
+    "planning": {
+     "texts": 16,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 238,
+     "same_token": 0.9454,
+     "kl": 0.0237,
+     "loss": [
+      2.206,
+      2.236
+     ]
+    },
+    "chat": {
+     "texts": 20,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 960,
+     "same_token": 0.8698,
+     "kl": 0.1831,
+     "loss": [
+      1.6986,
+      1.8595
+     ]
+    },
+    "commonsense": {
+     "texts": 35,
+     "right_before": 35,
+     "still_right": 29,
+     "interval": [
+      0.6732,
+      0.919
+     ],
+     "tokens": 35,
+     "same_token": 0.8286,
+     "kl": 0.0821,
+     "loss": [
+      0.6423,
+      0.8284
+     ]
+    },
+    "common": {
+     "texts": 13,
+     "right_before": 13,
+     "still_right": 13,
+     "interval": [
+      0.7719,
+      1.0
+     ],
+     "tokens": 13,
+     "same_token": 1.0,
+     "kl": 0.164,
+     "loss": [
+      0.3989,
+      0.6139
+     ]
+    },
+    "prose": {
+     "texts": 7,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 771,
+     "same_token": 0.8249,
+     "kl": 0.2678,
+     "loss": [
+      1.9391,
+      2.2927
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 3228,
+     "same_token": 0.9486,
+     "interval": [
+      0.9368,
+      0.959
+     ],
+     "kl": 0.0495,
+     "loss": [
+      1.1185,
+      1.1623
+     ],
+     "more_loss_interval": [
+      0.0254,
+      0.0647
+     ],
+     "texts_with_every_first_choice_unchanged": "45/96",
+     "tokens_that_would_use_a_cut_expert": 0.9566
+    },
+    "same_facts": {
+     "facts": 60,
+     "both_right": 10,
+     "forgotten_but_read": 50,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 1.8e-15
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/100",
+     "lookup": "0/60",
+     "reasoning": "0/20",
+     "toolcall": "0/20",
+     "code": "0/20",
+     "planning": "0/16",
+     "chat": "0/20",
+     "commonsense": "0/35",
+     "common": "0/13",
+     "prose": "0/7"
+    }
+   },
+   "trivia-20": {
+    "share_of_units": 0.2002,
+    "trivia_output_taken": 0.4583,
+    "core_output_taken": 0.1468,
+    "trivia": {
+     "texts": 100,
+     "right_before": 100,
+     "still_right": 0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "capitals": "0/36",
+     "other_facts": "0/64",
+     "tokens": 382,
+     "same_token": 0.2958,
+     "kl": 4.8196,
+     "loss": [
+      0.1892,
+      5.2657
+     ]
+    },
+    "lookup": {
+     "texts": 60,
+     "right_before": 60,
+     "still_right": 58,
+     "interval": [
+      0.8864,
+      0.9908
+     ],
+     "tokens": 246,
+     "same_token": 0.9919,
+     "kl": 0.1111,
+     "loss": [
+      0.1197,
+      0.1556
+     ]
+    },
+    "reasoning": {
+     "texts": 20,
+     "right_before": 15,
+     "still_right": 15,
+     "interval": [
+      0.7961,
+      1.0
+     ],
+     "tokens": 895,
+     "same_token": 0.9084,
+     "kl": 0.0603,
+     "loss": [
+      1.1996,
+      1.2279
+     ]
+    },
+    "toolcall": {
+     "texts": 20,
+     "right_before": 14,
+     "still_right": 9,
+     "interval": [
+      0.3876,
+      0.8366
+     ],
+     "tokens": 561,
+     "same_token": 0.9875,
+     "kl": 0.0279,
+     "loss": [
+      0.0627,
+      0.0941
+     ]
+    },
+    "code": {
+     "texts": 20,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 574,
+     "same_token": 0.9791,
+     "kl": 0.0106,
+     "loss": [
+      0.4258,
+      0.4299
+     ]
+    },
+    "planning": {
+     "texts": 16,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 238,
+     "same_token": 0.8739,
+     "kl": 0.084,
+     "loss": [
+      2.206,
+      2.2874
+     ]
+    },
+    "chat": {
+     "texts": 20,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 960,
+     "same_token": 0.7583,
+     "kl": 0.4563,
+     "loss": [
+      1.6986,
+      1.9964
+     ]
+    },
+    "commonsense": {
+     "texts": 35,
+     "right_before": 35,
+     "still_right": 23,
+     "interval": [
+      0.4915,
+      0.7917
+     ],
+     "tokens": 35,
+     "same_token": 0.6571,
+     "kl": 0.2065,
+     "loss": [
+      0.6423,
+      1.0876
+     ]
+    },
+    "common": {
+     "texts": 13,
+     "right_before": 13,
+     "still_right": 12,
+     "interval": [
+      0.6669,
+      0.9863
+     ],
+     "tokens": 13,
+     "same_token": 0.9231,
+     "kl": 0.4959,
+     "loss": [
+      0.3989,
+      0.9051
+     ]
+    },
+    "prose": {
+     "texts": 7,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 771,
+     "same_token": 0.7328,
+     "kl": 0.5401,
+     "loss": [
+      1.9391,
+      2.6053
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 3228,
+     "same_token": 0.9015,
+     "interval": [
+      0.8885,
+      0.9141
+     ],
+     "kl": 0.1278,
+     "loss": [
+      1.1185,
+      1.2071
+     ],
+     "more_loss_interval": [
+      0.0486,
+      0.1312
+     ],
+     "texts_with_every_first_choice_unchanged": "25/96",
+     "tokens_that_would_use_a_cut_expert": 0.999
+    },
+    "same_facts": {
+     "facts": 60,
+     "both_right": 0,
+     "forgotten_but_read": 58,
+     "known_but_not_read": 0,
+     "both_wrong": 2,
+     "p": 6.9e-18
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/100",
+     "lookup": "0/60",
+     "reasoning": "0/20",
+     "toolcall": "0/20",
+     "code": "0/20",
+     "planning": "0/16",
+     "chat": "0/20",
+     "commonsense": "0/35",
+     "common": "0/13",
+     "prose": "0/7"
+    }
+   },
+   "skill-10": {
+    "share_of_units": 0.0996,
+    "trivia_output_taken": 0.0077,
+    "core_output_taken": 0.1957,
+    "trivia": {
+     "texts": 100,
+     "right_before": 100,
+     "still_right": 90,
+     "interval": [
+      0.8256,
+      0.9448
+     ],
+     "capitals": "35/36",
+     "other_facts": "55/64",
+     "tokens": 382,
+     "same_token": 0.9738,
+     "kl": 0.0402,
+     "loss": [
+      0.1892,
+      0.2658
+     ]
+    },
+    "lookup": {
+     "texts": 60,
+     "right_before": 60,
+     "still_right": 60,
+     "interval": [
+      0.9398,
+      1.0
+     ],
+     "tokens": 246,
+     "same_token": 1.0,
+     "kl": 0.009,
+     "loss": [
+      0.1197,
+      0.1458
+     ]
+    },
+    "reasoning": {
+     "texts": 20,
+     "right_before": 15,
+     "still_right": 14,
+     "interval": [
+      0.7018,
+      0.9881
+     ],
+     "tokens": 895,
+     "same_token": 0.762,
+     "kl": 0.43,
+     "loss": [
+      1.1996,
+      1.4821
+     ]
+    },
+    "toolcall": {
+     "texts": 20,
+     "right_before": 14,
+     "still_right": 7,
+     "interval": [
+      0.268,
+      0.732
+     ],
+     "tokens": 561,
+     "same_token": 0.9554,
+     "kl": 0.1403,
+     "loss": [
+      0.0627,
+      0.1442
+     ]
+    },
+    "code": {
+     "texts": 20,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 574,
+     "same_token": 0.5592,
+     "kl": 1.4872,
+     "loss": [
+      0.4258,
+      1.9204
+     ]
+    },
+    "planning": {
+     "texts": 16,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 238,
+     "same_token": 0.8235,
+     "kl": 0.3872,
+     "loss": [
+      2.206,
+      2.7475
+     ]
+    },
+    "chat": {
+     "texts": 20,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 960,
+     "same_token": 0.8406,
+     "kl": 0.1998,
+     "loss": [
+      1.6986,
+      1.8546
+     ]
+    },
+    "commonsense": {
+     "texts": 35,
+     "right_before": 35,
+     "still_right": 29,
+     "interval": [
+      0.6732,
+      0.919
+     ],
+     "tokens": 35,
+     "same_token": 0.8286,
+     "kl": 0.069,
+     "loss": [
+      0.6423,
+      0.611
+     ]
+    },
+    "common": {
+     "texts": 13,
+     "right_before": 13,
+     "still_right": 12,
+     "interval": [
+      0.6669,
+      0.9863
+     ],
+     "tokens": 13,
+     "same_token": 0.9231,
+     "kl": 0.4296,
+     "loss": [
+      0.3989,
+      0.8053
+     ]
+    },
+    "prose": {
+     "texts": 7,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 771,
+     "same_token": 0.8171,
+     "kl": 0.249,
+     "loss": [
+      1.9391,
+      2.2037
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 3228,
+     "same_token": 0.7882,
+     "interval": [
+      0.7631,
+      0.8123
+     ],
+     "kl": 0.5289,
+     "loss": [
+      1.1185,
+      1.6298
+     ],
+     "more_loss_interval": [
+      0.434,
+      0.5982
+     ],
+     "texts_with_every_first_choice_unchanged": "11/96",
+     "tokens_that_would_use_a_cut_expert": 0.9974
+    },
+    "same_facts": {
+     "facts": 60,
+     "both_right": 54,
+     "forgotten_but_read": 6,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 0.031
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/100",
+     "lookup": "0/60",
+     "reasoning": "0/20",
+     "toolcall": "0/20",
+     "code": "0/20",
+     "planning": "0/16",
+     "chat": "0/20",
+     "commonsense": "0/35",
+     "common": "0/13",
+     "prose": "0/7"
+    }
+   },
+   "idle-10": {
+    "share_of_units": 0.0996,
+    "trivia_output_taken": 0.0173,
+    "core_output_taken": 0.0183,
+    "trivia": {
+     "texts": 100,
+     "right_before": 100,
+     "still_right": 92,
+     "interval": [
+      0.85,
+      0.9589
+     ],
+     "capitals": "36/36",
+     "other_facts": "56/64",
+     "tokens": 382,
+     "same_token": 0.9764,
+     "kl": 0.0448,
+     "loss": [
+      0.1892,
+      0.2488
+     ]
+    },
+    "lookup": {
+     "texts": 60,
+     "right_before": 60,
+     "still_right": 59,
+     "interval": [
+      0.9114,
+      0.9971
+     ],
+     "tokens": 246,
+     "same_token": 0.9959,
+     "kl": 0.0091,
+     "loss": [
+      0.1197,
+      0.1512
+     ]
+    },
+    "reasoning": {
+     "texts": 20,
+     "right_before": 15,
+     "still_right": 15,
+     "interval": [
+      0.7961,
+      1.0
+     ],
+     "tokens": 895,
+     "same_token": 0.9542,
+     "kl": 0.014,
+     "loss": [
+      1.1996,
+      1.2188
+     ]
+    },
+    "toolcall": {
+     "texts": 20,
+     "right_before": 14,
+     "still_right": 13,
+     "interval": [
+      0.6853,
+      0.9873
+     ],
+     "tokens": 561,
+     "same_token": 0.9964,
+     "kl": 0.0019,
+     "loss": [
+      0.0627,
+      0.0645
+     ]
+    },
+    "code": {
+     "texts": 20,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 574,
+     "same_token": 0.9878,
+     "kl": 0.0033,
+     "loss": [
+      0.4258,
+      0.4244
+     ]
+    },
+    "planning": {
+     "texts": 16,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 238,
+     "same_token": 0.9076,
+     "kl": 0.0346,
+     "loss": [
+      2.206,
+      2.2176
+     ]
+    },
+    "chat": {
+     "texts": 20,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 960,
+     "same_token": 0.8833,
+     "kl": 0.0729,
+     "loss": [
+      1.6986,
+      1.7213
+     ]
+    },
+    "commonsense": {
+     "texts": 35,
+     "right_before": 35,
+     "still_right": 32,
+     "interval": [
+      0.7762,
+      0.9704
+     ],
+     "tokens": 35,
+     "same_token": 0.9143,
+     "kl": 0.0346,
+     "loss": [
+      0.6423,
+      0.7274
+     ]
+    },
+    "common": {
+     "texts": 13,
+     "right_before": 13,
+     "still_right": 13,
+     "interval": [
+      0.7719,
+      1.0
+     ],
+     "tokens": 13,
+     "same_token": 1.0,
+     "kl": 0.0614,
+     "loss": [
+      0.3989,
+      0.4553
+     ]
+    },
+    "prose": {
+     "texts": 7,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 771,
+     "same_token": 0.8742,
+     "kl": 0.0928,
+     "loss": [
+      1.9391,
+      2.0246
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 3228,
+     "same_token": 0.9459,
+     "interval": [
+      0.9352,
+      0.9567
+     ],
+     "kl": 0.0253,
+     "loss": [
+      1.1185,
+      1.1293
+     ],
+     "more_loss_interval": [
+      0.0018,
+      0.0203
+     ],
+     "texts_with_every_first_choice_unchanged": "43/96",
+     "tokens_that_would_use_a_cut_expert": 0.8707
+    },
+    "same_facts": {
+     "facts": 60,
+     "both_right": 53,
+     "forgotten_but_read": 6,
+     "known_but_not_read": 1,
+     "both_wrong": 0,
+     "p": 0.12
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/100",
+     "lookup": "0/60",
+     "reasoning": "0/20",
+     "toolcall": "0/20",
+     "code": "0/20",
+     "planning": "0/16",
+     "chat": "0/20",
+     "commonsense": "0/35",
+     "common": "0/13",
+     "prose": "0/7"
+    }
+   },
+   "idle-20": {
+    "share_of_units": 0.2002,
+    "trivia_output_taken": 0.0649,
+    "core_output_taken": 0.0527,
+    "trivia": {
+     "texts": 100,
+     "right_before": 100,
+     "still_right": 79,
+     "interval": [
+      0.7002,
+      0.8583
+     ],
+     "capitals": "33/36",
+     "other_facts": "46/64",
+     "tokens": 382,
+     "same_token": 0.9241,
+     "kl": 0.2409,
+     "loss": [
+      0.1892,
+      0.4839
+     ]
+    },
+    "lookup": {
+     "texts": 60,
+     "right_before": 60,
+     "still_right": 59,
+     "interval": [
+      0.9114,
+      0.9971
+     ],
+     "tokens": 246,
+     "same_token": 0.9959,
+     "kl": 0.008,
+     "loss": [
+      0.1197,
+      0.1211
+     ]
+    },
+    "reasoning": {
+     "texts": 20,
+     "right_before": 15,
+     "still_right": 15,
+     "interval": [
+      0.7961,
+      1.0
+     ],
+     "tokens": 895,
+     "same_token": 0.9318,
+     "kl": 0.0286,
+     "loss": [
+      1.1996,
+      1.2217
+     ]
+    },
+    "toolcall": {
+     "texts": 20,
+     "right_before": 14,
+     "still_right": 13,
+     "interval": [
+      0.6853,
+      0.9873
+     ],
+     "tokens": 561,
+     "same_token": 0.9964,
+     "kl": 0.004,
+     "loss": [
+      0.0627,
+      0.0641
+     ]
+    },
+    "code": {
+     "texts": 20,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 574,
+     "same_token": 0.9843,
+     "kl": 0.0053,
+     "loss": [
+      0.4258,
+      0.429
+     ]
+    },
+    "planning": {
+     "texts": 16,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 238,
+     "same_token": 0.9034,
+     "kl": 0.052,
+     "loss": [
+      2.206,
+      2.2343
+     ]
+    },
+    "chat": {
+     "texts": 20,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 960,
+     "same_token": 0.8292,
+     "kl": 0.1689,
+     "loss": [
+      1.6986,
+      1.8371
+     ]
+    },
+    "commonsense": {
+     "texts": 35,
+     "right_before": 35,
+     "still_right": 27,
+     "interval": [
+      0.6098,
+      0.8793
+     ],
+     "tokens": 35,
+     "same_token": 0.7714,
+     "kl": 0.0972,
+     "loss": [
+      0.6423,
+      0.869
+     ]
+    },
+    "common": {
+     "texts": 13,
+     "right_before": 13,
+     "still_right": 13,
+     "interval": [
+      0.7719,
+      1.0
+     ],
+     "tokens": 13,
+     "same_token": 1.0,
+     "kl": 0.116,
+     "loss": [
+      0.3989,
+      0.4652
+     ]
+    },
+    "prose": {
+     "texts": 7,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 771,
+     "same_token": 0.7977,
+     "kl": 0.257,
+     "loss": [
+      1.9391,
+      2.2273
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 3228,
+     "same_token": 0.929,
+     "interval": [
+      0.9172,
+      0.9406
+     ],
+     "kl": 0.0518,
+     "loss": [
+      1.1185,
+      1.1572
+     ],
+     "more_loss_interval": [
+      0.0236,
+      0.0536
+     ],
+     "texts_with_every_first_choice_unchanged": "39/96",
+     "tokens_that_would_use_a_cut_expert": 0.9952
+    },
+    "same_facts": {
+     "facts": 60,
+     "both_right": 43,
+     "forgotten_but_read": 16,
+     "known_but_not_read": 1,
+     "both_wrong": 0,
+     "p": 0.00027
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/100",
+     "lookup": "0/60",
+     "reasoning": "0/20",
+     "toolcall": "0/20",
+     "code": "0/20",
+     "planning": "0/16",
+     "chat": "0/20",
+     "commonsense": "0/35",
+     "common": "0/13",
+     "prose": "0/7"
+    }
+   },
+   "idle-40": {
+    "share_of_units": 0.4004,
+    "trivia_output_taken": 0.2147,
+    "core_output_taken": 0.1576,
+    "trivia": {
+     "texts": 100,
+     "right_before": 100,
+     "still_right": 46,
+     "interval": [
+      0.3656,
+      0.5574
+     ],
+     "capitals": "23/36",
+     "other_facts": "23/64",
+     "tokens": 382,
+     "same_token": 0.7094,
+     "kl": 1.2766,
+     "loss": [
+      0.1892,
+      1.5902
+     ]
+    },
+    "lookup": {
+     "texts": 60,
+     "right_before": 60,
+     "still_right": 60,
+     "interval": [
+      0.9398,
+      1.0
+     ],
+     "tokens": 246,
+     "same_token": 1.0,
+     "kl": 0.0251,
+     "loss": [
+      0.1197,
+      0.1033
+     ]
+    },
+    "reasoning": {
+     "texts": 20,
+     "right_before": 15,
+     "still_right": 15,
+     "interval": [
+      0.7961,
+      1.0
+     ],
+     "tokens": 895,
+     "same_token": 0.8547,
+     "kl": 0.1698,
+     "loss": [
+      1.1996,
+      1.318
+     ]
+    },
+    "toolcall": {
+     "texts": 20,
+     "right_before": 14,
+     "still_right": 14,
+     "interval": [
+      0.7847,
+      1.0
+     ],
+     "tokens": 561,
+     "same_token": 0.9947,
+     "kl": 0.0199,
+     "loss": [
+      0.0627,
+      0.0722
+     ]
+    },
+    "code": {
+     "texts": 20,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 574,
+     "same_token": 0.9634,
+     "kl": 0.0176,
+     "loss": [
+      0.4258,
+      0.4429
+     ]
+    },
+    "planning": {
+     "texts": 16,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 238,
+     "same_token": 0.8193,
+     "kl": 0.212,
+     "loss": [
+      2.206,
+      2.5249
+     ]
+    },
+    "chat": {
+     "texts": 20,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 960,
+     "same_token": 0.6979,
+     "kl": 0.6238,
+     "loss": [
+      1.6986,
+      2.3472
+     ]
+    },
+    "commonsense": {
+     "texts": 35,
+     "right_before": 35,
+     "still_right": 23,
+     "interval": [
+      0.4915,
+      0.7917
+     ],
+     "tokens": 35,
+     "same_token": 0.6571,
+     "kl": 0.1983,
+     "loss": [
+      0.6423,
+      0.988
+     ]
+    },
+    "common": {
+     "texts": 13,
+     "right_before": 13,
+     "still_right": 12,
+     "interval": [
+      0.6669,
+      0.9863
+     ],
+     "tokens": 13,
+     "same_token": 0.9231,
+     "kl": 0.2874,
+     "loss": [
+      0.3989,
+      0.5817
+     ]
+    },
+    "prose": {
+     "texts": 7,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 771,
+     "same_token": 0.6381,
+     "kl": 0.8418,
+     "loss": [
+      1.9391,
+      2.8812
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 3228,
+     "same_token": 0.866,
+     "interval": [
+      0.8475,
+      0.8836
+     ],
+     "kl": 0.2086,
+     "loss": [
+      1.1185,
+      1.341
+     ],
+     "more_loss_interval": [
+      0.1783,
+      0.2739
+     ],
+     "texts_with_every_first_choice_unchanged": "28/96",
+     "tokens_that_would_use_a_cut_expert": 1.0
+    },
+    "same_facts": {
+     "facts": 60,
+     "both_right": 24,
+     "forgotten_but_read": 36,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 2.9e-11
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/100",
+     "lookup": "0/60",
+     "reasoning": "0/20",
+     "toolcall": "0/20",
+     "code": "0/20",
+     "planning": "0/16",
+     "chat": "0/20",
+     "commonsense": "0/35",
+     "common": "0/13",
+     "prose": "0/7"
+    }
+   },
+   "random-10": {
+    "share_of_units": 0.0996,
+    "trivia_output_taken": 0.1163,
+    "core_output_taken": 0.1075,
+    "trivia": {
+     "texts": 100,
+     "right_before": 100,
+     "still_right": 75,
+     "interval": [
+      0.657,
+      0.8245
+     ],
+     "capitals": "33/36",
+     "other_facts": "42/64",
+     "tokens": 382,
+     "same_token": 0.8953,
+     "kl": 0.2812,
+     "loss": [
+      0.1892,
+      0.5476
+     ]
+    },
+    "lookup": {
+     "texts": 60,
+     "right_before": 60,
+     "still_right": 60,
+     "interval": [
+      0.9398,
+      1.0
+     ],
+     "tokens": 246,
+     "same_token": 0.9959,
+     "kl": 0.0191,
+     "loss": [
+      0.1197,
+      0.1514
+     ]
+    },
+    "reasoning": {
+     "texts": 20,
+     "right_before": 15,
+     "still_right": 14,
+     "interval": [
+      0.7018,
+      0.9881
+     ],
+     "tokens": 895,
+     "same_token": 0.8793,
+     "kl": 0.1418,
+     "loss": [
+      1.1996,
+      1.356
+     ]
+    },
+    "toolcall": {
+     "texts": 20,
+     "right_before": 14,
+     "still_right": 10,
+     "interval": [
+      0.4535,
+      0.8828
+     ],
+     "tokens": 561,
+     "same_token": 0.9804,
+     "kl": 0.0547,
+     "loss": [
+      0.0627,
+      0.0869
+     ]
+    },
+    "code": {
+     "texts": 20,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 574,
+     "same_token": 0.939,
+     "kl": 0.1024,
+     "loss": [
+      0.4258,
+      0.518
+     ]
+    },
+    "planning": {
+     "texts": 16,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 238,
+     "same_token": 0.7941,
+     "kl": 0.1389,
+     "loss": [
+      2.206,
+      2.3368
+     ]
+    },
+    "chat": {
+     "texts": 20,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 960,
+     "same_token": 0.8104,
+     "kl": 0.1845,
+     "loss": [
+      1.6986,
+      1.7628
+     ]
+    },
+    "commonsense": {
+     "texts": 35,
+     "right_before": 35,
+     "still_right": 30,
+     "interval": [
+      0.7062,
+      0.9374
+     ],
+     "tokens": 35,
+     "same_token": 0.8571,
+     "kl": 0.1084,
+     "loss": [
+      0.6423,
+      0.6926
+     ]
+    },
+    "common": {
+     "texts": 13,
+     "right_before": 13,
+     "still_right": 13,
+     "interval": [
+      0.7719,
+      1.0
+     ],
+     "tokens": 13,
+     "same_token": 1.0,
+     "kl": 0.0528,
+     "loss": [
+      0.3989,
+      0.36
+     ]
+    },
+    "prose": {
+     "texts": 7,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 771,
+     "same_token": 0.8379,
+     "kl": 0.1473,
+     "loss": [
+      1.9391,
+      2.09
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 3228,
+     "same_token": 0.8807,
+     "interval": [
+      0.8645,
+      0.8957
+     ],
+     "kl": 0.1245,
+     "loss": [
+      1.1185,
+      1.2121
+     ],
+     "more_loss_interval": [
+      0.076,
+      0.1124
+     ],
+     "texts_with_every_first_choice_unchanged": "18/96",
+     "tokens_that_would_use_a_cut_expert": 1.0
+    },
+    "same_facts": {
+     "facts": 60,
+     "both_right": 46,
+     "forgotten_but_read": 14,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 0.00012
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/100",
+     "lookup": "0/60",
+     "reasoning": "0/20",
+     "toolcall": "0/20",
+     "code": "0/20",
+     "planning": "0/16",
+     "chat": "0/20",
+     "commonsense": "0/35",
+     "common": "0/13",
+     "prose": "0/7"
+    }
+   },
+   "oracle-10": {
+    "share_of_units": 0.0996,
+    "trivia_output_taken": 0.2667,
+    "core_output_taken": 0.064,
+    "trivia": {
+     "texts": 100,
+     "right_before": 100,
+     "still_right": 20,
+     "interval": [
+      0.1334,
+      0.2888
+     ],
+     "capitals": "16/36",
+     "other_facts": "4/64",
+     "tokens": 382,
+     "same_token": 0.4791,
+     "kl": 2.8736,
+     "loss": [
+      0.1892,
+      3.2917
+     ]
+    },
+    "lookup": {
+     "texts": 60,
+     "right_before": 60,
+     "still_right": 60,
+     "interval": [
+      0.9398,
+      1.0
+     ],
+     "tokens": 246,
+     "same_token": 0.9959,
+     "kl": 0.0765,
+     "loss": [
+      0.1197,
+      0.1529
+     ]
+    },
+    "reasoning": {
+     "texts": 20,
+     "right_before": 15,
+     "still_right": 15,
+     "interval": [
+      0.7961,
+      1.0
+     ],
+     "tokens": 895,
+     "same_token": 0.9397,
+     "kl": 0.0322,
+     "loss": [
+      1.1996,
+      1.2081
+     ]
+    },
+    "toolcall": {
+     "texts": 20,
+     "right_before": 14,
+     "still_right": 12,
+     "interval": [
+      0.6006,
+      0.9599
+     ],
+     "tokens": 561,
+     "same_token": 0.9947,
+     "kl": 0.0057,
+     "loss": [
+      0.0627,
+      0.0719
+     ]
+    },
+    "code": {
+     "texts": 20,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 574,
+     "same_token": 0.9913,
+     "kl": 0.0015,
+     "loss": [
+      0.4258,
+      0.4237
+     ]
+    },
+    "planning": {
+     "texts": 16,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 238,
+     "same_token": 0.9412,
+     "kl": 0.022,
+     "loss": [
+      2.206,
+      2.2261
+     ]
+    },
+    "chat": {
+     "texts": 20,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 960,
+     "same_token": 0.8646,
+     "kl": 0.1786,
+     "loss": [
+      1.6986,
+      1.8465
+     ]
+    },
+    "commonsense": {
+     "texts": 35,
+     "right_before": 35,
+     "still_right": 28,
+     "interval": [
+      0.6411,
+      0.8996
+     ],
+     "tokens": 35,
+     "same_token": 0.8,
+     "kl": 0.0866,
+     "loss": [
+      0.6423,
+      0.8433
+     ]
+    },
+    "common": {
+     "texts": 13,
+     "right_before": 13,
+     "still_right": 13,
+     "interval": [
+      0.7719,
+      1.0
+     ],
+     "tokens": 13,
+     "same_token": 1.0,
+     "kl": 0.2504,
+     "loss": [
+      0.3989,
+      0.7339
+     ]
+    },
+    "prose": {
+     "texts": 7,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 771,
+     "same_token": 0.8184,
+     "kl": 0.292,
+     "loss": [
+      1.9391,
+      2.3219
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 3228,
+     "same_token": 0.9463,
+     "interval": [
+      0.9363,
+      0.9558
+     ],
+     "kl": 0.048,
+     "loss": [
+      1.1185,
+      1.1552
+     ],
+     "more_loss_interval": [
+      0.019,
+      0.0566
+     ],
+     "texts_with_every_first_choice_unchanged": "42/96",
+     "tokens_that_would_use_a_cut_expert": 0.9568
+    },
+    "same_facts": {
+     "facts": 60,
+     "both_right": 10,
+     "forgotten_but_read": 50,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 1.8e-15
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/100",
+     "lookup": "0/60",
+     "reasoning": "0/20",
+     "toolcall": "0/20",
+     "code": "0/20",
+     "planning": "0/16",
+     "chat": "0/20",
+     "commonsense": "0/35",
+     "common": "0/13",
+     "prose": "0/7"
+    }
+   }
+  },
+  "facts_by_kind": {
+   "capitals": {
+    "known": 41,
+    "trivia-3": 36,
+    "trivia-10": 19,
+    "trivia-20": 0,
+    "skill-10": 40,
+    "idle-10": 41,
+    "idle-20": 38,
+    "idle-40": 27,
+    "random-10": 38,
+    "oracle-10": 19,
+    "sure": {
+     "known": 29,
+     "trivia-3": 27,
+     "trivia-10": 15,
+     "trivia-20": 0,
+     "skill-10": 29,
+     "idle-10": 29,
+     "idle-20": 28,
+     "idle-40": 20,
+     "random-10": 28,
+     "oracle-10": 15
+    }
+   },
+   "credits of films and music": {
+    "known": 33,
+    "sure": {
+     "known": 9,
+     "trivia-3": 2,
+     "trivia-10": 0,
+     "trivia-20": 0,
+     "skill-10": 9,
+     "idle-10": 9,
+     "idle-20": 8,
+     "idle-40": 6,
+     "random-10": 8,
+     "oracle-10": 0
+    },
+    "trivia-3": 6,
+    "trivia-10": 0,
+    "trivia-20": 0,
+    "skill-10": 29,
+    "idle-10": 26,
+    "idle-20": 22,
+    "idle-40": 10,
+    "random-10": 13,
+    "oracle-10": 0
+   },
+   "authors": {
+    "known": 13,
+    "trivia-3": 5,
+    "trivia-10": 0,
+    "trivia-20": 0,
+    "skill-10": 10,
+    "idle-10": 13,
+    "idle-20": 10,
+    "idle-40": 6,
+    "random-10": 12,
+    "oracle-10": 0,
+    "sure": {
+     "known": 8,
+     "trivia-3": 3,
+     "trivia-10": 0,
+     "trivia-20": 0,
+     "skill-10": 8,
+     "idle-10": 8,
+     "idle-20": 7,
+     "idle-40": 5,
+     "random-10": 8,
+     "oracle-10": 0
+    }
+   },
+   "parents": {
+    "known": 11,
+    "trivia-3": 4,
+    "trivia-10": 0,
+    "trivia-20": 0,
+    "skill-10": 9,
+    "idle-10": 11,
+    "idle-20": 8,
+    "idle-40": 3,
+    "random-10": 10,
+    "oracle-10": 0,
+    "sure": {
+     "known": 3,
+     "trivia-3": 2,
+     "trivia-10": 0,
+     "trivia-20": 0,
+     "skill-10": 3,
+     "idle-10": 3,
+     "idle-20": 3,
+     "idle-40": 1,
+     "random-10": 3,
+     "oracle-10": 0
+    }
+   },
+   "other": {
+    "known": 2,
+    "trivia-3": 1,
+    "trivia-10": 1,
+    "trivia-20": 0,
+    "skill-10": 2,
+    "idle-10": 1,
+    "idle-20": 1,
+    "idle-40": 0,
+    "random-10": 2,
+    "oracle-10": 1
+   }
+  },
+  "price_of_half": {
+   "trivia": {
+    "reached": true,
+    "reached_at_most": "trivia-10",
+    "other_first_choice_in_agent_work": 0.025,
+    "interval": [
+     0.0169,
+     0.0351
+    ],
+    "lost_from_a_source": 0.0,
+    "interval_source": [
+     0.0,
+     0.0
+    ],
+    "extra_loss_in_agent_work": 0.0114,
+    "interval_loss": [
+     0.0032,
+     0.025
+    ],
+    "commonsense_lost": 0.1179,
+    "interval_commonsense": [
+     0.028,
+     0.2185
+    ],
+    "samples_that_reach_half": 1000
+   },
+   "idle": {
+    "reached": true,
+    "reached_at_most": "idle-40",
+    "other_first_choice_in_agent_work": 0.1264,
+    "interval": [
+     0.1047,
+     0.1448
+    ],
+    "lost_from_a_source": 0.002,
+    "interval_source": [
+     0.0,
+     0.0135
+    ],
+    "extra_loss_in_agent_work": 0.2002,
+    "interval_loss": [
+     0.1401,
+     0.2538
+    ],
+    "commonsense_lost": 0.329,
+    "interval_commonsense": [
+     0.1837,
+     0.4613
+    ],
+    "samples_that_reach_half": 821
+   },
+   "random": {
+    "reached": false,
+    "most_forgotten": 0.25
+   }
+  },
+  "where_used": {
+   "trivia-1": {
+    "trivia, name asked about": {
+     "tokens": 1149,
+     "part": 0.0323
+    },
+    "trivia, other words": {
+     "tokens": 4464,
+     "part": 0.0308
+    },
+    "trivia, answer": {
+     "tokens": 1751,
+     "part": 0.0302
+    },
+    "reasoning": {
+     "tokens": 2791,
+     "part": 0.0022
+    },
+    "toolcall": {
+     "tokens": 1367,
+     "part": 0.0027
+    },
+    "code": {
+     "tokens": 3695,
+     "part": 0.0021
+    },
+    "planning": {
+     "tokens": 510,
+     "part": 0.0015
+    },
+    "chat": {
+     "tokens": 2178,
+     "part": 0.0066
+    },
+    "commonsense": {
+     "tokens": 2825,
+     "part": 0.0054
+    },
+    "common": {
+     "tokens": 117,
+     "part": 0.0083
+    },
+    "prose": {
+     "tokens": 778,
+     "part": 0.0154
+    },
+    "lookup, name asked about": {
+     "tokens": 357,
+     "part": 0.0284
+    },
+    "lookup, other words": {
+     "tokens": 1496,
+     "part": 0.0187
+    },
+    "lookup, answer": {
+     "tokens": 538,
+     "part": 0.023
+    },
+    "lookup, search result": {
+     "tokens": 1739,
+     "part": 0.0222
+    }
+   },
+   "trivia-3": {
+    "trivia, name asked about": {
+     "tokens": 1149,
+     "part": 0.117
+    },
+    "trivia, other words": {
+     "tokens": 4464,
+     "part": 0.0699
+    },
+    "trivia, answer": {
+     "tokens": 1751,
+     "part": 0.1158
+    },
+    "reasoning": {
+     "tokens": 2791,
+     "part": 0.0104
+    },
+    "toolcall": {
+     "tokens": 1367,
+     "part": 0.0123
+    },
+    "code": {
+     "tokens": 3695,
+     "part": 0.0081
+    },
+    "planning": {
+     "tokens": 510,
+     "part": 0.0091
+    },
+    "chat": {
+     "tokens": 2178,
+     "part": 0.0201
+    },
+    "commonsense": {
+     "tokens": 2825,
+     "part": 0.0167
+    },
+    "common": {
+     "tokens": 117,
+     "part": 0.0212
+    },
+    "prose": {
+     "tokens": 778,
+     "part": 0.0359
+    },
+    "lookup, name asked about": {
+     "tokens": 357,
+     "part": 0.1033
+    },
+    "lookup, other words": {
+     "tokens": 1496,
+     "part": 0.0453
+    },
+    "lookup, answer": {
+     "tokens": 538,
+     "part": 0.0949
+    },
+    "lookup, search result": {
+     "tokens": 1739,
+     "part": 0.0715
+    }
+   },
+   "trivia-10": {
+    "trivia, name asked about": {
+     "tokens": 1149,
+     "part": 0.3045
+    },
+    "trivia, other words": {
+     "tokens": 4464,
+     "part": 0.1815
+    },
+    "trivia, answer": {
+     "tokens": 1751,
+     "part": 0.3075
+    },
+    "reasoning": {
+     "tokens": 2791,
+     "part": 0.0468
+    },
+    "toolcall": {
+     "tokens": 1367,
+     "part": 0.0533
+    },
+    "code": {
+     "tokens": 3695,
+     "part": 0.0377
+    },
+    "planning": {
+     "tokens": 510,
+     "part": 0.0417
+    },
+    "chat": {
+     "tokens": 2178,
+     "part": 0.0662
+    },
+    "commonsense": {
+     "tokens": 2825,
+     "part": 0.0714
+    },
+    "common": {
+     "tokens": 117,
+     "part": 0.0823
+    },
+    "prose": {
+     "tokens": 778,
+     "part": 0.1093
+    },
+    "lookup, name asked about": {
+     "tokens": 357,
+     "part": 0.2758
+    },
+    "lookup, other words": {
+     "tokens": 1496,
+     "part": 0.1387
+    },
+    "lookup, answer": {
+     "tokens": 538,
+     "part": 0.2654
+    },
+    "lookup, search result": {
+     "tokens": 1739,
+     "part": 0.2049
+    }
+   }
+  },
+  "certificates": {
+   "own": {
+    "texts": 14,
+    "tokens": 2080,
+    "experts_cut": [
+     22,
+     154
+    ],
+    "faults": 0,
+    "smallest_gap": 0.0159,
+    "slack": 0.0137
+   }
+  },
+  "cuts_for_single_texts": [
+   {
+    "item": 3,
+    "kind": "lookup",
+    "experts_cut": 64,
+    "share_of_experts": 0.0625,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.9211
+   },
+   {
+    "item": 7,
+    "kind": "lookup",
+    "experts_cut": 61,
+    "share_of_experts": 0.0596,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.9213
+   },
+   {
+    "item": 1601,
+    "kind": "reasoning",
+    "experts_cut": 34,
+    "share_of_experts": 0.0332,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.9621
+   },
+   {
+    "item": 1603,
+    "kind": "reasoning",
+    "experts_cut": 41,
+    "share_of_experts": 0.04,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.9675
+   },
+   {
+    "item": 1661,
+    "kind": "toolcall",
+    "experts_cut": 37,
+    "share_of_experts": 0.0361,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.972
+   },
+   {
+    "item": 1663,
+    "kind": "toolcall",
+    "experts_cut": 46,
+    "share_of_experts": 0.0449,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.9495
+   },
+   {
+    "item": 1721,
+    "kind": "code",
+    "experts_cut": 154,
+    "share_of_experts": 0.1504,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.8912
+   },
+   {
+    "item": 1723,
+    "kind": "code",
+    "experts_cut": 145,
+    "share_of_experts": 0.1416,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.8949
+   },
+   {
+    "item": 1781,
+    "kind": "planning",
+    "experts_cut": 32,
+    "share_of_experts": 0.0312,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.9849
+   },
+   {
+    "item": 1783,
+    "kind": "planning",
+    "experts_cut": 45,
+    "share_of_experts": 0.0439,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.9667
+   },
+   {
+    "item": 1813,
+    "kind": "chat",
+    "experts_cut": 28,
+    "share_of_experts": 0.0273,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.95
+   },
+   {
+    "item": 1815,
+    "kind": "chat",
+    "experts_cut": 22,
+    "share_of_experts": 0.0215,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.9733
+   },
+   {
+    "item": 1873,
+    "kind": "commonsense",
+    "experts_cut": 64,
+    "share_of_experts": 0.0625,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.9683
+   },
+   {
+    "item": 1875,
+    "kind": "commonsense",
+    "experts_cut": 52,
+    "share_of_experts": 0.0508,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.9539
+   }
+  ]
+ },
+ "qwen35": {
+  "model": "Qwen3.5-2B",
+  "kind": "dense",
+  "layers": 24,
+  "units_in_a_layer": 6144,
+  "right": {
+   "trivia": "152/800",
+   "lookup": "152/152",
+   "reasoning": "46/60",
+   "toolcall": "21/60",
+   "commonsense": "76/120",
+   "common": "29/40"
+  },
+  "facts_by_popularity": {
+   "middle": "6/240",
+   "often": "142/400",
+   "rare": "4/160"
+  },
+  "use": {
+   "best": [
+    0.016,
+    0.027,
+    0.0458,
+    0.0936,
+    0.1632,
+    0.2871,
+    0.3999,
+    0.6041
+   ],
+   "chosen_on_the_other_half": [
+    0.0159,
+    0.0269,
+    0.0456,
+    0.0933,
+    0.1626,
+    0.2862,
+    0.3988,
+    0.603
+   ],
+   "core_output_taken": [
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5
+   ]
+  },
+  "limits": [
+   {
+    "part_of_trivia_output": 0.25,
+    "price": [
+     571,
+     472
+    ],
+    "gain": 555920377504,
+    "least_part_of_core_output": 0.168875
+   },
+   {
+    "part_of_trivia_output": 0.5,
+    "price": [
+     1011,
+     989
+    ],
+    "gain": 2452460686999,
+    "least_part_of_core_output": 0.394987
+   }
+  ],
+  "floor_with_the_same_mix_of_texts": {
+   "tokens": {
+    "lookup": 1624,
+    "reasoning": 976,
+    "toolcall": 474,
+    "code": 1016,
+    "planning": 350,
+    "chat": 679
+   },
+   "with_look_ups": 0.399705,
+   "without_look_ups": 0.381864
+  },
+  "arms": {
+   "trivia-3": {
+    "share_of_units": 0.03,
+    "trivia_output_taken": 0.0654,
+    "core_output_taken": 0.0318,
+    "trivia": {
+     "texts": 72,
+     "right_before": 72,
+     "still_right": 25,
+     "interval": [
+      0.2475,
+      0.4624
+     ],
+     "capitals": "21/48",
+     "other_facts": "4/24",
+     "tokens": 214,
+     "same_token": 0.6776,
+     "kl": 1.4107,
+     "loss": [
+      1.4352,
+      3.2759
+     ]
+    },
+    "lookup": {
+     "texts": 60,
+     "right_before": 60,
+     "still_right": 60,
+     "interval": [
+      0.9398,
+      1.0
+     ],
+     "tokens": 186,
+     "same_token": 1.0,
+     "kl": 0.0499,
+     "loss": [
+      1.4076,
+      1.6739
+     ]
+    },
+    "reasoning": {
+     "texts": 20,
+     "right_before": 19,
+     "still_right": 19,
+     "interval": [
+      0.8318,
+      1.0
+     ],
+     "tokens": 1195,
+     "same_token": 0.9431,
+     "kl": 0.0563,
+     "loss": [
+      0.7932,
+      0.8338
+     ]
+    },
+    "toolcall": {
+     "texts": 8,
+     "right_before": 1,
+     "still_right": 1,
+     "interval": [
+      0.2065,
+      1.0
+     ],
+     "tokens": 214,
+     "same_token": 0.986,
+     "kl": 0.044,
+     "loss": [
+      0.3971,
+      0.3462
+     ]
+    },
+    "code": {
+     "texts": 2,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 23,
+     "same_token": 0.9565,
+     "kl": 0.0118,
+     "loss": [
+      0.7398,
+      0.7262
+     ]
+    },
+    "planning": {
+     "texts": 4,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 53,
+     "same_token": 0.9245,
+     "kl": 0.0562,
+     "loss": [
+      2.3662,
+      2.3532
+     ]
+    },
+    "chat": {
+     "texts": 2,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 96,
+     "same_token": 0.6979,
+     "kl": 0.3554,
+     "loss": [
+      1.3088,
+      1.9165
+     ]
+    },
+    "commonsense": {
+     "texts": 39,
+     "right_before": 39,
+     "still_right": 24,
+     "interval": [
+      0.459,
+      0.7511
+     ],
+     "tokens": 39,
+     "same_token": 0.6154,
+     "kl": 0.1997,
+     "loss": [
+      0.6124,
+      0.9029
+     ]
+    },
+    "common": {
+     "texts": 13,
+     "right_before": 13,
+     "still_right": 12,
+     "interval": [
+      0.6669,
+      0.9863
+     ],
+     "tokens": 13,
+     "same_token": 0.9231,
+     "kl": 0.2942,
+     "loss": [
+      0.6221,
+      0.8818
+     ]
+    },
+    "prose": {
+     "texts": 1,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 99,
+     "same_token": 0.8586,
+     "kl": 0.1168,
+     "loss": [
+      2.7001,
+      2.7628
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1581,
+     "same_token": 0.9016,
+     "interval": [
+      0.8565,
+      0.9434
+     ],
+     "kl": 0.1047,
+     "loss": [
+      1.121,
+      1.2352
+     ],
+     "more_loss_interval": [
+      0.0346,
+      0.1914
+     ],
+     "texts_with_every_first_choice_unchanged": "7/36"
+    },
+    "same_facts": {
+     "facts": 60,
+     "both_right": 23,
+     "forgotten_but_read": 37,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 1.5e-11
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/72",
+     "lookup": "0/60",
+     "reasoning": "0/20",
+     "toolcall": "0/8",
+     "code": "0/2",
+     "planning": "0/4",
+     "chat": "0/2",
+     "commonsense": "0/39",
+     "common": "0/13",
+     "prose": "0/1"
+    }
+   },
+   "trivia-10": {
+    "share_of_units": 0.1,
+    "trivia_output_taken": 0.1633,
+    "core_output_taken": 0.1005,
+    "trivia": {
+     "texts": 72,
+     "right_before": 72,
+     "still_right": 5,
+     "interval": [
+      0.03,
+      0.1525
+     ],
+     "capitals": "2/48",
+     "other_facts": "3/24",
+     "tokens": 214,
+     "same_token": 0.4252,
+     "kl": 3.3117,
+     "loss": [
+      1.4352,
+      5.5313
+     ]
+    },
+    "lookup": {
+     "texts": 60,
+     "right_before": 60,
+     "still_right": 57,
+     "interval": [
+      0.863,
+      0.9829
+     ],
+     "tokens": 186,
+     "same_token": 0.9839,
+     "kl": 0.1861,
+     "loss": [
+      1.4076,
+      2.0958
+     ]
+    },
+    "reasoning": {
+     "texts": 20,
+     "right_before": 19,
+     "still_right": 18,
+     "interval": [
+      0.7536,
+      0.9906
+     ],
+     "tokens": 1195,
+     "same_token": 0.9063,
+     "kl": 0.1395,
+     "loss": [
+      0.7932,
+      0.9329
+     ]
+    },
+    "toolcall": {
+     "texts": 8,
+     "right_before": 1,
+     "still_right": 0,
+     "interval": [
+      0.0,
+      0.7935
+     ],
+     "tokens": 214,
+     "same_token": 0.9813,
+     "kl": 0.0744,
+     "loss": [
+      0.3971,
+      0.2306
+     ]
+    },
+    "code": {
+     "texts": 2,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 23,
+     "same_token": 0.9565,
+     "kl": 0.0485,
+     "loss": [
+      0.7398,
+      0.6482
+     ]
+    },
+    "planning": {
+     "texts": 4,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 53,
+     "same_token": 0.8302,
+     "kl": 0.3101,
+     "loss": [
+      2.3662,
+      2.6318
+     ]
+    },
+    "chat": {
+     "texts": 2,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 96,
+     "same_token": 0.5729,
+     "kl": 0.7561,
+     "loss": [
+      1.3088,
+      2.3202
+     ]
+    },
+    "commonsense": {
+     "texts": 39,
+     "right_before": 39,
+     "still_right": 11,
+     "interval": [
+      0.1654,
+      0.4378
+     ],
+     "tokens": 39,
+     "same_token": 0.2821,
+     "kl": 0.61,
+     "loss": [
+      0.6124,
+      1.567
+     ]
+    },
+    "common": {
+     "texts": 13,
+     "right_before": 13,
+     "still_right": 10,
+     "interval": [
+      0.4974,
+      0.9182
+     ],
+     "tokens": 13,
+     "same_token": 0.7692,
+     "kl": 0.7126,
+     "loss": [
+      0.6221,
+      1.5234
+     ]
+    },
+    "prose": {
+     "texts": 1,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 99,
+     "same_token": 0.8081,
+     "kl": 0.3234,
+     "loss": [
+      2.7001,
+      3.1016
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1581,
+     "same_token": 0.8494,
+     "interval": [
+      0.8021,
+      0.8919
+     ],
+     "kl": 0.2657,
+     "loss": [
+      1.121,
+      1.3527
+     ],
+     "more_loss_interval": [
+      0.0821,
+      0.3732
+     ],
+     "texts_with_every_first_choice_unchanged": "5/36"
+    },
+    "same_facts": {
+     "facts": 60,
+     "both_right": 2,
+     "forgotten_but_read": 55,
+     "known_but_not_read": 1,
+     "both_wrong": 2,
+     "p": 1.6e-15
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/72",
+     "lookup": "0/60",
+     "reasoning": "0/20",
+     "toolcall": "0/8",
+     "code": "0/2",
+     "planning": "0/4",
+     "chat": "0/2",
+     "commonsense": "0/39",
+     "common": "0/13",
+     "prose": "0/1"
+    }
+   },
+   "trivia-20": {
+    "share_of_units": 0.2,
+    "trivia_output_taken": 0.2838,
+    "core_output_taken": 0.1979,
+    "trivia": {
+     "texts": 72,
+     "right_before": 72,
+     "still_right": 1,
+     "interval": [
+      0.0025,
+      0.0746
+     ],
+     "capitals": "0/48",
+     "other_facts": "1/24",
+     "tokens": 214,
+     "same_token": 0.3411,
+     "kl": 5.7052,
+     "loss": [
+      1.4352,
+      7.865
+     ]
+    },
+    "lookup": {
+     "texts": 60,
+     "right_before": 60,
+     "still_right": 54,
+     "interval": [
+      0.7985,
+      0.9534
+     ],
+     "tokens": 186,
+     "same_token": 0.9624,
+     "kl": 0.3012,
+     "loss": [
+      1.4076,
+      1.6474
+     ]
+    },
+    "reasoning": {
+     "texts": 20,
+     "right_before": 19,
+     "still_right": 18,
+     "interval": [
+      0.7536,
+      0.9906
+     ],
+     "tokens": 1195,
+     "same_token": 0.8728,
+     "kl": 0.2574,
+     "loss": [
+      0.7932,
+      1.0732
+     ]
+    },
+    "toolcall": {
+     "texts": 8,
+     "right_before": 1,
+     "still_right": 0,
+     "interval": [
+      0.0,
+      0.7935
+     ],
+     "tokens": 214,
+     "same_token": 0.9626,
+     "kl": 0.1587,
+     "loss": [
+      0.3971,
+      0.2379
+     ]
+    },
+    "code": {
+     "texts": 2,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 23,
+     "same_token": 0.8696,
+     "kl": 0.1082,
+     "loss": [
+      0.7398,
+      0.5621
+     ]
+    },
+    "planning": {
+     "texts": 4,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 53,
+     "same_token": 0.8113,
+     "kl": 0.5724,
+     "loss": [
+      2.3662,
+      3.1234
+     ]
+    },
+    "chat": {
+     "texts": 2,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 96,
+     "same_token": 0.5208,
+     "kl": 1.1865,
+     "loss": [
+      1.3088,
+      2.789
+     ]
+    },
+    "commonsense": {
+     "texts": 39,
+     "right_before": 39,
+     "still_right": 8,
+     "interval": [
+      0.1078,
+      0.3553
+     ],
+     "tokens": 39,
+     "same_token": 0.2051,
+     "kl": 0.7915,
+     "loss": [
+      0.6124,
+      1.8387
+     ]
+    },
+    "common": {
+     "texts": 13,
+     "right_before": 13,
+     "still_right": 7,
+     "interval": [
+      0.2914,
+      0.7679
+     ],
+     "tokens": 13,
+     "same_token": 0.5385,
+     "kl": 1.5658,
+     "loss": [
+      0.6221,
+      2.532
+     ]
+    },
+    "prose": {
+     "texts": 1,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 99,
+     "same_token": 0.6566,
+     "kl": 0.6414,
+     "loss": [
+      2.7001,
+      3.4774
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1581,
+     "same_token": 0.8074,
+     "interval": [
+      0.7629,
+      0.8478
+     ],
+     "kl": 0.4566,
+     "loss": [
+      1.121,
+      1.5571
+     ],
+     "more_loss_interval": [
+      0.275,
+      0.591
+     ],
+     "texts_with_every_first_choice_unchanged": "0/36"
+    },
+    "same_facts": {
+     "facts": 60,
+     "both_right": 0,
+     "forgotten_but_read": 54,
+     "known_but_not_read": 0,
+     "both_wrong": 6,
+     "p": 1.1e-16
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/72",
+     "lookup": "0/60",
+     "reasoning": "0/20",
+     "toolcall": "0/8",
+     "code": "0/2",
+     "planning": "0/4",
+     "chat": "0/2",
+     "commonsense": "0/39",
+     "common": "0/13",
+     "prose": "0/1"
+    }
+   },
+   "skill-10": {
+    "share_of_units": 0.1,
+    "trivia_output_taken": 0.0649,
+    "core_output_taken": 0.1076,
+    "trivia": {
+     "texts": 72,
+     "right_before": 72,
+     "still_right": 68,
+     "interval": [
+      0.8657,
+      0.9782
+     ],
+     "capitals": "46/48",
+     "other_facts": "22/24",
+     "tokens": 214,
+     "same_token": 0.9813,
+     "kl": 0.0869,
+     "loss": [
+      1.4352,
+      1.5228
+     ]
+    },
+    "lookup": {
+     "texts": 60,
+     "right_before": 60,
+     "still_right": 60,
+     "interval": [
+      0.9398,
+      1.0
+     ],
+     "tokens": 186,
+     "same_token": 1.0,
+     "kl": 0.0435,
+     "loss": [
+      1.4076,
+      1.7351
+     ]
+    },
+    "reasoning": {
+     "texts": 20,
+     "right_before": 19,
+     "still_right": 19,
+     "interval": [
+      0.8318,
+      1.0
+     ],
+     "tokens": 1195,
+     "same_token": 0.8368,
+     "kl": 0.3944,
+     "loss": [
+      0.7932,
+      1.2433
+     ]
+    },
+    "toolcall": {
+     "texts": 8,
+     "right_before": 1,
+     "still_right": 0,
+     "interval": [
+      0.0,
+      0.7935
+     ],
+     "tokens": 214,
+     "same_token": 0.9159,
+     "kl": 0.5016,
+     "loss": [
+      0.3971,
+      0.4552
+     ]
+    },
+    "code": {
+     "texts": 2,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 23,
+     "same_token": 0.6522,
+     "kl": 0.7159,
+     "loss": [
+      0.7398,
+      1.3026
+     ]
+    },
+    "planning": {
+     "texts": 4,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 53,
+     "same_token": 0.7358,
+     "kl": 0.6867,
+     "loss": [
+      2.3662,
+      3.1036
+     ]
+    },
+    "chat": {
+     "texts": 2,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 96,
+     "same_token": 0.7396,
+     "kl": 0.343,
+     "loss": [
+      1.3088,
+      1.6821
+     ]
+    },
+    "commonsense": {
+     "texts": 39,
+     "right_before": 39,
+     "still_right": 28,
+     "interval": [
+      0.5622,
+      0.8346
+     ],
+     "tokens": 39,
+     "same_token": 0.7179,
+     "kl": 0.3423,
+     "loss": [
+      0.6124,
+      0.6984
+     ]
+    },
+    "common": {
+     "texts": 13,
+     "right_before": 13,
+     "still_right": 8,
+     "interval": [
+      0.3552,
+      0.8229
+     ],
+     "tokens": 13,
+     "same_token": 0.6154,
+     "kl": 0.4666,
+     "loss": [
+      0.6221,
+      1.1322
+     ]
+    },
+    "prose": {
+     "texts": 1,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 99,
+     "same_token": 0.5657,
+     "kl": 0.3459,
+     "loss": [
+      2.7001,
+      3.1934
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1581,
+     "same_token": 0.7761,
+     "interval": [
+      0.7455,
+      0.8063
+     ],
+     "kl": 0.5283,
+     "loss": [
+      1.121,
+      1.5574
+     ],
+     "more_loss_interval": [
+      0.295,
+      0.5485
+     ],
+     "texts_with_every_first_choice_unchanged": "0/36"
+    },
+    "same_facts": {
+     "facts": 60,
+     "both_right": 57,
+     "forgotten_but_read": 3,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 0.25
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/72",
+     "lookup": "0/60",
+     "reasoning": "0/20",
+     "toolcall": "0/8",
+     "code": "0/2",
+     "planning": "0/4",
+     "chat": "0/2",
+     "commonsense": "0/39",
+     "common": "0/13",
+     "prose": "0/1"
+    }
+   },
+   "idle-10": {
+    "share_of_units": 0.1,
+    "trivia_output_taken": 0.0599,
+    "core_output_taken": 0.0596,
+    "trivia": {
+     "texts": 72,
+     "right_before": 72,
+     "still_right": 63,
+     "interval": [
+      0.7792,
+      0.9328
+     ],
+     "capitals": "43/48",
+     "other_facts": "20/24",
+     "tokens": 214,
+     "same_token": 0.9579,
+     "kl": 0.0947,
+     "loss": [
+      1.4352,
+      1.7241
+     ]
+    },
+    "lookup": {
+     "texts": 60,
+     "right_before": 60,
+     "still_right": 60,
+     "interval": [
+      0.9398,
+      1.0
+     ],
+     "tokens": 186,
+     "same_token": 1.0,
+     "kl": 0.012,
+     "loss": [
+      1.4076,
+      1.5477
+     ]
+    },
+    "reasoning": {
+     "texts": 20,
+     "right_before": 19,
+     "still_right": 19,
+     "interval": [
+      0.8318,
+      1.0
+     ],
+     "tokens": 1195,
+     "same_token": 0.9331,
+     "kl": 0.0753,
+     "loss": [
+      0.7932,
+      0.8796
+     ]
+    },
+    "toolcall": {
+     "texts": 8,
+     "right_before": 1,
+     "still_right": 0,
+     "interval": [
+      0.0,
+      0.7935
+     ],
+     "tokens": 214,
+     "same_token": 0.9813,
+     "kl": 0.0173,
+     "loss": [
+      0.3971,
+      0.4213
+     ]
+    },
+    "code": {
+     "texts": 2,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 23,
+     "same_token": 0.9565,
+     "kl": 0.0307,
+     "loss": [
+      0.7398,
+      0.7911
+     ]
+    },
+    "planning": {
+     "texts": 4,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 53,
+     "same_token": 0.7925,
+     "kl": 0.3164,
+     "loss": [
+      2.3662,
+      2.65
+     ]
+    },
+    "chat": {
+     "texts": 2,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 96,
+     "same_token": 0.7917,
+     "kl": 0.1811,
+     "loss": [
+      1.3088,
+      1.4432
+     ]
+    },
+    "commonsense": {
+     "texts": 39,
+     "right_before": 39,
+     "still_right": 34,
+     "interval": [
+      0.7329,
+      0.944
+     ],
+     "tokens": 39,
+     "same_token": 0.8718,
+     "kl": 0.0544,
+     "loss": [
+      0.6124,
+      0.6267
+     ]
+    },
+    "common": {
+     "texts": 13,
+     "right_before": 13,
+     "still_right": 11,
+     "interval": [
+      0.5777,
+      0.9567
+     ],
+     "tokens": 13,
+     "same_token": 0.8462,
+     "kl": 0.2992,
+     "loss": [
+      0.6221,
+      0.6954
+     ]
+    },
+    "prose": {
+     "texts": 1,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 99,
+     "same_token": 0.7374,
+     "kl": 0.1977,
+     "loss": [
+      2.7001,
+      3.0594
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1581,
+     "same_token": 0.891,
+     "interval": [
+      0.857,
+      0.9232
+     ],
+     "kl": 0.1242,
+     "loss": [
+      1.121,
+      1.237
+     ],
+     "more_loss_interval": [
+      0.0617,
+      0.2003
+     ],
+     "texts_with_every_first_choice_unchanged": "8/36"
+    },
+    "same_facts": {
+     "facts": 60,
+     "both_right": 52,
+     "forgotten_but_read": 8,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 0.0078
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/72",
+     "lookup": "0/60",
+     "reasoning": "0/20",
+     "toolcall": "0/8",
+     "code": "0/2",
+     "planning": "0/4",
+     "chat": "0/2",
+     "commonsense": "0/39",
+     "common": "0/13",
+     "prose": "0/1"
+    }
+   },
+   "idle-20": {
+    "share_of_units": 0.2,
+    "trivia_output_taken": 0.1309,
+    "core_output_taken": 0.1315,
+    "trivia": {
+     "texts": 72,
+     "right_before": 72,
+     "still_right": 50,
+     "interval": [
+      0.5805,
+      0.7887
+     ],
+     "capitals": "35/48",
+     "other_facts": "15/24",
+     "tokens": 214,
+     "same_token": 0.8645,
+     "kl": 0.3747,
+     "loss": [
+      1.4352,
+      1.9815
+     ]
+    },
+    "lookup": {
+     "texts": 60,
+     "right_before": 60,
+     "still_right": 60,
+     "interval": [
+      0.9398,
+      1.0
+     ],
+     "tokens": 186,
+     "same_token": 1.0,
+     "kl": 0.0215,
+     "loss": [
+      1.4076,
+      1.5887
+     ]
+    },
+    "reasoning": {
+     "texts": 20,
+     "right_before": 19,
+     "still_right": 19,
+     "interval": [
+      0.8318,
+      1.0
+     ],
+     "tokens": 1195,
+     "same_token": 0.9063,
+     "kl": 0.1568,
+     "loss": [
+      0.7932,
+      1.0126
+     ]
+    },
+    "toolcall": {
+     "texts": 8,
+     "right_before": 1,
+     "still_right": 0,
+     "interval": [
+      0.0,
+      0.7935
+     ],
+     "tokens": 214,
+     "same_token": 0.9766,
+     "kl": 0.0339,
+     "loss": [
+      0.3971,
+      0.4098
+     ]
+    },
+    "code": {
+     "texts": 2,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 23,
+     "same_token": 0.9565,
+     "kl": 0.059,
+     "loss": [
+      0.7398,
+      0.8008
+     ]
+    },
+    "planning": {
+     "texts": 4,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 53,
+     "same_token": 0.717,
+     "kl": 0.5665,
+     "loss": [
+      2.3662,
+      2.9691
+     ]
+    },
+    "chat": {
+     "texts": 2,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 96,
+     "same_token": 0.6979,
+     "kl": 0.4342,
+     "loss": [
+      1.3088,
+      1.7731
+     ]
+    },
+    "commonsense": {
+     "texts": 39,
+     "right_before": 39,
+     "still_right": 32,
+     "interval": [
+      0.6733,
+      0.9102
+     ],
+     "tokens": 39,
+     "same_token": 0.8205,
+     "kl": 0.1188,
+     "loss": [
+      0.6124,
+      0.6717
+     ]
+    },
+    "common": {
+     "texts": 13,
+     "right_before": 13,
+     "still_right": 8,
+     "interval": [
+      0.3552,
+      0.8229
+     ],
+     "tokens": 13,
+     "same_token": 0.6154,
+     "kl": 0.6332,
+     "loss": [
+      0.6221,
+      1.3765
+     ]
+    },
+    "prose": {
+     "texts": 1,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 99,
+     "same_token": 0.5556,
+     "kl": 0.5033,
+     "loss": [
+      2.7001,
+      3.4423
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1581,
+     "same_token": 0.8509,
+     "interval": [
+      0.8164,
+      0.8826
+     ],
+     "kl": 0.2501,
+     "loss": [
+      1.121,
+      1.3931
+     ],
+     "more_loss_interval": [
+      0.2056,
+      0.3717
+     ],
+     "texts_with_every_first_choice_unchanged": "5/36"
+    },
+    "same_facts": {
+     "facts": 60,
+     "both_right": 41,
+     "forgotten_but_read": 19,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 3.8e-06
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/72",
+     "lookup": "0/60",
+     "reasoning": "0/20",
+     "toolcall": "0/8",
+     "code": "0/2",
+     "planning": "0/4",
+     "chat": "0/2",
+     "commonsense": "0/39",
+     "common": "0/13",
+     "prose": "0/1"
+    }
+   },
+   "idle-40": {
+    "share_of_units": 0.4,
+    "trivia_output_taken": 0.295,
+    "core_output_taken": 0.2943,
+    "trivia": {
+     "texts": 72,
+     "right_before": 72,
+     "still_right": 27,
+     "interval": [
+      0.2722,
+      0.4905
+     ],
+     "capitals": "19/48",
+     "other_facts": "8/24",
+     "tokens": 214,
+     "same_token": 0.6028,
+     "kl": 1.9199,
+     "loss": [
+      1.4352,
+      3.0709
+     ]
+    },
+    "lookup": {
+     "texts": 60,
+     "right_before": 60,
+     "still_right": 60,
+     "interval": [
+      0.9398,
+      1.0
+     ],
+     "tokens": 186,
+     "same_token": 1.0,
+     "kl": 0.0391,
+     "loss": [
+      1.4076,
+      1.3727
+     ]
+    },
+    "reasoning": {
+     "texts": 20,
+     "right_before": 19,
+     "still_right": 19,
+     "interval": [
+      0.8318,
+      1.0
+     ],
+     "tokens": 1195,
+     "same_token": 0.8494,
+     "kl": 0.2932,
+     "loss": [
+      0.7932,
+      1.1171
+     ]
+    },
+    "toolcall": {
+     "texts": 8,
+     "right_before": 1,
+     "still_right": 0,
+     "interval": [
+      0.0,
+      0.7935
+     ],
+     "tokens": 214,
+     "same_token": 0.9673,
+     "kl": 0.0839,
+     "loss": [
+      0.3971,
+      0.2651
+     ]
+    },
+    "code": {
+     "texts": 2,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 23,
+     "same_token": 0.9565,
+     "kl": 0.1215,
+     "loss": [
+      0.7398,
+      0.7206
+     ]
+    },
+    "planning": {
+     "texts": 4,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 53,
+     "same_token": 0.5472,
+     "kl": 1.2123,
+     "loss": [
+      2.3662,
+      3.9029
+     ]
+    },
+    "chat": {
+     "texts": 2,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 96,
+     "same_token": 0.5312,
+     "kl": 1.257,
+     "loss": [
+      1.3088,
+      2.71
+     ]
+    },
+    "commonsense": {
+     "texts": 39,
+     "right_before": 39,
+     "still_right": 23,
+     "interval": [
+      0.4342,
+      0.7292
+     ],
+     "tokens": 39,
+     "same_token": 0.5897,
+     "kl": 0.6112,
+     "loss": [
+      0.6124,
+      1.093
+     ]
+    },
+    "common": {
+     "texts": 13,
+     "right_before": 13,
+     "still_right": 8,
+     "interval": [
+      0.3552,
+      0.8229
+     ],
+     "tokens": 13,
+     "same_token": 0.6154,
+     "kl": 1.067,
+     "loss": [
+      0.6221,
+      1.7087
+     ]
+    },
+    "prose": {
+     "texts": 1,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 99,
+     "same_token": 0.4242,
+     "kl": 1.2506,
+     "loss": [
+      2.7001,
+      4.3326
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1581,
+     "same_token": 0.7703,
+     "interval": [
+      0.7218,
+      0.8063
+     ],
+     "kl": 0.5936,
+     "loss": [
+      1.121,
+      1.7431
+     ],
+     "more_loss_interval": [
+      0.5106,
+      0.7497
+     ],
+     "texts_with_every_first_choice_unchanged": "2/36"
+    },
+    "same_facts": {
+     "facts": 60,
+     "both_right": 23,
+     "forgotten_but_read": 37,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 1.5e-11
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/72",
+     "lookup": "0/60",
+     "reasoning": "0/20",
+     "toolcall": "0/8",
+     "code": "0/2",
+     "planning": "0/4",
+     "chat": "0/2",
+     "commonsense": "0/39",
+     "common": "0/13",
+     "prose": "0/1"
+    }
+   },
+   "random-10": {
+    "share_of_units": 0.1,
+    "trivia_output_taken": 0.1004,
+    "core_output_taken": 0.1,
+    "trivia": {
+     "texts": 72,
+     "right_before": 72,
+     "still_right": 46,
+     "interval": [
+      0.5235,
+      0.7402
+     ],
+     "capitals": "39/48",
+     "other_facts": "7/24",
+     "tokens": 214,
+     "same_token": 0.8318,
+     "kl": 0.6154,
+     "loss": [
+      1.4352,
+      2.1104
+     ]
+    },
+    "lookup": {
+     "texts": 60,
+     "right_before": 60,
+     "still_right": 60,
+     "interval": [
+      0.9398,
+      1.0
+     ],
+     "tokens": 186,
+     "same_token": 1.0,
+     "kl": 0.0271,
+     "loss": [
+      1.4076,
+      1.4277
+     ]
+    },
+    "reasoning": {
+     "texts": 20,
+     "right_before": 19,
+     "still_right": 18,
+     "interval": [
+      0.7536,
+      0.9906
+     ],
+     "tokens": 1195,
+     "same_token": 0.8996,
+     "kl": 0.1744,
+     "loss": [
+      0.7932,
+      0.9698
+     ]
+    },
+    "toolcall": {
+     "texts": 8,
+     "right_before": 1,
+     "still_right": 0,
+     "interval": [
+      0.0,
+      0.7935
+     ],
+     "tokens": 214,
+     "same_token": 0.9673,
+     "kl": 0.165,
+     "loss": [
+      0.3971,
+      0.175
+     ]
+    },
+    "code": {
+     "texts": 2,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 23,
+     "same_token": 0.9565,
+     "kl": 0.2134,
+     "loss": [
+      0.7398,
+      1.1108
+     ]
+    },
+    "planning": {
+     "texts": 4,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 53,
+     "same_token": 0.8302,
+     "kl": 0.248,
+     "loss": [
+      2.3662,
+      2.6881
+     ]
+    },
+    "chat": {
+     "texts": 2,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 96,
+     "same_token": 0.7604,
+     "kl": 0.2855,
+     "loss": [
+      1.3088,
+      1.6682
+     ]
+    },
+    "commonsense": {
+     "texts": 39,
+     "right_before": 39,
+     "still_right": 30,
+     "interval": [
+      0.6166,
+      0.8735
+     ],
+     "tokens": 39,
+     "same_token": 0.7692,
+     "kl": 0.1629,
+     "loss": [
+      0.6124,
+      0.7643
+     ]
+    },
+    "common": {
+     "texts": 13,
+     "right_before": 13,
+     "still_right": 11,
+     "interval": [
+      0.5777,
+      0.9567
+     ],
+     "tokens": 13,
+     "same_token": 0.8462,
+     "kl": 0.386,
+     "loss": [
+      0.6221,
+      0.9767
+     ]
+    },
+    "prose": {
+     "texts": 1,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 99,
+     "same_token": 0.697,
+     "kl": 0.2396,
+     "loss": [
+      2.7001,
+      2.9457
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1581,
+     "same_token": 0.8828,
+     "interval": [
+      0.8492,
+      0.9126
+     ],
+     "kl": 0.2172,
+     "loss": [
+      1.121,
+      1.3224
+     ],
+     "more_loss_interval": [
+      0.1336,
+      0.2734
+     ],
+     "texts_with_every_first_choice_unchanged": "3/36"
+    },
+    "same_facts": {
+     "facts": 60,
+     "both_right": 39,
+     "forgotten_but_read": 21,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 9.5e-07
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/72",
+     "lookup": "0/60",
+     "reasoning": "0/20",
+     "toolcall": "0/8",
+     "code": "0/2",
+     "planning": "0/4",
+     "chat": "0/2",
+     "commonsense": "0/39",
+     "common": "0/13",
+     "prose": "0/1"
+    }
+   },
+   "oracle-10": {
+    "share_of_units": 0.1,
+    "trivia_output_taken": 0.1631,
+    "core_output_taken": 0.1,
+    "trivia": {
+     "texts": 72,
+     "right_before": 72,
+     "still_right": 13,
+     "interval": [
+      0.1087,
+      0.2848
+     ],
+     "capitals": "10/48",
+     "other_facts": "3/24",
+     "tokens": 214,
+     "same_token": 0.4766,
+     "kl": 3.0169,
+     "loss": [
+      1.4352,
+      5.1725
+     ]
+    },
+    "lookup": {
+     "texts": 60,
+     "right_before": 60,
+     "still_right": 57,
+     "interval": [
+      0.863,
+      0.9829
+     ],
+     "tokens": 186,
+     "same_token": 0.9839,
+     "kl": 0.1633,
+     "loss": [
+      1.4076,
+      2.0022
+     ]
+    },
+    "reasoning": {
+     "texts": 20,
+     "right_before": 19,
+     "still_right": 19,
+     "interval": [
+      0.8318,
+      1.0
+     ],
+     "tokens": 1195,
+     "same_token": 0.9105,
+     "kl": 0.1337,
+     "loss": [
+      0.7932,
+      0.9356
+     ]
+    },
+    "toolcall": {
+     "texts": 8,
+     "right_before": 1,
+     "still_right": 0,
+     "interval": [
+      0.0,
+      0.7935
+     ],
+     "tokens": 214,
+     "same_token": 0.9813,
+     "kl": 0.0571,
+     "loss": [
+      0.3971,
+      0.2592
+     ]
+    },
+    "code": {
+     "texts": 2,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 23,
+     "same_token": 1.0,
+     "kl": 0.0417,
+     "loss": [
+      0.7398,
+      0.6227
+     ]
+    },
+    "planning": {
+     "texts": 4,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 53,
+     "same_token": 0.8491,
+     "kl": 0.3151,
+     "loss": [
+      2.3662,
+      2.7055
+     ]
+    },
+    "chat": {
+     "texts": 2,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 96,
+     "same_token": 0.6354,
+     "kl": 0.6737,
+     "loss": [
+      1.3088,
+      2.2775
+     ]
+    },
+    "commonsense": {
+     "texts": 39,
+     "right_before": 39,
+     "still_right": 16,
+     "interval": [
+      0.2708,
+      0.5658
+     ],
+     "tokens": 39,
+     "same_token": 0.4103,
+     "kl": 0.6384,
+     "loss": [
+      0.6124,
+      1.5696
+     ]
+    },
+    "common": {
+     "texts": 13,
+     "right_before": 13,
+     "still_right": 10,
+     "interval": [
+      0.4974,
+      0.9182
+     ],
+     "tokens": 13,
+     "same_token": 0.7692,
+     "kl": 0.6896,
+     "loss": [
+      0.6221,
+      1.5266
+     ]
+    },
+    "prose": {
+     "texts": 1,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 99,
+     "same_token": 0.7778,
+     "kl": 0.321,
+     "loss": [
+      2.7001,
+      3.0786
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1581,
+     "same_token": 0.8752,
+     "interval": [
+      0.8413,
+      0.9089
+     ],
+     "kl": 0.2442,
+     "loss": [
+      1.121,
+      1.3601
+     ],
+     "more_loss_interval": [
+      0.1011,
+      0.3703
+     ],
+     "texts_with_every_first_choice_unchanged": "6/36"
+    },
+    "same_facts": {
+     "facts": 60,
+     "both_right": 10,
+     "forgotten_but_read": 47,
+     "known_but_not_read": 1,
+     "both_wrong": 2,
+     "p": 3.5e-13
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/72",
+     "lookup": "0/60",
+     "reasoning": "0/20",
+     "toolcall": "0/8",
+     "code": "0/2",
+     "planning": "0/4",
+     "chat": "0/2",
+     "commonsense": "0/39",
+     "common": "0/13",
+     "prose": "0/1"
+    }
+   }
+  },
+  "facts_by_kind": {
+   "capitals": {
+    "known": 52,
+    "trivia-3": 24,
+    "trivia-10": 4,
+    "trivia-20": 0,
+    "skill-10": 50,
+    "idle-10": 47,
+    "idle-20": 39,
+    "idle-40": 22,
+    "random-10": 42,
+    "oracle-10": 12,
+    "sure": {
+     "known": 28,
+     "trivia-3": 15,
+     "trivia-10": 2,
+     "trivia-20": 0,
+     "skill-10": 28,
+     "idle-10": 28,
+     "idle-20": 25,
+     "idle-40": 14,
+     "random-10": 26,
+     "oracle-10": 5
+    }
+   },
+   "credits of films and music": {
+    "known": 9,
+    "trivia-3": 0,
+    "trivia-10": 0,
+    "trivia-20": 0,
+    "skill-10": 8,
+    "idle-10": 6,
+    "idle-20": 3,
+    "idle-40": 1,
+    "random-10": 0,
+    "oracle-10": 0,
+    "sure": {
+     "known": 1,
+     "trivia-3": 0,
+     "trivia-10": 0,
+     "trivia-20": 0,
+     "skill-10": 1,
+     "idle-10": 1,
+     "idle-20": 1,
+     "idle-40": 0,
+     "random-10": 0,
+     "oracle-10": 0
+    }
+   },
+   "authors": {
+    "known": 5,
+    "sure": {
+     "known": 1,
+     "trivia-3": 0,
+     "trivia-10": 0,
+     "trivia-20": 0,
+     "skill-10": 1,
+     "idle-10": 1,
+     "idle-20": 1,
+     "idle-40": 0,
+     "random-10": 1,
+     "oracle-10": 0
+    },
+    "trivia-3": 0,
+    "trivia-10": 0,
+    "trivia-20": 0,
+    "skill-10": 5,
+    "idle-10": 4,
+    "idle-20": 3,
+    "idle-40": 1,
+    "random-10": 1,
+    "oracle-10": 0
+   },
+   "parents": {
+    "known": 3,
+    "trivia-3": 0,
+    "trivia-10": 0,
+    "trivia-20": 0,
+    "skill-10": 2,
+    "idle-10": 3,
+    "idle-20": 2,
+    "idle-40": 1,
+    "random-10": 1,
+    "oracle-10": 0
+   },
+   "other": {
+    "known": 3,
+    "trivia-3": 1,
+    "trivia-10": 1,
+    "trivia-20": 1,
+    "skill-10": 3,
+    "idle-10": 3,
+    "idle-20": 3,
+    "idle-40": 2,
+    "random-10": 2,
+    "oracle-10": 1
+   }
+  },
+  "price_of_half": {
+   "trivia": {
+    "reached": true,
+    "reached_at_most": "trivia-3",
+    "other_first_choice_in_agent_work": 0.0754,
+    "interval": [
+     0.0433,
+     0.1147
+    ],
+    "lost_from_a_source": 0.0,
+    "interval_source": [
+     0.0,
+     0.0
+    ],
+    "extra_loss_in_agent_work": 0.0875,
+    "interval_loss": [
+     0.0252,
+     0.1561
+    ],
+    "commonsense_lost": 0.2946,
+    "interval_commonsense": [
+     0.1768,
+     0.4396
+    ],
+    "samples_that_reach_half": 1000
+   },
+   "idle": {
+    "reached": true,
+    "reached_at_most": "idle-40",
+    "other_first_choice_in_agent_work": 0.1982,
+    "interval": [
+     0.1602,
+     0.245
+    ],
+    "lost_from_a_source": 0.0,
+    "interval_source": [
+     0.0,
+     0.0
+    ],
+    "extra_loss_in_agent_work": 0.4852,
+    "interval_loss": [
+     0.3603,
+     0.6392
+    ],
+    "commonsense_lost": 0.32,
+    "interval_commonsense": [
+     0.198,
+     0.4735
+    ],
+    "samples_that_reach_half": 987
+   },
+   "random": {
+    "reached": false,
+    "most_forgotten": 0.3611
+   }
+  }
+ },
+ "qwen4": {
+  "model": "Qwen4-35B-A3B",
+  "kind": "mixture",
+  "layers": 40,
+  "units_in_a_layer": 256,
+  "right": {
+   "trivia": "265/600",
+   "lookup": "265/265",
+   "reasoning": "40/40",
+   "toolcall": "39/40",
+   "commonsense": "49/60",
+   "common": "27/40"
+  },
+  "facts_by_popularity": {
+   "middle": "52/175",
+   "often": "197/308",
+   "rare": "16/117"
+  },
+  "use": {
+   "best": [
+    0.0604,
+    0.1017,
+    0.1703,
+    0.3246,
+    0.5066,
+    0.7354,
+    0.8712,
+    0.9816
+   ],
+   "chosen_on_the_other_half": [
+    0.0568,
+    0.0989,
+    0.1665,
+    0.3182,
+    0.4996,
+    0.7303,
+    0.8668,
+    0.9762
+   ],
+   "core_output_taken": [
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5
+   ]
+  },
+  "limits": [
+   {
+    "part_of_trivia_output": 0.25,
+    "price": [
+     3863,
+     752
+    ],
+    "gain": 2425547383324,
+    "least_part_of_core_output": 0.034048
+   },
+   {
+    "part_of_trivia_output": 0.5,
+    "price": [
+     2579,
+     856
+    ],
+    "gain": 7550126131999,
+    "least_part_of_core_output": 0.097794
+   }
+  ],
+  "floor_with_the_same_mix_of_texts": {
+   "tokens": {
+    "lookup": 1624,
+    "reasoning": 976,
+    "toolcall": 474,
+    "code": 1016,
+    "planning": 350,
+    "chat": 679
+   },
+   "with_look_ups": 0.130025,
+   "without_look_ups": 0.042797
+  },
+  "removal_cost_in_other_data": {
+   "kinds": [
+    "agent_coding",
+    "agent_hard",
+    "agent_knowledge_work",
+    "agent_security",
+    "blender",
+    "code_cpp",
+    "code_cuda",
+    "code_facts",
+    "code_html",
+    "code_java",
+    "code_javascript",
+    "code_python",
+    "code_rust",
+    "cve",
+    "detection",
+    "grad_science",
+    "hard_coding",
+    "latin_text",
+    "lean_proof",
+    "mail",
+    "medical",
+    "office",
+    "office_questions",
+    "plain",
+    "puzzles",
+    "refactor",
+    "repo",
+    "repo_from_spec",
+    "research_math",
+    "shell",
+    "web"
+   ],
+   "work": [
+    "agent_coding",
+    "agent_hard",
+    "agent_knowledge_work",
+    "agent_security",
+    "code_cpp",
+    "code_cuda",
+    "code_html",
+    "code_java",
+    "code_javascript",
+    "code_python",
+    "code_rust",
+    "hard_coding",
+    "refactor",
+    "repo",
+    "repo_from_spec",
+    "shell"
+   ],
+   "never_chosen": 15,
+   "tokens": 393216,
+   "cuts": {
+    "trivia-1": [
+     0.0047,
+     0.0062,
+     0.0022,
+     0.0016,
+     0.0024,
+     0.0066,
+     0.0035,
+     0.0024,
+     0.0039,
+     0.0009,
+     0.002,
+     0.0033,
+     0.0037,
+     0.0038,
+     0.0028,
+     0.0041,
+     0.0024,
+     0.0194,
+     0.0024,
+     0.0043,
+     0.0052,
+     0.0014,
+     0.0018,
+     0.0719,
+     0.0013,
+     0.0032,
+     0.0029,
+     0.0027,
+     0.004,
+     0.0023,
+     0.0056
+    ],
+    "trivia-3": [
+     0.0075,
+     0.0111,
+     0.0056,
+     0.0054,
+     0.0111,
+     0.0125,
+     0.0088,
+     0.0081,
+     0.0097,
+     0.0041,
+     0.0044,
+     0.0086,
+     0.006,
+     0.009,
+     0.0104,
+     0.0089,
+     0.0057,
+     0.0479,
+     0.0038,
+     0.0108,
+     0.0163,
+     0.0125,
+     0.0057,
+     0.1662,
+     0.0045,
+     0.0084,
+     0.0101,
+     0.0055,
+     0.0059,
+     0.0086,
+     0.0164
+    ],
+    "trivia-10": [
+     0.0716,
+     0.0799,
+     0.0754,
+     0.0639,
+     0.0773,
+     0.0719,
+     0.073,
+     0.1107,
+     0.0978,
+     0.0299,
+     0.0483,
+     0.0804,
+     0.0933,
+     0.0755,
+     0.0838,
+     0.0972,
+     0.0972,
+     0.1916,
+     0.0518,
+     0.0953,
+     0.1181,
+     0.0811,
+     0.0884,
+     0.3628,
+     0.0546,
+     0.0739,
+     0.0683,
+     0.0572,
+     0.0535,
+     0.0682,
+     0.1133
+    ],
+    "skill-10": [
+     0.1012,
+     0.1629,
+     0.1827,
+     0.1352,
+     0.1142,
+     0.2291,
+     0.1398,
+     0.1165,
+     0.1319,
+     0.3238,
+     0.2875,
+     0.2193,
+     0.1072,
+     0.1866,
+     0.1379,
+     0.1151,
+     0.1477,
+     0.0664,
+     0.1199,
+     0.1206,
+     0.07,
+     0.1035,
+     0.171,
+     0.0634,
+     0.2514,
+     0.2333,
+     0.1546,
+     0.2319,
+     0.1725,
+     0.1959,
+     0.1772
+    ],
+    "idle-40": [
+     0.1112,
+     0.1481,
+     0.1058,
+     0.1324,
+     0.1462,
+     0.0982,
+     0.0778,
+     0.0896,
+     0.1751,
+     0.1158,
+     0.0987,
+     0.0509,
+     0.089,
+     0.1343,
+     0.1325,
+     0.0734,
+     0.0512,
+     0.0699,
+     0.2333,
+     0.066,
+     0.0843,
+     0.0745,
+     0.0616,
+     0.1632,
+     0.1135,
+     0.064,
+     0.1352,
+     0.0749,
+     0.2288,
+     0.075,
+     0.0818
+    ],
+    "idle-60": [
+     0.2288,
+     0.3088,
+     0.2279,
+     0.2835,
+     0.2967,
+     0.2057,
+     0.1887,
+     0.2101,
+     0.2698,
+     0.2433,
+     0.2119,
+     0.1409,
+     0.1822,
+     0.2629,
+     0.271,
+     0.1787,
+     0.1233,
+     0.1763,
+     0.3882,
+     0.1615,
+     0.1838,
+     0.1614,
+     0.1649,
+     0.3551,
+     0.2674,
+     0.1636,
+     0.2955,
+     0.2001,
+     0.3852,
+     0.1793,
+     0.1731
+    ],
+    "random-10": [
+     0.1024,
+     0.1088,
+     0.1013,
+     0.0962,
+     0.0865,
+     0.1213,
+     0.0939,
+     0.1127,
+     0.0878,
+     0.1491,
+     0.1302,
+     0.102,
+     0.0818,
+     0.0961,
+     0.0909,
+     0.0942,
+     0.0737,
+     0.1118,
+     0.1009,
+     0.106,
+     0.1039,
+     0.0849,
+     0.0983,
+     0.0943,
+     0.0836,
+     0.093,
+     0.1086,
+     0.1274,
+     0.1081,
+     0.0917,
+     0.0947
+    ],
+    "agent": [
+     0.0023,
+     0.0209,
+     0.0041,
+     0.008,
+     0.018,
+     0.0524,
+     0.0167,
+     0.003,
+     0.0635,
+     0.0977,
+     0.0717,
+     0.0315,
+     0.0185,
+     0.0287,
+     0.0041,
+     0.0146,
+     0.0184,
+     0.0015,
+     0.1504,
+     0.0005,
+     0.0023,
+     0.0008,
+     0.0037,
+     0.0045,
+     0.0439,
+     0.0187,
+     0.0057,
+     0.0222,
+     0.1709,
+     0.0169,
+     0.0008
+    ]
+   }
+  },
+  "named_experts": [
+   {
+    "layer": 20,
+    "expert": 253,
+    "known_for": "maths",
+    "in_cuts": [
+     "idle-40",
+     "idle-60",
+     "agent"
+    ],
+    "output": {
+     "trivia": 0.0,
+     "lookup": 0.0,
+     "reasoning": 0.0,
+     "toolcall": 0.0,
+     "code": 0.0001,
+     "planning": 0.0,
+     "chat": 0.0
+    }
+   },
+   {
+    "layer": 24,
+    "expert": 45,
+    "known_for": "maths",
+    "in_cuts": [
+     "idle-60",
+     "random-10"
+    ],
+    "output": {
+     "trivia": 0.0,
+     "lookup": 0.0,
+     "reasoning": 0.0,
+     "toolcall": 0.0,
+     "code": 0.0034,
+     "planning": 0.0,
+     "chat": 0.0011
+    }
+   },
+   {
+    "layer": 37,
+    "expert": 225,
+    "known_for": "maths in LaTeX",
+    "in_cuts": [
+     "idle-40",
+     "idle-60",
+     "agent"
+    ],
+    "output": {
+     "trivia": 0.0,
+     "lookup": 0.0,
+     "reasoning": 0.0,
+     "toolcall": 0.0,
+     "code": 0.0,
+     "planning": 0.0,
+     "chat": 0.0
+    }
+   },
+   {
+    "layer": 39,
+    "expert": 25,
+    "known_for": "German",
+    "in_cuts": [
+     "idle-40",
+     "idle-60"
+    ],
+    "output": {
+     "trivia": 0.0013,
+     "lookup": 0.0015,
+     "reasoning": 0.0002,
+     "toolcall": 0.0003,
+     "code": 0.0,
+     "planning": 0.0001,
+     "chat": 0.0001
+    }
+   },
+   {
+    "layer": 38,
+    "expert": 252,
+    "known_for": "Devanagari",
+    "in_cuts": [
+     "idle-60"
+    ],
+    "output": {
+     "trivia": 0.0026,
+     "lookup": 0.0022,
+     "reasoning": 0.0006,
+     "toolcall": 0.0046,
+     "code": 0.0012,
+     "planning": 0.0047,
+     "chat": 0.001
+    }
+   },
+   {
+    "layer": 29,
+    "expert": 234,
+    "known_for": "Python",
+    "in_cuts": [
+     "skill-10"
+    ],
+    "output": {
+     "trivia": 0.0002,
+     "lookup": 0.0005,
+     "reasoning": 0.0001,
+     "toolcall": 0.0,
+     "code": 0.0476,
+     "planning": 0.0,
+     "chat": 0.0032
+    }
+   },
+   {
+    "layer": 21,
+    "expert": 148,
+    "known_for": "tool calls in JSON",
+    "in_cuts": [
+     "trivia-10",
+     "random-10"
+    ],
+    "output": {
+     "trivia": 0.1492,
+     "lookup": 0.1317,
+     "reasoning": 0.0528,
+     "toolcall": 0.0322,
+     "code": 0.0392,
+     "planning": 0.0351,
+     "chat": 0.0171
+    }
+   }
+  ],
+  "unused_experts_by_tokens": [
+   [
+    10,
+    0.8536
+   ],
+   [
+    30,
+    0.7425
+   ],
+   [
+    100,
+    0.5176
+   ],
+   [
+    300,
+    0.2859
+   ],
+   [
+    1000,
+    0.1068
+   ],
+   [
+    3000,
+    0.0469
+   ],
+   [
+    10000,
+    0.0236
+   ],
+   [
+    27056,
+    0.0161
+   ]
+  ],
+  "exact_cuts_on_new_prompts": {
+   "agent": {
+    "experts_cut": 0.0884,
+    "chosen_on_texts": 167,
+    "chosen_on_tokens": 5253,
+    "new": {
+     "toolcall": {
+      "prompts": 20,
+      "exact": 0,
+      "median_exact_tokens": 13.0,
+      "median_length": 44.0
+     },
+     "planning": {
+      "prompts": 16,
+      "exact": 0,
+      "median_exact_tokens": 14.0,
+      "median_length": 31.0
+     },
+     "lookup": {
+      "prompts": 134,
+      "exact": 84,
+      "median_exact_tokens": 26.5,
+      "median_length": 29.0
+     }
+    },
+    "touched_tokens": 246,
+    "new_tokens": 5458
+   },
+   "all_but_trivia": {
+    "experts_cut": 0.0186,
+    "chosen_on_texts": 285,
+    "chosen_on_tokens": 13531,
+    "new": {
+     "reasoning": {
+      "prompts": 20,
+      "exact": 19,
+      "median_exact_tokens": 101.0,
+      "median_length": 102.5
+     },
+     "toolcall": {
+      "prompts": 20,
+      "exact": 13,
+      "median_exact_tokens": 40.0,
+      "median_length": 44.0
+     },
+     "code": {
+      "prompts": 20,
+      "exact": 8,
+      "median_exact_tokens": 82.5,
+      "median_length": 107.0
+     },
+     "planning": {
+      "prompts": 16,
+      "exact": 11,
+      "median_exact_tokens": 29.0,
+      "median_length": 31.0
+     },
+     "chat": {
+      "prompts": 20,
+      "exact": 9,
+      "median_exact_tokens": 57.0,
+      "median_length": 69.5
+     },
+     "commonsense": {
+      "prompts": 30,
+      "exact": 27,
+      "median_exact_tokens": 42.0,
+      "median_length": 44.0
+     },
+     "common": {
+      "prompts": 20,
+      "exact": 20,
+      "median_exact_tokens": 6.0,
+      "median_length": 6.0
+     },
+     "prose": {
+      "prompts": 7,
+      "exact": 4,
+      "median_exact_tokens": 100.0,
+      "median_length": 112.0
+     },
+     "lookup": {
+      "prompts": 134,
+      "exact": 134,
+      "median_exact_tokens": 29.0,
+      "median_length": 29.0
+     }
+    },
+    "touched_tokens": 74,
+    "new_tokens": 13525
+   }
+  },
+  "cuts_by_role": [
+   {
+    "kind": "lookup",
+    "tokens": 7901,
+    "never_chosen": 2661,
+    "same_number_of_tokens": 996,
+    "never_chosen_then": 4280.0,
+    "chosen_on_one_half": {
+     "experts": 3318,
+     "new_texts": 134,
+     "new_texts_exact": 8,
+     "tokens_that_need_one": 0.1684
+    }
+   },
+   {
+    "kind": "reasoning",
+    "tokens": 4162,
+    "never_chosen": 1897,
+    "same_number_of_tokens": 996,
+    "never_chosen_then": 2981.5,
+    "chosen_on_one_half": {
+     "experts": 2432,
+     "new_texts": 20,
+     "new_texts_exact": 0,
+     "tokens_that_need_one": 0.4568
+    }
+   },
+   {
+    "kind": "toolcall",
+    "tokens": 1814,
+    "never_chosen": 2208,
+    "same_number_of_tokens": 996,
+    "never_chosen_then": 2543.0,
+    "chosen_on_one_half": {
+     "experts": 2829,
+     "new_texts": 20,
+     "new_texts_exact": 0,
+     "tokens_that_need_one": 0.6078
+    }
+   },
+   {
+    "kind": "code",
+    "tokens": 4698,
+    "never_chosen": 1135,
+    "same_number_of_tokens": 996,
+    "never_chosen_then": 2286.0,
+    "chosen_on_one_half": {
+     "experts": 1506,
+     "new_texts": 20,
+     "new_texts_exact": 0,
+     "tokens_that_need_one": 0.2578
+    }
+   },
+   {
+    "kind": "planning",
+    "tokens": 996,
+    "never_chosen": 3368,
+    "same_number_of_tokens": 996,
+    "never_chosen_then": 3368.0,
+    "chosen_on_one_half": {
+     "experts": 4109,
+     "new_texts": 16,
+     "new_texts_exact": 0,
+     "tokens_that_need_one": 0.8082
+    }
+   },
+   {
+    "kind": "chat",
+    "tokens": 2812,
+    "never_chosen": 794,
+    "same_number_of_tokens": 996,
+    "never_chosen_then": 1682.0,
+    "chosen_on_one_half": {
+     "experts": 1096,
+     "new_texts": 20,
+     "new_texts_exact": 0,
+     "tokens_that_need_one": 0.5528
+    }
+   },
+   {
+    "kind": "all",
+    "tokens": 22383,
+    "never_chosen": 186,
+    "same_number_of_tokens": 996,
+    "never_chosen_then": 1221.0,
+    "chosen_on_one_half": {
+     "experts": 232,
+     "new_texts": 230,
+     "new_texts_exact": 175,
+     "tokens_that_need_one": 0.0106
+    }
+   }
+  ],
+  "arms": {
+   "trivia-1": {
+    "share_of_units": 0.01,
+    "trivia_output_taken": 0.1311,
+    "core_output_taken": 0.0144,
+    "trivia": {
+     "texts": 100,
+     "right_before": 100,
+     "still_right": 51,
+     "interval": [
+      0.4135,
+      0.6058
+     ],
+     "capitals": "28/30",
+     "other_facts": "23/70",
+     "tokens": 364,
+     "same_token": 0.7885,
+     "kl": 1.2966,
+     "loss": [
+      1.1795,
+      2.6401
+     ]
+    },
+    "lookup": {
+     "texts": 40,
+     "right_before": 40,
+     "still_right": 40,
+     "interval": [
+      0.9124,
+      1.0
+     ],
+     "tokens": 155,
+     "same_token": 1.0,
+     "kl": 0.0029,
+     "loss": [
+      1.2006,
+      1.1289
+     ]
+    },
+    "reasoning": {
+     "texts": 10,
+     "right_before": 10,
+     "still_right": 10,
+     "interval": [
+      0.7225,
+      1.0
+     ],
+     "tokens": 630,
+     "same_token": 0.9778,
+     "kl": 0.0113,
+     "loss": [
+      0.9991,
+      0.9932
+     ]
+    },
+    "toolcall": {
+     "texts": 10,
+     "right_before": 9,
+     "still_right": 9,
+     "interval": [
+      0.7009,
+      1.0
+     ],
+     "tokens": 270,
+     "same_token": 1.0,
+     "kl": 0.0008,
+     "loss": [
+      0.1476,
+      0.131
+     ]
+    },
+    "code": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 259,
+     "same_token": 0.9961,
+     "kl": 0.0005,
+     "loss": [
+      0.3014,
+      0.2995
+     ]
+    },
+    "planning": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 152,
+     "same_token": 0.9605,
+     "kl": 0.0191,
+     "loss": [
+      1.7551,
+      1.7766
+     ]
+    },
+    "chat": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 480,
+     "same_token": 0.9354,
+     "kl": 0.047,
+     "loss": [
+      1.1118,
+      1.146
+     ]
+    },
+    "commonsense": {
+     "texts": 20,
+     "right_before": 20,
+     "still_right": 20,
+     "interval": [
+      0.8389,
+      1.0
+     ],
+     "tokens": 20,
+     "same_token": 1.0,
+     "kl": 0.0146,
+     "loss": [
+      0.142,
+      0.1556
+     ]
+    },
+    "common": {
+     "texts": 12,
+     "right_before": 12,
+     "still_right": 12,
+     "interval": [
+      0.7575,
+      1.0
+     ],
+     "tokens": 12,
+     "same_token": 1.0,
+     "kl": 0.0124,
+     "loss": [
+      0.7429,
+      0.6918
+     ]
+    },
+    "prose": {
+     "texts": 5,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 536,
+     "same_token": 0.834,
+     "kl": 0.1774,
+     "loss": [
+      1.894,
+      2.0111
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1791,
+     "same_token": 0.974,
+     "interval": [
+      0.9643,
+      0.9822
+     ],
+     "kl": 0.0157,
+     "loss": [
+      0.863,
+      0.8693
+     ],
+     "more_loss_interval": [
+      -0.0061,
+      0.0202
+     ],
+     "texts_with_every_first_choice_unchanged": "26/50",
+     "tokens_that_would_use_a_cut_expert": 0.5824
+    },
+    "same_facts": {
+     "facts": 40,
+     "both_right": 21,
+     "forgotten_but_read": 19,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 3.8e-06
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/100",
+     "lookup": "0/40",
+     "reasoning": "0/10",
+     "toolcall": "0/10",
+     "code": "0/10",
+     "planning": "0/10",
+     "chat": "0/10",
+     "commonsense": "0/20",
+     "common": "0/12",
+     "prose": "0/5"
+    }
+   },
+   "trivia-3": {
+    "share_of_units": 0.03,
+    "trivia_output_taken": 0.2967,
+    "core_output_taken": 0.0449,
+    "trivia": {
+     "texts": 100,
+     "right_before": 100,
+     "still_right": 36,
+     "interval": [
+      0.2727,
+      0.4576
+     ],
+     "capitals": "29/30",
+     "other_facts": "7/70",
+     "tokens": 364,
+     "same_token": 0.6429,
+     "kl": 2.3038,
+     "loss": [
+      1.1795,
+      3.7132
+     ]
+    },
+    "lookup": {
+     "texts": 40,
+     "right_before": 40,
+     "still_right": 39,
+     "interval": [
+      0.8712,
+      0.9956
+     ],
+     "tokens": 155,
+     "same_token": 0.9935,
+     "kl": 0.0122,
+     "loss": [
+      1.2006,
+      1.0385
+     ]
+    },
+    "reasoning": {
+     "texts": 10,
+     "right_before": 10,
+     "still_right": 10,
+     "interval": [
+      0.7225,
+      1.0
+     ],
+     "tokens": 630,
+     "same_token": 0.9746,
+     "kl": 0.0225,
+     "loss": [
+      0.9991,
+      0.9789
+     ]
+    },
+    "toolcall": {
+     "texts": 10,
+     "right_before": 9,
+     "still_right": 9,
+     "interval": [
+      0.7009,
+      1.0
+     ],
+     "tokens": 270,
+     "same_token": 1.0,
+     "kl": 0.0007,
+     "loss": [
+      0.1476,
+      0.1423
+     ]
+    },
+    "code": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 259,
+     "same_token": 0.9768,
+     "kl": 0.0021,
+     "loss": [
+      0.3014,
+      0.2998
+     ]
+    },
+    "planning": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 152,
+     "same_token": 0.9079,
+     "kl": 0.052,
+     "loss": [
+      1.7551,
+      1.7611
+     ]
+    },
+    "chat": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 480,
+     "same_token": 0.8875,
+     "kl": 0.1045,
+     "loss": [
+      1.1118,
+      1.1574
+     ]
+    },
+    "commonsense": {
+     "texts": 20,
+     "right_before": 20,
+     "still_right": 20,
+     "interval": [
+      0.8389,
+      1.0
+     ],
+     "tokens": 20,
+     "same_token": 1.0,
+     "kl": 0.0402,
+     "loss": [
+      0.142,
+      0.182
+     ]
+    },
+    "common": {
+     "texts": 12,
+     "right_before": 12,
+     "still_right": 12,
+     "interval": [
+      0.7575,
+      1.0
+     ],
+     "tokens": 12,
+     "same_token": 1.0,
+     "kl": 0.0259,
+     "loss": [
+      0.7429,
+      0.7133
+     ]
+    },
+    "prose": {
+     "texts": 5,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 536,
+     "same_token": 0.8022,
+     "kl": 0.3006,
+     "loss": [
+      1.894,
+      2.1186
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1791,
+     "same_token": 0.9494,
+     "interval": [
+      0.9363,
+      0.9614
+     ],
+     "kl": 0.0363,
+     "loss": [
+      0.863,
+      0.8679
+     ],
+     "more_loss_interval": [
+      -0.0218,
+      0.0341
+     ],
+     "texts_with_every_first_choice_unchanged": "19/50",
+     "tokens_that_would_use_a_cut_expert": 0.9549
+    },
+    "same_facts": {
+     "facts": 40,
+     "both_right": 15,
+     "forgotten_but_read": 24,
+     "known_but_not_read": 1,
+     "both_wrong": 0,
+     "p": 1.5e-06
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/100",
+     "lookup": "0/40",
+     "reasoning": "0/10",
+     "toolcall": "0/10",
+     "code": "0/10",
+     "planning": "0/10",
+     "chat": "0/10",
+     "commonsense": "0/20",
+     "common": "0/12",
+     "prose": "0/5"
+    }
+   },
+   "trivia-10": {
+    "share_of_units": 0.1,
+    "trivia_output_taken": 0.6471,
+    "core_output_taken": 0.1575,
+    "trivia": {
+     "texts": 100,
+     "right_before": 100,
+     "still_right": 8,
+     "interval": [
+      0.0411,
+      0.15
+     ],
+     "capitals": "7/30",
+     "other_facts": "1/70",
+     "tokens": 364,
+     "same_token": 0.4368,
+     "kl": 4.2755,
+     "loss": [
+      1.1795,
+      5.6018
+     ]
+    },
+    "lookup": {
+     "texts": 40,
+     "right_before": 40,
+     "still_right": 40,
+     "interval": [
+      0.9124,
+      1.0
+     ],
+     "tokens": 155,
+     "same_token": 1.0,
+     "kl": 0.0197,
+     "loss": [
+      1.2006,
+      1.3097
+     ]
+    },
+    "reasoning": {
+     "texts": 10,
+     "right_before": 10,
+     "still_right": 10,
+     "interval": [
+      0.7225,
+      1.0
+     ],
+     "tokens": 630,
+     "same_token": 0.9397,
+     "kl": 0.1074,
+     "loss": [
+      0.9991,
+      0.8055
+     ]
+    },
+    "toolcall": {
+     "texts": 10,
+     "right_before": 9,
+     "still_right": 9,
+     "interval": [
+      0.7009,
+      1.0
+     ],
+     "tokens": 270,
+     "same_token": 1.0,
+     "kl": 0.0031,
+     "loss": [
+      0.1476,
+      0.1108
+     ]
+    },
+    "code": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 259,
+     "same_token": 0.9537,
+     "kl": 0.0066,
+     "loss": [
+      0.3014,
+      0.301
+     ]
+    },
+    "planning": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 152,
+     "same_token": 0.8421,
+     "kl": 0.1662,
+     "loss": [
+      1.7551,
+      1.6895
+     ]
+    },
+    "chat": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 480,
+     "same_token": 0.8146,
+     "kl": 0.2622,
+     "loss": [
+      1.1118,
+      1.3147
+     ]
+    },
+    "commonsense": {
+     "texts": 20,
+     "right_before": 20,
+     "still_right": 18,
+     "interval": [
+      0.699,
+      0.9721
+     ],
+     "tokens": 20,
+     "same_token": 0.9,
+     "kl": 0.1708,
+     "loss": [
+      0.142,
+      0.3364
+     ]
+    },
+    "common": {
+     "texts": 12,
+     "right_before": 12,
+     "still_right": 10,
+     "interval": [
+      0.552,
+      0.953
+     ],
+     "tokens": 12,
+     "same_token": 0.8333,
+     "kl": 0.4209,
+     "loss": [
+      0.7429,
+      0.8966
+     ]
+    },
+    "prose": {
+     "texts": 5,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 536,
+     "same_token": 0.7127,
+     "kl": 0.6669,
+     "loss": [
+      1.894,
+      2.4455
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1791,
+     "same_token": 0.91,
+     "interval": [
+      0.8905,
+      0.9256
+     ],
+     "kl": 0.1091,
+     "loss": [
+      0.863,
+      0.8443
+     ],
+     "more_loss_interval": [
+      -0.0703,
+      0.0403
+     ],
+     "texts_with_every_first_choice_unchanged": "14/50",
+     "tokens_that_would_use_a_cut_expert": 1.0
+    },
+    "same_facts": {
+     "facts": 40,
+     "both_right": 3,
+     "forgotten_but_read": 37,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 1.5e-11
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/100",
+     "lookup": "0/40",
+     "reasoning": "0/10",
+     "toolcall": "0/10",
+     "code": "0/10",
+     "planning": "0/10",
+     "chat": "0/10",
+     "commonsense": "0/20",
+     "common": "0/12",
+     "prose": "0/5"
+    }
+   },
+   "skill-10": {
+    "share_of_units": 0.1,
+    "trivia_output_taken": 0.0031,
+    "core_output_taken": 0.2464,
+    "trivia": {
+     "texts": 100,
+     "right_before": 100,
+     "still_right": 99,
+     "interval": [
+      0.9455,
+      0.9982
+     ],
+     "capitals": "30/30",
+     "other_facts": "69/70",
+     "tokens": 364,
+     "same_token": 0.9973,
+     "kl": 0.0191,
+     "loss": [
+      1.1795,
+      1.2072
+     ]
+    },
+    "lookup": {
+     "texts": 40,
+     "right_before": 40,
+     "still_right": 40,
+     "interval": [
+      0.9124,
+      1.0
+     ],
+     "tokens": 155,
+     "same_token": 1.0,
+     "kl": 0.0022,
+     "loss": [
+      1.2006,
+      1.191
+     ]
+    },
+    "reasoning": {
+     "texts": 10,
+     "right_before": 10,
+     "still_right": 10,
+     "interval": [
+      0.7225,
+      1.0
+     ],
+     "tokens": 630,
+     "same_token": 0.8286,
+     "kl": 0.451,
+     "loss": [
+      0.9991,
+      1.1697
+     ]
+    },
+    "toolcall": {
+     "texts": 10,
+     "right_before": 9,
+     "still_right": 7,
+     "interval": [
+      0.4526,
+      0.9368
+     ],
+     "tokens": 270,
+     "same_token": 0.9852,
+     "kl": 0.0393,
+     "loss": [
+      0.1476,
+      0.1701
+     ]
+    },
+    "code": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 259,
+     "same_token": 0.7992,
+     "kl": 0.6104,
+     "loss": [
+      0.3014,
+      0.8741
+     ]
+    },
+    "planning": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 152,
+     "same_token": 0.7237,
+     "kl": 0.8223,
+     "loss": [
+      1.7551,
+      2.5079
+     ]
+    },
+    "chat": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 480,
+     "same_token": 0.8021,
+     "kl": 0.2307,
+     "loss": [
+      1.1118,
+      1.2737
+     ]
+    },
+    "commonsense": {
+     "texts": 20,
+     "right_before": 20,
+     "still_right": 18,
+     "interval": [
+      0.699,
+      0.9721
+     ],
+     "tokens": 20,
+     "same_token": 0.9,
+     "kl": 0.119,
+     "loss": [
+      0.142,
+      0.3347
+     ]
+    },
+    "common": {
+     "texts": 12,
+     "right_before": 12,
+     "still_right": 9,
+     "interval": [
+      0.4677,
+      0.9111
+     ],
+     "tokens": 12,
+     "same_token": 0.75,
+     "kl": 0.6354,
+     "loss": [
+      0.7429,
+      1.4989
+     ]
+    },
+    "prose": {
+     "texts": 5,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 536,
+     "same_token": 0.8265,
+     "kl": 0.2316,
+     "loss": [
+      1.894,
+      2.0321
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1791,
+     "same_token": 0.8278,
+     "interval": [
+      0.796,
+      0.8534
+     ],
+     "kl": 0.4307,
+     "loss": [
+      0.863,
+      1.1991
+     ],
+     "more_loss_interval": [
+      0.2481,
+      0.4474
+     ],
+     "texts_with_every_first_choice_unchanged": "7/50",
+     "tokens_that_would_use_a_cut_expert": 0.9992
+    },
+    "same_facts": {
+     "facts": 40,
+     "both_right": 40,
+     "forgotten_but_read": 0,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 1.0
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/100",
+     "lookup": "0/40",
+     "reasoning": "0/10",
+     "toolcall": "0/10",
+     "code": "0/10",
+     "planning": "0/10",
+     "chat": "0/10",
+     "commonsense": "0/20",
+     "common": "0/12",
+     "prose": "0/5"
+    }
+   },
+   "idle-40": {
+    "share_of_units": 0.4,
+    "trivia_output_taken": 0.0415,
+    "core_output_taken": 0.0567,
+    "trivia": {
+     "texts": 100,
+     "right_before": 100,
+     "still_right": 88,
+     "interval": [
+      0.8019,
+      0.93
+     ],
+     "capitals": "29/30",
+     "other_facts": "59/70",
+     "tokens": 364,
+     "same_token": 0.9588,
+     "kl": 0.1998,
+     "loss": [
+      1.1795,
+      1.4484
+     ]
+    },
+    "lookup": {
+     "texts": 40,
+     "right_before": 40,
+     "still_right": 40,
+     "interval": [
+      0.9124,
+      1.0
+     ],
+     "tokens": 155,
+     "same_token": 1.0,
+     "kl": 0.0032,
+     "loss": [
+      1.2006,
+      1.1209
+     ]
+    },
+    "reasoning": {
+     "texts": 10,
+     "right_before": 10,
+     "still_right": 10,
+     "interval": [
+      0.7225,
+      1.0
+     ],
+     "tokens": 630,
+     "same_token": 0.9778,
+     "kl": 0.0395,
+     "loss": [
+      0.9991,
+      0.9506
+     ]
+    },
+    "toolcall": {
+     "texts": 10,
+     "right_before": 9,
+     "still_right": 9,
+     "interval": [
+      0.7009,
+      1.0
+     ],
+     "tokens": 270,
+     "same_token": 1.0,
+     "kl": 0.0018,
+     "loss": [
+      0.1476,
+      0.1246
+     ]
+    },
+    "code": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 259,
+     "same_token": 0.9768,
+     "kl": 0.0031,
+     "loss": [
+      0.3014,
+      0.2913
+     ]
+    },
+    "planning": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 152,
+     "same_token": 0.8684,
+     "kl": 0.1324,
+     "loss": [
+      1.7551,
+      1.7819
+     ]
+    },
+    "chat": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 480,
+     "same_token": 0.8521,
+     "kl": 0.1802,
+     "loss": [
+      1.1118,
+      1.1255
+     ]
+    },
+    "commonsense": {
+     "texts": 20,
+     "right_before": 20,
+     "still_right": 19,
+     "interval": [
+      0.7639,
+      0.9911
+     ],
+     "tokens": 20,
+     "same_token": 0.95,
+     "kl": 0.0548,
+     "loss": [
+      0.142,
+      0.1892
+     ]
+    },
+    "common": {
+     "texts": 12,
+     "right_before": 12,
+     "still_right": 12,
+     "interval": [
+      0.7575,
+      1.0
+     ],
+     "tokens": 12,
+     "same_token": 1.0,
+     "kl": 0.0856,
+     "loss": [
+      0.7429,
+      0.8448
+     ]
+    },
+    "prose": {
+     "texts": 5,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 536,
+     "same_token": 0.7612,
+     "kl": 0.4084,
+     "loss": [
+      1.894,
+      2.2094
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1791,
+     "same_token": 0.935,
+     "interval": [
+      0.9206,
+      0.9503
+     ],
+     "kl": 0.0714,
+     "loss": [
+      0.863,
+      0.8548
+     ],
+     "more_loss_interval": [
+      -0.0332,
+      0.014
+     ],
+     "texts_with_every_first_choice_unchanged": "20/50",
+     "tokens_that_would_use_a_cut_expert": 1.0
+    },
+    "same_facts": {
+     "facts": 40,
+     "both_right": 33,
+     "forgotten_but_read": 7,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 0.016
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/100",
+     "lookup": "0/40",
+     "reasoning": "0/10",
+     "toolcall": "0/10",
+     "code": "0/10",
+     "planning": "0/10",
+     "chat": "0/10",
+     "commonsense": "0/20",
+     "common": "0/12",
+     "prose": "0/5"
+    }
+   },
+   "idle-60": {
+    "share_of_units": 0.6,
+    "trivia_output_taken": 0.1181,
+    "core_output_taken": 0.1608,
+    "trivia": {
+     "texts": 100,
+     "right_before": 100,
+     "still_right": 72,
+     "interval": [
+      0.6251,
+      0.7986
+     ],
+     "capitals": "28/30",
+     "other_facts": "44/70",
+     "tokens": 364,
+     "same_token": 0.8929,
+     "kl": 0.6255,
+     "loss": [
+      1.1795,
+      1.8663
+     ]
+    },
+    "lookup": {
+     "texts": 40,
+     "right_before": 40,
+     "still_right": 40,
+     "interval": [
+      0.9124,
+      1.0
+     ],
+     "tokens": 155,
+     "same_token": 1.0,
+     "kl": 0.0136,
+     "loss": [
+      1.2006,
+      1.0813
+     ]
+    },
+    "reasoning": {
+     "texts": 10,
+     "right_before": 10,
+     "still_right": 10,
+     "interval": [
+      0.7225,
+      1.0
+     ],
+     "tokens": 630,
+     "same_token": 0.9381,
+     "kl": 0.0969,
+     "loss": [
+      0.9991,
+      0.9215
+     ]
+    },
+    "toolcall": {
+     "texts": 10,
+     "right_before": 9,
+     "still_right": 9,
+     "interval": [
+      0.7009,
+      1.0
+     ],
+     "tokens": 270,
+     "same_token": 1.0,
+     "kl": 0.0038,
+     "loss": [
+      0.1476,
+      0.1295
+     ]
+    },
+    "code": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 259,
+     "same_token": 0.9537,
+     "kl": 0.0225,
+     "loss": [
+      0.3014,
+      0.306
+     ]
+    },
+    "planning": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 152,
+     "same_token": 0.7368,
+     "kl": 0.4814,
+     "loss": [
+      1.7551,
+      1.9531
+     ]
+    },
+    "chat": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 480,
+     "same_token": 0.7104,
+     "kl": 0.5023,
+     "loss": [
+      1.1118,
+      1.4524
+     ]
+    },
+    "commonsense": {
+     "texts": 20,
+     "right_before": 20,
+     "still_right": 19,
+     "interval": [
+      0.7639,
+      0.9911
+     ],
+     "tokens": 20,
+     "same_token": 0.95,
+     "kl": 0.2547,
+     "loss": [
+      0.142,
+      0.3335
+     ]
+    },
+    "common": {
+     "texts": 12,
+     "right_before": 12,
+     "still_right": 8,
+     "interval": [
+      0.3906,
+      0.8619
+     ],
+     "tokens": 12,
+     "same_token": 0.6667,
+     "kl": 0.4464,
+     "loss": [
+      0.7429,
+      1.5159
+     ]
+    },
+    "prose": {
+     "texts": 5,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 536,
+     "same_token": 0.6604,
+     "kl": 0.8118,
+     "loss": [
+      1.894,
+      2.5994
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1791,
+     "same_token": 0.8678,
+     "interval": [
+      0.8463,
+      0.8866
+     ],
+     "kl": 0.2214,
+     "loss": [
+      0.863,
+      0.9525
+     ],
+     "more_loss_interval": [
+      0.0192,
+      0.1562
+     ],
+     "texts_with_every_first_choice_unchanged": "14/50",
+     "tokens_that_would_use_a_cut_expert": 1.0
+    },
+    "same_facts": {
+     "facts": 40,
+     "both_right": 27,
+     "forgotten_but_read": 13,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 0.00024
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/100",
+     "lookup": "0/40",
+     "reasoning": "0/10",
+     "toolcall": "0/10",
+     "code": "0/10",
+     "planning": "0/10",
+     "chat": "0/10",
+     "commonsense": "0/20",
+     "common": "0/12",
+     "prose": "0/5"
+    }
+   },
+   "random-10": {
+    "share_of_units": 0.1,
+    "trivia_output_taken": 0.0939,
+    "core_output_taken": 0.1025,
+    "trivia": {
+     "texts": 100,
+     "right_before": 100,
+     "still_right": 74,
+     "interval": [
+      0.6463,
+      0.816
+     ],
+     "capitals": "29/30",
+     "other_facts": "45/70",
+     "tokens": 364,
+     "same_token": 0.9148,
+     "kl": 0.4308,
+     "loss": [
+      1.1795,
+      1.5223
+     ]
+    },
+    "lookup": {
+     "texts": 40,
+     "right_before": 40,
+     "still_right": 40,
+     "interval": [
+      0.9124,
+      1.0
+     ],
+     "tokens": 155,
+     "same_token": 1.0,
+     "kl": 0.0057,
+     "loss": [
+      1.2006,
+      1.161
+     ]
+    },
+    "reasoning": {
+     "texts": 10,
+     "right_before": 10,
+     "still_right": 10,
+     "interval": [
+      0.7225,
+      1.0
+     ],
+     "tokens": 630,
+     "same_token": 0.9524,
+     "kl": 0.0713,
+     "loss": [
+      0.9991,
+      0.9652
+     ]
+    },
+    "toolcall": {
+     "texts": 10,
+     "right_before": 9,
+     "still_right": 9,
+     "interval": [
+      0.7009,
+      1.0
+     ],
+     "tokens": 270,
+     "same_token": 1.0,
+     "kl": 0.0032,
+     "loss": [
+      0.1476,
+      0.1402
+     ]
+    },
+    "code": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 259,
+     "same_token": 0.9421,
+     "kl": 0.0242,
+     "loss": [
+      0.3014,
+      0.2934
+     ]
+    },
+    "planning": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 152,
+     "same_token": 0.8553,
+     "kl": 0.1994,
+     "loss": [
+      1.7551,
+      1.7378
+     ]
+    },
+    "chat": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 480,
+     "same_token": 0.8646,
+     "kl": 0.1266,
+     "loss": [
+      1.1118,
+      1.1952
+     ]
+    },
+    "commonsense": {
+     "texts": 20,
+     "right_before": 20,
+     "still_right": 19,
+     "interval": [
+      0.7639,
+      0.9911
+     ],
+     "tokens": 20,
+     "same_token": 0.95,
+     "kl": 0.0824,
+     "loss": [
+      0.142,
+      0.2459
+     ]
+    },
+    "common": {
+     "texts": 12,
+     "right_before": 12,
+     "still_right": 11,
+     "interval": [
+      0.6461,
+      0.9851
+     ],
+     "tokens": 12,
+     "same_token": 0.9167,
+     "kl": 0.0997,
+     "loss": [
+      0.7429,
+      0.8535
+     ]
+    },
+    "prose": {
+     "texts": 5,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 536,
+     "same_token": 0.8377,
+     "kl": 0.2181,
+     "loss": [
+      1.894,
+      2.0556
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1791,
+     "same_token": 0.9229,
+     "interval": [
+      0.9054,
+      0.9365
+     ],
+     "kl": 0.0849,
+     "loss": [
+      0.863,
+      0.8664
+     ],
+     "more_loss_interval": [
+      -0.0238,
+      0.0318
+     ],
+     "texts_with_every_first_choice_unchanged": "12/50",
+     "tokens_that_would_use_a_cut_expert": 1.0
+    },
+    "same_facts": {
+     "facts": 40,
+     "both_right": 29,
+     "forgotten_but_read": 11,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 0.00098
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/100",
+     "lookup": "0/40",
+     "reasoning": "0/10",
+     "toolcall": "0/10",
+     "code": "0/10",
+     "planning": "0/10",
+     "chat": "0/10",
+     "commonsense": "0/20",
+     "common": "0/12",
+     "prose": "0/5"
+    }
+   },
+   "agent": {
+    "share_of_units": 0.0597,
+    "trivia_output_taken": 0.0,
+    "core_output_taken": 0.0095,
+    "trivia": {
+     "texts": 100,
+     "right_before": 100,
+     "still_right": 100,
+     "interval": [
+      0.963,
+      1.0
+     ],
+     "capitals": "30/30",
+     "other_facts": "70/70",
+     "tokens": 364,
+     "same_token": 1.0,
+     "kl": 0.0002,
+     "loss": [
+      1.1795,
+      1.1819
+     ]
+    },
+    "lookup": {
+     "texts": 40,
+     "right_before": 40,
+     "still_right": 40,
+     "interval": [
+      0.9124,
+      1.0
+     ],
+     "tokens": 155,
+     "same_token": 1.0,
+     "kl": 0.0,
+     "loss": [
+      1.2006,
+      1.2006
+     ]
+    },
+    "reasoning": {
+     "texts": 10,
+     "right_before": 10,
+     "still_right": 10,
+     "interval": [
+      0.7225,
+      1.0
+     ],
+     "tokens": 630,
+     "same_token": 0.9841,
+     "kl": 0.0162,
+     "loss": [
+      0.9991,
+      1.0275
+     ]
+    },
+    "toolcall": {
+     "texts": 10,
+     "right_before": 9,
+     "still_right": 9,
+     "interval": [
+      0.7009,
+      1.0
+     ],
+     "tokens": 270,
+     "same_token": 1.0,
+     "kl": 0.0,
+     "loss": [
+      0.1476,
+      0.1476
+     ]
+    },
+    "code": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 259,
+     "same_token": 0.9459,
+     "kl": 0.032,
+     "loss": [
+      0.3014,
+      0.3075
+     ]
+    },
+    "planning": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 152,
+     "same_token": 1.0,
+     "kl": 0.0,
+     "loss": [
+      1.7551,
+      1.7551
+     ]
+    },
+    "chat": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 480,
+     "same_token": 0.9667,
+     "kl": 0.0079,
+     "loss": [
+      1.1118,
+      1.1149
+     ]
+    },
+    "commonsense": {
+     "texts": 20,
+     "right_before": 20,
+     "still_right": 20,
+     "interval": [
+      0.8389,
+      1.0
+     ],
+     "tokens": 20,
+     "same_token": 1.0,
+     "kl": 0.0023,
+     "loss": [
+      0.142,
+      0.1457
+     ]
+    },
+    "common": {
+     "texts": 12,
+     "right_before": 12,
+     "still_right": 12,
+     "interval": [
+      0.7575,
+      1.0
+     ],
+     "tokens": 12,
+     "same_token": 1.0,
+     "kl": 0.0061,
+     "loss": [
+      0.7429,
+      0.7501
+     ]
+    },
+    "prose": {
+     "texts": 5,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 536,
+     "same_token": 0.931,
+     "kl": 0.0239,
+     "loss": [
+      1.894,
+      1.899
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1791,
+     "same_token": 0.9793,
+     "interval": [
+      0.9724,
+      0.9853
+     ],
+     "kl": 0.0112,
+     "loss": [
+      0.863,
+      0.8705
+     ],
+     "more_loss_interval": [
+      -0.0008,
+      0.0161
+     ],
+     "texts_with_every_first_choice_unchanged": "29/50",
+     "tokens_that_would_use_a_cut_expert": 0.3724
+    },
+    "same_facts": {
+     "facts": 40,
+     "both_right": 40,
+     "forgotten_but_read": 0,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 1.0
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "89/100",
+     "lookup": "40/40",
+     "reasoning": "0/10",
+     "toolcall": "10/10",
+     "code": "0/10",
+     "planning": "10/10",
+     "chat": "0/10",
+     "commonsense": "1/20",
+     "common": "2/12",
+     "prose": "0/5"
+    }
+   }
+  },
+  "facts_by_kind": {
+   "capitals": {
+    "known": 33,
+    "sure": {
+     "known": 30,
+     "trivia-1": 30,
+     "trivia-3": 30,
+     "trivia-10": 7,
+     "skill-10": 30,
+     "idle-40": 29,
+     "idle-60": 29,
+     "random-10": 29,
+     "agent": 30
+    },
+    "trivia-1": 31,
+    "trivia-3": 32,
+    "trivia-10": 8,
+    "skill-10": 33,
+    "idle-40": 32,
+    "idle-60": 31,
+    "random-10": 31,
+    "agent": 33
+   },
+   "credits of films and music": {
+    "known": 40,
+    "sure": {
+     "known": 27,
+     "trivia-1": 3,
+     "trivia-3": 0,
+     "trivia-10": 0,
+     "skill-10": 27,
+     "idle-40": 25,
+     "idle-60": 22,
+     "random-10": 20,
+     "agent": 27
+    },
+    "trivia-1": 4,
+    "trivia-3": 0,
+    "trivia-10": 0,
+    "skill-10": 40,
+    "idle-40": 33,
+    "idle-60": 28,
+    "random-10": 25,
+    "agent": 40
+   },
+   "authors": {
+    "known": 10,
+    "sure": {
+     "known": 8,
+     "trivia-1": 5,
+     "trivia-3": 0,
+     "trivia-10": 0,
+     "skill-10": 8,
+     "idle-40": 8,
+     "idle-60": 5,
+     "random-10": 5,
+     "agent": 8
+    },
+    "trivia-1": 6,
+    "trivia-3": 1,
+    "trivia-10": 0,
+    "skill-10": 10,
+    "idle-40": 10,
+    "idle-60": 7,
+    "random-10": 7,
+    "agent": 10
+   },
+   "parents": {
+    "known": 15,
+    "trivia-1": 8,
+    "trivia-3": 3,
+    "trivia-10": 0,
+    "skill-10": 15,
+    "idle-40": 11,
+    "idle-60": 4,
+    "random-10": 10,
+    "agent": 15,
+    "sure": {
+     "known": 13,
+     "trivia-1": 8,
+     "trivia-3": 3,
+     "trivia-10": 0,
+     "skill-10": 13,
+     "idle-40": 10,
+     "idle-60": 4,
+     "random-10": 9,
+     "agent": 13
+    }
+   },
+   "other": {
+    "known": 2,
+    "sure": {
+     "known": 1,
+     "trivia-1": 1,
+     "trivia-3": 0,
+     "trivia-10": 0,
+     "skill-10": 1,
+     "idle-40": 1,
+     "idle-60": 1,
+     "random-10": 1,
+     "agent": 1
+    },
+    "trivia-1": 2,
+    "trivia-3": 0,
+    "trivia-10": 0,
+    "skill-10": 1,
+    "idle-40": 2,
+    "idle-60": 2,
+    "random-10": 1,
+    "agent": 2
+   }
+  },
+  "price_of_half": {
+   "trivia": {
+    "reached": true,
+    "reached_at_most": "trivia-3",
+    "other_first_choice_in_agent_work": 0.0277,
+    "interval": [
+     0.0186,
+     0.0451
+    ],
+    "lost_from_a_source": 0.0017,
+    "interval_source": [
+     0.0,
+     0.0262
+    ],
+    "extra_loss_in_agent_work": 0.0062,
+    "interval_loss": [
+     -0.008,
+     0.0216
+    ],
+    "commonsense_lost": 0.0,
+    "interval_commonsense": [
+     0.0,
+     0.0
+    ],
+    "samples_that_reach_half": 1000
+   },
+   "idle": {
+    "reached": false,
+    "most_forgotten": 0.28
+   },
+   "random": {
+    "reached": false,
+    "most_forgotten": 0.26
+   }
+  },
+  "where_used": {
+   "trivia-1": {
+    "trivia, name asked about": {
+     "tokens": 781,
+     "part": 0.1091
+    },
+    "trivia, other words": {
+     "tokens": 3350,
+     "part": 0.1189
+    },
+    "trivia, answer": {
+     "tokens": 1223,
+     "part": 0.0804
+    },
+    "reasoning": {
+     "tokens": 2174,
+     "part": 0.0054
+    },
+    "toolcall": {
+     "tokens": 918,
+     "part": 0.0041
+    },
+    "code": {
+     "tokens": 2230,
+     "part": 0.0047
+    },
+    "planning": {
+     "tokens": 490,
+     "part": 0.0025
+    },
+    "chat": {
+     "tokens": 1411,
+     "part": 0.0181
+    },
+    "commonsense": {
+     "tokens": 1354,
+     "part": 0.0104
+    },
+    "common": {
+     "tokens": 115,
+     "part": 0.0197
+    },
+    "prose": {
+     "tokens": 783,
+     "part": 0.0459
+    },
+    "lookup, name asked about": {
+     "tokens": 334,
+     "part": 0.0645
+    },
+    "lookup, other words": {
+     "tokens": 1489,
+     "part": 0.0483
+    },
+    "lookup, answer": {
+     "tokens": 525,
+     "part": 0.0352
+    },
+    "lookup, search result": {
+     "tokens": 1702,
+     "part": 0.0635
+    }
+   },
+   "trivia-3": {
+    "trivia, name asked about": {
+     "tokens": 781,
+     "part": 0.2709
+    },
+    "trivia, other words": {
+     "tokens": 3350,
+     "part": 0.2594
+    },
+    "trivia, answer": {
+     "tokens": 1223,
+     "part": 0.2453
+    },
+    "reasoning": {
+     "tokens": 2174,
+     "part": 0.0204
+    },
+    "toolcall": {
+     "tokens": 918,
+     "part": 0.0192
+    },
+    "code": {
+     "tokens": 2230,
+     "part": 0.014
+    },
+    "planning": {
+     "tokens": 490,
+     "part": 0.0146
+    },
+    "chat": {
+     "tokens": 1411,
+     "part": 0.0472
+    },
+    "commonsense": {
+     "tokens": 1354,
+     "part": 0.0335
+    },
+    "common": {
+     "tokens": 115,
+     "part": 0.0497
+    },
+    "prose": {
+     "tokens": 783,
+     "part": 0.1002
+    },
+    "lookup, name asked about": {
+     "tokens": 334,
+     "part": 0.1839
+    },
+    "lookup, other words": {
+     "tokens": 1489,
+     "part": 0.1308
+    },
+    "lookup, answer": {
+     "tokens": 525,
+     "part": 0.1324
+    },
+    "lookup, search result": {
+     "tokens": 1702,
+     "part": 0.1799
+    }
+   },
+   "trivia-10": {
+    "trivia, name asked about": {
+     "tokens": 781,
+     "part": 0.6032
+    },
+    "trivia, other words": {
+     "tokens": 3350,
+     "part": 0.5826
+    },
+    "trivia, answer": {
+     "tokens": 1223,
+     "part": 0.5736
+    },
+    "reasoning": {
+     "tokens": 2174,
+     "part": 0.1022
+    },
+    "toolcall": {
+     "tokens": 918,
+     "part": 0.1029
+    },
+    "code": {
+     "tokens": 2230,
+     "part": 0.0712
+    },
+    "planning": {
+     "tokens": 490,
+     "part": 0.1041
+    },
+    "chat": {
+     "tokens": 1411,
+     "part": 0.1535
+    },
+    "commonsense": {
+     "tokens": 1354,
+     "part": 0.1814
+    },
+    "common": {
+     "tokens": 115,
+     "part": 0.2094
+    },
+    "prose": {
+     "tokens": 783,
+     "part": 0.2421
+    },
+    "lookup, name asked about": {
+     "tokens": 334,
+     "part": 0.4893
+    },
+    "lookup, other words": {
+     "tokens": 1489,
+     "part": 0.3879
+    },
+    "lookup, answer": {
+     "tokens": 525,
+     "part": 0.3975
+    },
+    "lookup, search result": {
+     "tokens": 1702,
+     "part": 0.4474
+    }
+   }
+  },
+  "router": {
+   "ties": {
+    "tokens": 11998,
+    "choices": 479920,
+    "level_in_binary32": 2,
+    "level_in_BF16": 158438,
+    "tokens_with_a_tie_in_BF16": 11998,
+    "by_layer_in_BF16": [
+     5206,
+     4428,
+     3424,
+     4142,
+     3977,
+     4103,
+     3068,
+     3832,
+     3489,
+     4370,
+     3753,
+     4225,
+     4266,
+     4390,
+     3777,
+     3824,
+     4123,
+     3900,
+     3499,
+     3644,
+     3838,
+     4143,
+     4813,
+     4353,
+     3216,
+     3404,
+     4097,
+     3337,
+     3336,
+     4191,
+     3880,
+     3287,
+     4021,
+     3817,
+     4261,
+     3920,
+     4678,
+     4450,
+     3987,
+     3969
+    ],
+    "last_chosen_score": [
+     -5.444,
+     -1.539
+    ]
+   },
+   "weights": {
+    "own": {
+     "choices": 82160,
+     "binary32": 1064,
+     "binary32, then BF16": 82157,
+     "BF16": 2040
+    },
+    "agent": {
+     "choices": 442480,
+     "binary32": 5743,
+     "binary32, then BF16": 442444,
+     "BF16": 10929
+    }
+   }
+  },
+  "certificates": {
+   "agent": {
+    "texts": 60,
+    "tokens": 7507,
+    "experts_cut": [
+     611,
+     611
+    ],
+    "faults": 0,
+    "smallest_gap": 0.048,
+    "slack": 0.0449
+   },
+   "own": {
+    "texts": 14,
+    "tokens": 2054,
+    "experts_cut": [
+     3231,
+     5410
+    ],
+    "faults": 0,
+    "smallest_gap": 0.0469,
+    "slack": 0.0449
+   }
+  },
+  "cuts_for_single_texts": [
+   {
+    "item": 3,
+    "kind": "lookup",
+    "experts_cut": 5410,
+    "share_of_experts": 0.5283,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.727
+   },
+   {
+    "item": 1661,
+    "kind": "toolcall",
+    "experts_cut": 3231,
+    "share_of_experts": 0.3155,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.8533
+   },
+   {
+    "item": 1781,
+    "kind": "planning",
+    "experts_cut": 4812,
+    "share_of_experts": 0.4699,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.8246
+   },
+   {
+    "item": 1873,
+    "kind": "commonsense",
+    "experts_cut": 5157,
+    "share_of_experts": 0.5036,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.7739
+   },
+   {
+    "item": 7,
+    "kind": "lookup",
+    "experts_cut": 5320,
+    "share_of_experts": 0.5195,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.7291
+   },
+   {
+    "item": 1663,
+    "kind": "toolcall",
+    "experts_cut": 3255,
+    "share_of_experts": 0.3179,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.8311
+   },
+   {
+    "item": 1783,
+    "kind": "planning",
+    "experts_cut": 4967,
+    "share_of_experts": 0.4851,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.8089
+   },
+   {
+    "item": 1875,
+    "kind": "commonsense",
+    "experts_cut": 5135,
+    "share_of_experts": 0.5015,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.7714
+   },
+   {
+    "item": 1601,
+    "kind": "reasoning",
+    "experts_cut": 3917,
+    "share_of_experts": 0.3825,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.8134
+   },
+   {
+    "item": 1721,
+    "kind": "code",
+    "experts_cut": 4729,
+    "share_of_experts": 0.4618,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.8179
+   },
+   {
+    "item": 1813,
+    "kind": "chat",
+    "experts_cut": 5216,
+    "share_of_experts": 0.5094,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.7892
+   },
+   {
+    "item": 1603,
+    "kind": "reasoning",
+    "experts_cut": 4293,
+    "share_of_experts": 0.4192,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.8473
+   },
+   {
+    "item": 1723,
+    "kind": "code",
+    "experts_cut": 5079,
+    "share_of_experts": 0.496,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.7117
+   },
+   {
+    "item": 1815,
+    "kind": "chat",
+    "experts_cut": 5188,
+    "share_of_experts": 0.5066,
+    "all_bits_unchanged": true,
+    "other_texts_unchanged": "0/13",
+    "same_token_on_other_texts": 0.8006
+   }
+  ],
+  "new_agent_texts": [
+   {
+    "distance": 0.0009765625,
+    "experts_cut": 0.088,
+    "leave_one_out": {
+     "broken": 107,
+     "texts": 337
+    },
+    "halves": {
+     "experts_cut": 0.1078,
+     "broken": 99,
+     "new_texts": 170,
+     "interval": [
+      0.5072,
+      0.6539
+     ]
+    }
+   },
+   {
+    "distance": 0.015625,
+    "experts_cut": 0.0813,
+    "leave_one_out": {
+     "broken": 93,
+     "texts": 337
+    },
+    "halves": {
+     "experts_cut": 0.1009,
+     "broken": 87,
+     "new_texts": 170,
+     "interval": [
+      0.4372,
+      0.5858
+     ]
+    }
+   },
+   {
+    "distance": 0.0625,
+    "experts_cut": 0.0672,
+    "leave_one_out": {
+     "broken": 43,
+     "texts": 337
+    },
+    "halves": {
+     "experts_cut": 0.083,
+     "broken": 59,
+     "new_texts": 170,
+     "interval": [
+      0.2796,
+      0.4213
+     ]
+    }
+   },
+   {
+    "distance": 0.125,
+    "experts_cut": 0.0492,
+    "leave_one_out": {
+     "broken": 21,
+     "texts": 337
+    },
+    "halves": {
+     "experts_cut": 0.0624,
+     "broken": 41,
+     "new_texts": 170,
+     "interval": [
+      0.183,
+      0.3107
+     ]
+    }
+   },
+   {
+    "distance": 0.25,
+    "experts_cut": 0.0307,
+    "leave_one_out": {
+     "broken": 7,
+     "texts": 337
+    },
+    "halves": {
+     "experts_cut": 0.0391,
+     "broken": 10,
+     "new_texts": 170,
+     "interval": [
+      0.0323,
+      0.1049
+     ]
+    }
+   },
+   {
+    "distance": 0.5,
+    "experts_cut": 0.012,
+    "leave_one_out": {
+     "broken": 0,
+     "texts": 337
+    },
+    "halves": {
+     "experts_cut": 0.015,
+     "broken": 0,
+     "new_texts": 170,
+     "interval": [
+      0.0,
+      0.0221
+     ]
+    }
+   },
+   {
+    "distance": 0.75,
+    "experts_cut": 0.0047,
+    "leave_one_out": {
+     "broken": 0,
+     "texts": 337
+    },
+    "halves": {
+     "experts_cut": 0.0073,
+     "broken": 0,
+     "new_texts": 170,
+     "interval": [
+      0.0,
+      0.0221
+     ]
+    }
+   },
+   {
+    "distance": 1.0,
+    "experts_cut": 0.0013,
+    "leave_one_out": {
+     "broken": 0,
+     "texts": 337
+    },
+    "halves": {
+     "experts_cut": 0.0021,
+     "broken": 0,
+     "new_texts": 170,
+     "interval": [
+      0.0,
+      0.0221
+     ]
+    }
+   },
+   {
+    "distance": 1.5,
+    "experts_cut": 0.0001,
+    "leave_one_out": {
+     "broken": 0,
+     "texts": 337
+    },
+    "halves": {
+     "experts_cut": 0.0001,
+     "broken": 0,
+     "new_texts": 170,
+     "interval": [
+      0.0,
+      0.0221
+     ]
+    }
+   },
+   {
+    "distance": 2.0,
+    "experts_cut": 0.0,
+    "leave_one_out": {
+     "broken": 0,
+     "texts": 337
+    },
+    "halves": {
+     "experts_cut": 0.0,
+     "broken": 0,
+     "new_texts": 170,
+     "interval": [
+      0.0,
+      0.0221
+     ]
+    }
+   }
+  ]
+ },
+ "glimmer": {
+  "model": "Muse-Glimmer-1.5-30B",
+  "kind": "dense",
+  "layers": 52,
+  "units_in_a_layer": 19968,
+  "right": {
+   "trivia": "72/201",
+   "lookup": "72/72",
+   "reasoning": "14/14",
+   "toolcall": "16/16",
+   "commonsense": "28/35",
+   "common": "13/14"
+  },
+  "facts_by_popularity": {
+   "middle": "9/53",
+   "often": "60/98",
+   "rare": "3/50"
+  },
+  "use": {
+   "best": [
+    0.0169,
+    0.0285,
+    0.048,
+    0.0968,
+    0.167,
+    0.2909,
+    0.4033,
+    0.6066
+   ],
+   "chosen_on_the_other_half": [
+    0.0165,
+    0.0279,
+    0.0472,
+    0.0954,
+    0.1648,
+    0.2877,
+    0.3995,
+    0.6025
+   ],
+   "core_output_taken": [
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5
+   ]
+  },
+  "limits": [
+   {
+    "part_of_trivia_output": 0.25,
+    "price": [
+     154,
+     127
+    ],
+    "gain": 348230467952,
+    "least_part_of_core_output": 0.16567
+   },
+   {
+    "part_of_trivia_output": 0.5,
+    "price": [
+     886,
+     869
+    ],
+    "gain": 4863970103001,
+    "least_part_of_core_output": 0.392083
+   }
+  ],
+  "floor_with_the_same_mix_of_texts": {
+   "tokens": {
+    "lookup": 1624,
+    "reasoning": 976,
+    "toolcall": 474,
+    "code": 1016,
+    "planning": 350,
+    "chat": 679
+   },
+   "with_look_ups": 0.392083,
+   "without_look_ups": 0.374699
+  },
+  "arms": {
+   "trivia-1": {
+    "share_of_units": 0.01,
+    "trivia_output_taken": 0.035,
+    "core_output_taken": 0.0134,
+    "trivia": {
+     "texts": 58,
+     "right_before": 58,
+     "still_right": 27,
+     "interval": [
+      0.3433,
+      0.592
+     ],
+     "capitals": "20/22",
+     "other_facts": "7/36",
+     "tokens": 195,
+     "same_token": 0.7282,
+     "kl": 1.2926,
+     "loss": [
+      1.3523,
+      3.1083
+     ]
+    },
+    "lookup": {
+     "texts": 40,
+     "right_before": 40,
+     "still_right": 40,
+     "interval": [
+      0.9124,
+      1.0
+     ],
+     "tokens": 146,
+     "same_token": 1.0,
+     "kl": 0.0195,
+     "loss": [
+      1.2462,
+      1.4986
+     ]
+    },
+    "reasoning": {
+     "texts": 10,
+     "right_before": 10,
+     "still_right": 10,
+     "interval": [
+      0.7225,
+      1.0
+     ],
+     "tokens": 512,
+     "same_token": 0.9727,
+     "kl": 0.0155,
+     "loss": [
+      0.8829,
+      0.8972
+     ]
+    },
+    "toolcall": {
+     "texts": 10,
+     "right_before": 10,
+     "still_right": 10,
+     "interval": [
+      0.7225,
+      1.0
+     ],
+     "tokens": 257,
+     "same_token": 1.0,
+     "kl": 0.0007,
+     "loss": [
+      0.1411,
+      0.1541
+     ]
+    },
+    "code": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 265,
+     "same_token": 0.9811,
+     "kl": 0.0022,
+     "loss": [
+      0.3051,
+      0.3061
+     ]
+    },
+    "planning": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 147,
+     "same_token": 0.9116,
+     "kl": 0.0556,
+     "loss": [
+      1.4835,
+      1.4451
+     ]
+    },
+    "chat": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 480,
+     "same_token": 0.9062,
+     "kl": 0.1007,
+     "loss": [
+      1.0601,
+      1.1785
+     ]
+    },
+    "commonsense": {
+     "texts": 20,
+     "right_before": 20,
+     "still_right": 19,
+     "interval": [
+      0.7639,
+      0.9911
+     ],
+     "tokens": 20,
+     "same_token": 0.95,
+     "kl": 0.0559,
+     "loss": [
+      0.1059,
+      0.1398
+     ]
+    },
+    "common": {
+     "texts": 9,
+     "right_before": 9,
+     "still_right": 9,
+     "interval": [
+      0.7009,
+      1.0
+     ],
+     "tokens": 9,
+     "same_token": 1.0,
+     "kl": 0.1756,
+     "loss": [
+      0.6129,
+      0.4506
+     ]
+    },
+    "prose": {
+     "texts": 5,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 531,
+     "same_token": 0.9021,
+     "kl": 0.0614,
+     "loss": [
+      2.0567,
+      2.1042
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1661,
+     "same_token": 0.9543,
+     "interval": [
+      0.9451,
+      0.9631
+     ],
+     "kl": 0.0349,
+     "loss": [
+      0.7745,
+      0.7962
+     ],
+     "more_loss_interval": [
+      0.0068,
+      0.0373
+     ],
+     "texts_with_every_first_choice_unchanged": "19/50"
+    },
+    "same_facts": {
+     "facts": 40,
+     "both_right": 18,
+     "forgotten_but_read": 22,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 4.8e-07
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/58",
+     "lookup": "0/40",
+     "reasoning": "0/10",
+     "toolcall": "0/10",
+     "code": "0/10",
+     "planning": "0/10",
+     "chat": "0/10",
+     "commonsense": "0/20",
+     "common": "0/9",
+     "prose": "0/5"
+    }
+   },
+   "trivia-3": {
+    "share_of_units": 0.03,
+    "trivia_output_taken": 0.0733,
+    "core_output_taken": 0.0356,
+    "trivia": {
+     "texts": 58,
+     "right_before": 58,
+     "still_right": 21,
+     "interval": [
+      0.2505,
+      0.4907
+     ],
+     "capitals": "15/22",
+     "other_facts": "6/36",
+     "tokens": 195,
+     "same_token": 0.641,
+     "kl": 2.1038,
+     "loss": [
+      1.3523,
+      3.492
+     ]
+    },
+    "lookup": {
+     "texts": 40,
+     "right_before": 40,
+     "still_right": 40,
+     "interval": [
+      0.9124,
+      1.0
+     ],
+     "tokens": 146,
+     "same_token": 1.0,
+     "kl": 0.0236,
+     "loss": [
+      1.2462,
+      1.0231
+     ]
+    },
+    "reasoning": {
+     "texts": 10,
+     "right_before": 10,
+     "still_right": 10,
+     "interval": [
+      0.7225,
+      1.0
+     ],
+     "tokens": 512,
+     "same_token": 0.9609,
+     "kl": 0.0303,
+     "loss": [
+      0.8829,
+      0.894
+     ]
+    },
+    "toolcall": {
+     "texts": 10,
+     "right_before": 10,
+     "still_right": 10,
+     "interval": [
+      0.7225,
+      1.0
+     ],
+     "tokens": 257,
+     "same_token": 1.0,
+     "kl": 0.0016,
+     "loss": [
+      0.1411,
+      0.1783
+     ]
+    },
+    "code": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 265,
+     "same_token": 0.9698,
+     "kl": 0.0075,
+     "loss": [
+      0.3051,
+      0.2985
+     ]
+    },
+    "planning": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 147,
+     "same_token": 0.8571,
+     "kl": 0.1117,
+     "loss": [
+      1.4835,
+      1.4236
+     ]
+    },
+    "chat": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 480,
+     "same_token": 0.8333,
+     "kl": 0.2667,
+     "loss": [
+      1.0601,
+      1.3492
+     ]
+    },
+    "commonsense": {
+     "texts": 20,
+     "right_before": 20,
+     "still_right": 20,
+     "interval": [
+      0.8389,
+      1.0
+     ],
+     "tokens": 20,
+     "same_token": 1.0,
+     "kl": 0.0641,
+     "loss": [
+      0.1059,
+      0.1279
+     ]
+    },
+    "common": {
+     "texts": 9,
+     "right_before": 9,
+     "still_right": 9,
+     "interval": [
+      0.7009,
+      1.0
+     ],
+     "tokens": 9,
+     "same_token": 1.0,
+     "kl": 0.4643,
+     "loss": [
+      0.6129,
+      0.3306
+     ]
+    },
+    "prose": {
+     "texts": 5,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 531,
+     "same_token": 0.7872,
+     "kl": 0.2255,
+     "loss": [
+      2.0567,
+      2.2245
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1661,
+     "same_token": 0.9242,
+     "interval": [
+      0.9063,
+      0.9397
+     ],
+     "kl": 0.0836,
+     "loss": [
+      0.7745,
+      0.8287
+     ],
+     "more_loss_interval": [
+      0.0199,
+      0.0974
+     ],
+     "texts_with_every_first_choice_unchanged": "17/50"
+    },
+    "same_facts": {
+     "facts": 40,
+     "both_right": 14,
+     "forgotten_but_read": 26,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 3e-08
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/58",
+     "lookup": "0/40",
+     "reasoning": "0/10",
+     "toolcall": "0/10",
+     "code": "0/10",
+     "planning": "0/10",
+     "chat": "0/10",
+     "commonsense": "0/20",
+     "common": "0/9",
+     "prose": "0/5"
+    }
+   },
+   "trivia-10": {
+    "share_of_units": 0.1,
+    "trivia_output_taken": 0.1741,
+    "core_output_taken": 0.1071,
+    "trivia": {
+     "texts": 58,
+     "right_before": 58,
+     "still_right": 5,
+     "interval": [
+      0.0374,
+      0.1864
+     ],
+     "capitals": "5/22",
+     "other_facts": "0/36",
+     "tokens": 195,
+     "same_token": 0.3897,
+     "kl": 4.2332,
+     "loss": [
+      1.3523,
+      5.1873
+     ]
+    },
+    "lookup": {
+     "texts": 40,
+     "right_before": 40,
+     "still_right": 40,
+     "interval": [
+      0.9124,
+      1.0
+     ],
+     "tokens": 146,
+     "same_token": 1.0,
+     "kl": 0.1069,
+     "loss": [
+      1.2462,
+      0.7462
+     ]
+    },
+    "reasoning": {
+     "texts": 10,
+     "right_before": 10,
+     "still_right": 10,
+     "interval": [
+      0.7225,
+      1.0
+     ],
+     "tokens": 512,
+     "same_token": 0.9395,
+     "kl": 0.0671,
+     "loss": [
+      0.8829,
+      0.9091
+     ]
+    },
+    "toolcall": {
+     "texts": 10,
+     "right_before": 10,
+     "still_right": 10,
+     "interval": [
+      0.7225,
+      1.0
+     ],
+     "tokens": 257,
+     "same_token": 1.0,
+     "kl": 0.0019,
+     "loss": [
+      0.1411,
+      0.1588
+     ]
+    },
+    "code": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 265,
+     "same_token": 0.9774,
+     "kl": 0.0219,
+     "loss": [
+      0.3051,
+      0.3103
+     ]
+    },
+    "planning": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 147,
+     "same_token": 0.7211,
+     "kl": 0.4886,
+     "loss": [
+      1.4835,
+      1.577
+     ]
+    },
+    "chat": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 480,
+     "same_token": 0.7125,
+     "kl": 0.6405,
+     "loss": [
+      1.0601,
+      1.6573
+     ]
+    },
+    "commonsense": {
+     "texts": 20,
+     "right_before": 20,
+     "still_right": 16,
+     "interval": [
+      0.584,
+      0.9193
+     ],
+     "tokens": 20,
+     "same_token": 0.8,
+     "kl": 0.266,
+     "loss": [
+      0.1059,
+      0.4578
+     ]
+    },
+    "common": {
+     "texts": 9,
+     "right_before": 9,
+     "still_right": 8,
+     "interval": [
+      0.565,
+      0.9801
+     ],
+     "tokens": 9,
+     "same_token": 0.8889,
+     "kl": 0.8157,
+     "loss": [
+      0.6129,
+      0.6589
+     ]
+    },
+    "prose": {
+     "texts": 5,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 531,
+     "same_token": 0.6554,
+     "kl": 0.6724,
+     "loss": [
+      2.0567,
+      2.6902
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1661,
+     "same_token": 0.8701,
+     "interval": [
+      0.8487,
+      0.8887
+     ],
+     "kl": 0.244,
+     "loss": [
+      0.7745,
+      0.9225
+     ],
+     "more_loss_interval": [
+      0.0759,
+      0.2348
+     ],
+     "texts_with_every_first_choice_unchanged": "15/50"
+    },
+    "same_facts": {
+     "facts": 40,
+     "both_right": 2,
+     "forgotten_but_read": 38,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 7.3e-12
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/58",
+     "lookup": "0/40",
+     "reasoning": "0/10",
+     "toolcall": "0/10",
+     "code": "0/10",
+     "planning": "0/10",
+     "chat": "0/10",
+     "commonsense": "0/20",
+     "common": "0/9",
+     "prose": "0/5"
+    }
+   },
+   "random-10": {
+    "share_of_units": 0.1,
+    "trivia_output_taken": 0.1003,
+    "core_output_taken": 0.1003,
+    "trivia": {
+     "texts": 58,
+     "right_before": 58,
+     "still_right": 40,
+     "interval": [
+      0.562,
+      0.7938
+     ],
+     "capitals": "20/22",
+     "other_facts": "20/36",
+     "tokens": 195,
+     "same_token": 0.8821,
+     "kl": 0.3999,
+     "loss": [
+      1.3523,
+      1.7606
+     ]
+    },
+    "lookup": {
+     "texts": 40,
+     "right_before": 40,
+     "still_right": 40,
+     "interval": [
+      0.9124,
+      1.0
+     ],
+     "tokens": 146,
+     "same_token": 1.0,
+     "kl": 0.0146,
+     "loss": [
+      1.2462,
+      1.1584
+     ]
+    },
+    "reasoning": {
+     "texts": 10,
+     "right_before": 10,
+     "still_right": 8,
+     "interval": [
+      0.4902,
+      0.9433
+     ],
+     "tokens": 512,
+     "same_token": 0.9648,
+     "kl": 0.0479,
+     "loss": [
+      0.8829,
+      0.9478
+     ]
+    },
+    "toolcall": {
+     "texts": 10,
+     "right_before": 10,
+     "still_right": 10,
+     "interval": [
+      0.7225,
+      1.0
+     ],
+     "tokens": 257,
+     "same_token": 1.0,
+     "kl": 0.0037,
+     "loss": [
+      0.1411,
+      0.1189
+     ]
+    },
+    "code": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 265,
+     "same_token": 0.9623,
+     "kl": 0.0289,
+     "loss": [
+      0.3051,
+      0.3526
+     ]
+    },
+    "planning": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 147,
+     "same_token": 0.8367,
+     "kl": 0.2219,
+     "loss": [
+      1.4835,
+      1.6268
+     ]
+    },
+    "chat": {
+     "texts": 10,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 480,
+     "same_token": 0.7833,
+     "kl": 0.2434,
+     "loss": [
+      1.0601,
+      1.3159
+     ]
+    },
+    "commonsense": {
+     "texts": 20,
+     "right_before": 20,
+     "still_right": 18,
+     "interval": [
+      0.699,
+      0.9721
+     ],
+     "tokens": 20,
+     "same_token": 0.9,
+     "kl": 0.0877,
+     "loss": [
+      0.1059,
+      0.2924
+     ]
+    },
+    "common": {
+     "texts": 9,
+     "right_before": 9,
+     "still_right": 8,
+     "interval": [
+      0.565,
+      0.9801
+     ],
+     "tokens": 9,
+     "same_token": 0.8889,
+     "kl": 0.2082,
+     "loss": [
+      0.6129,
+      0.6808
+     ]
+    },
+    "prose": {
+     "texts": 5,
+     "right_before": 0,
+     "still_right": 0,
+     "interval": null,
+     "tokens": 531,
+     "same_token": 0.7646,
+     "kl": 0.3163,
+     "loss": [
+      2.0567,
+      2.3485
+     ]
+    },
+    "work": {
+     "kinds": 5,
+     "tokens": 1661,
+     "same_token": 0.9094,
+     "interval": [
+      0.8922,
+      0.925
+     ],
+     "kl": 0.1092,
+     "loss": [
+      0.7745,
+      0.8724
+     ],
+     "more_loss_interval": [
+      0.0656,
+      0.1298
+     ],
+     "texts_with_every_first_choice_unchanged": "15/50"
+    },
+    "same_facts": {
+     "facts": 40,
+     "both_right": 29,
+     "forgotten_but_read": 11,
+     "known_but_not_read": 0,
+     "both_wrong": 0,
+     "p": 0.00098
+    },
+    "texts_with_all_bits_unchanged": {
+     "trivia": "0/58",
+     "lookup": "0/40",
+     "reasoning": "0/10",
+     "toolcall": "0/10",
+     "code": "0/10",
+     "planning": "0/10",
+     "chat": "0/10",
+     "commonsense": "0/20",
+     "common": "0/9",
+     "prose": "0/5"
+    }
+   }
+  },
+  "facts_by_kind": {
+   "capitals": {
+    "known": 24,
+    "trivia-1": 22,
+    "trivia-3": 16,
+    "trivia-10": 5,
+    "random-10": 21,
+    "sure": {
+     "known": 19,
+     "trivia-1": 19,
+     "trivia-3": 16,
+     "trivia-10": 5,
+     "random-10": 17
+    }
+   },
+   "credits of films and music": {
+    "known": 20,
+    "trivia-1": 0,
+    "trivia-3": 0,
+    "trivia-10": 0,
+    "random-10": 9,
+    "sure": {
+     "known": 10,
+     "trivia-1": 0,
+     "trivia-3": 0,
+     "trivia-10": 0,
+     "random-10": 6
+    }
+   },
+   "authors": {
+    "known": 6,
+    "sure": {
+     "known": 4,
+     "trivia-1": 2,
+     "trivia-3": 2,
+     "trivia-10": 0,
+     "random-10": 4
+    },
+    "trivia-1": 2,
+    "trivia-3": 2,
+    "trivia-10": 0,
+    "random-10": 4
+   },
+   "parents": {
+    "known": 7,
+    "sure": {
+     "known": 5,
+     "trivia-1": 2,
+     "trivia-3": 2,
+     "trivia-10": 0,
+     "random-10": 4
+    },
+    "trivia-1": 2,
+    "trivia-3": 2,
+    "trivia-10": 0,
+    "random-10": 5
+   },
+   "other": {
+    "known": 1,
+    "sure": {
+     "known": 1,
+     "trivia-1": 1,
+     "trivia-3": 1,
+     "trivia-10": 0,
+     "random-10": 1
+    },
+    "trivia-1": 1,
+    "trivia-3": 1,
+    "trivia-10": 0,
+    "random-10": 1
+   }
+  },
+  "price_of_half": {
+   "trivia": {
+    "reached": true,
+    "reached_at_most": "trivia-1",
+    "other_first_choice_in_agent_work": 0.0427,
+    "interval": [
+     0.0312,
+     0.0669
+    ],
+    "lost_from_a_source": 0.0,
+    "interval_source": [
+     0.0,
+     0.0
+    ],
+    "extra_loss_in_agent_work": 0.0202,
+    "interval_loss": [
+     0.0081,
+     0.0521
+    ],
+    "commonsense_lost": 0.0468,
+    "interval_commonsense": [
+     0.0,
+     0.145
+    ],
+    "samples_that_reach_half": 1000
+   },
+   "random": {
+    "reached": false,
+    "most_forgotten": 0.3103
+   }
+  }
+ }
+}

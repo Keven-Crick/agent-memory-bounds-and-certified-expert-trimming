@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Keven Crick
+# SPDX-License-Identifier: Apache-2.0
+name = "MsrTrim"
+version = "1.0.0"
+defaultTargets = ["MsrTrim"]
+
+[[lean_lib]]
+name = "MsrTrim"
+
+[[lean_lib]]
+name = "CertEdit"
+
+[[lean_lib]]
+name = "Audit"

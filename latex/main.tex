@@ -1,0 +1,1333 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\DisableLigatures{encoding = *, family = tt*}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tabularx}
+\usepackage{placeins}
+\usepackage{enumitem}
+\setlist{itemsep=1.5pt, parsep=0pt, topsep=3pt, partopsep=0pt, leftmargin=1.5em}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\bibsep}{2pt plus 1pt}
+\usepackage[hyphens]{url}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  breaklinks=true,
+  pdfauthor={Keven Crick},
+  pdftitle={Storage Lower Bounds for Tool-Using Agents and Kernel-Checked Exact Expert Trimming in Sparse and Dense Language Models},
+  pdfsubject={Agent memory lower bounds, Lean 4.37.0 formalization, MoE and dense pruning, BF16 router ties},
+  pdfkeywords={Mixture-of-Experts, expert pruning, storage lower bounds, Lean 4, BF16 routing, agent memory, dynamic expert caching}
+]{hyperref}
+
+\providecommand{\doi}[1]{}
+\renewcommand{\doi}[1]{doi:\,\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlength{\emergencystretch}{2em}
+\Urlmuskip=0mu plus 1mu
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.82}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\pct}{\,\%}
+
+\title{\bfseries Storage Lower Bounds for Tool-Using Agents and Kernel-Checked Exact Expert Trimming in Sparse and Dense Language Models}
+\author{Keven Crick\\
+\small Independent Researcher\\
+\small \href{mailto:kevencrick@icloud.com}{\texttt{kevencrick@icloud.com}} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}
+\date{\small Version 1.0.0 --- December 29, 2026 \quad$\cdot$\quad License: Apache-2.0\\
+\small Version DOI: \doi{10.5281/zenodo.25764983} \quad$\cdot$\quad Concept DOI: \doi{10.5281/zenodo.25764982}\\
+\small Repository: \url{https://github.com/Keven-Crick/agent-memory-bounds-and-certified-expert-trimming}\vspace{-0.8em}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A tool-using language-model agent need not memorize long-tail trivia in its weights, yet pretrained checkpoints couple factual recall with reading, planning, coding, and tool invocation.
+We pair a zero-dependency pure-\code{Init} Lean~4.37.0 theory (\code{packages = []}, standard axioms only) with matched empirical trimming across sparse Mixture-of-Experts (MoE) and dense transformers.
+First, we formalize architecture-free storage lower bounds separating closed-book from tool-assisted agents, tight weight--transcript conservation, a partial-retention \emph{self-knowledge tax} (keeping half of $2m$ one-bit facts while knowing which ones are retained still costs $\ge 2m$ bits), and an exact 70-bit ceiling per 16-weight NVFP4 block ($15^{16}\!\cdot\!127 < 2^{70}$).
+Second, we formalize depth-independent causal prefix invariance for top-$k$ expert removal from routing order alone, attained $mB$/$2mB$ mass bounds, signed last-layer dense certificates, linear-span entanglement floors, exact if-and-only-if conditions for top-$k$ tie-breaking and BF16 softmax drift, BF16-safe packed 32-token checking ($46/1024$ slack), and dual unit-share lower bounds.
+SHA-256 deduplication removes 109 cross-package duplicates (68~\code{CertEdit.*} + 41~\code{MsrTrim.*}) from 348~\code{Audit.lean} appearances, leaving \textbf{239 distinct public theorems across 28 modules} (68 verbatim imported + \textbf{171 genuinely new}); both \code{MsrTrim} (17 modules) and regenerated \code{MsrProbe} (21 modules, including reconciled \code{Qwen4Use.lean}) pass Dual-ISA (\code{x86\_64}/\code{aarch64}) \code{leanchecker --fresh} and Rust kernel \code{nanoda} (5{,}461 and 5{,}747 declarations), backed by 59/59 Dual-ISA localized mutants.
+
+Third, using a deterministic 784-line C++20 engine, we apply the identical ratio-ranking rule to matched 30B-class (\code{Qwen4-35B-A3B} vs.\ \code{Muse-Glimmer-1.5-30B}) and smaller (\code{OLMoE-1B-7B-0924} vs.\ \code{Qwen3.5-2B}) models, complementing contemporary sparse-MoE work (\code{SHED}).
+Cutting 1\% of units erases half of known PopQA trivia in both 30B models (51/100 retained in \code{Qwen4}, 27/58 in \code{Glimmer}), led by entertainment credits (4/40, 0/20) while capitals persist (31/33, 22/24) even above 90\% confidence, with lower agent-work shift in MoE than dense (2.6\% vs.\ 4.6\% at 1\%; 9.0\% vs.\ 13.0\% at 10\%).
+Per \code{SHED} \S5.1, we fence 40/40 contradictory-source \code{lookup} accuracy as context-override obedience rather than conflict-free reading retention.
+Dual floors show that half of trivia output requires at least 9.78\% (\code{Qwen4}), 16.87\% (\code{OLMoE}), and 39.50\% (\code{Qwen3.5-2B}) of core output inside Lean, and 39.21\% in \code{Glimmer} via exact-integer Python replay.
+Finally, while Lean certifies 88 bit-identical benchmark cuts (74 \code{Qwen4} at BF16-safe $46/1024$ slack---including a 611-expert common cut on 60/60 narrow-agent prompts---and 14 \code{OLMoE} at non-BF16 $14/1024$ slack), 95.1\% of 16{,}573 real \code{Qwen4} session tokens hit that common cut (42.0\% at $d=0.50$, where 0/170 benchmark held-outs break), matching Good--Turing forecasts (135 vs.\ 103 tokens) and confirming that dynamic exact caching (7.72 Belady, 19.92 LRU vs.\ 48.31 fixed loads/token at 50\% residency) dominates static exact pruning.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Tool-using language-model agents operate under a fundamentally different memory contract from closed-book trivia benchmarks.
+When an agent can invoke search, code execution, or database tools, memorizing the composer of an obscure television episode or the producer of a 1980s film is redundant, whereas reliably parsing schemas, reading retrieved passages, planning tool sequences, and writing code remains indispensable.
+This observation motivates two tightly coupled questions---one information-theoretic and one architectural:
+\begin{enumerate}
+  \item \emph{Storage limits:} What are the exact, architecture-independent minimum parameter counts required to carry skills alone versus skills plus facts, how do parameter bits trade off against tool-transcript bits, and what happens when a model retains only a fraction of its facts while trying to know when to abstain and call a tool?
+  \item \emph{Certified and empirical weight trimming:} Inside trained sparse Mixture-of-Experts (MoE) and dense transformers, under what exact conditions can experts or neurons be deleted with zero bit-level change, what is the sharpest attainable separation between trivia recall and agentic work, and how long does a benchmark-exact cut survive in live multi-turn agent sessions?
+\end{enumerate}
+
+\paragraph{Prominent Attribution to Contemporary Prior Art.}
+The theoretical separation between in-weight parametric capacity and in-tool lookup was formulated by \citet{houliston2025intool}, building on empirical parameter-capacity scaling laws \citep{allenzhu2024capacity}.
+Independently and contemporaneously on the empirical side, \citet{liu2026shed} (\code{SHED}, posted December 27, 2026) directly posed the question of whether parametric knowledge can be decoupled from agentic capabilities in sparse MoE models---evaluating four sparse MoEs including \code{Qwen4-35B-A3B} on closed-book QA, open-book QA, counterfactual reading, and full multi-turn interactive agent benchmarks.
+We do not claim priority for asking or empirically showing that factual recall and agentic execution partially dissociate in \code{Qwen4-35B-A3B}.
+Furthermore, \citet[\S5.1]{liu2026shed} uncover a crucial experimental confound (\emph{prior-driven faithfulness}): under context--memory conflict, weakening parametric recall suppresses prior interference and can \emph{raise} counterfactual QA accuracy even when conflict-free open-book reading degrades.
+Because our paired \code{lookup} suite deliberately presents contradictory search results to verify reading rather than memorization, we adopt \code{SHED}'s fence explicitly throughout this paper: our 40/40 \code{lookup} retention measures contradictory-source context obedience, not conflict-free open-book reading retention.
+Table~\ref{tab:prior_art_matrix} situates our five result clusters relative to \code{SHED} and five additional contemporary works.
+
+\begin{table}[tbp]
+\centering
+\caption{Positioning against directly adjacent contemporary works. Our study complements \code{SHED} with machine-checked pure-\code{Init} Lean~4.37.0 theory, matched MoE-vs.-dense controls, BF16 router-tie/softmax-drift characterizations, and real-session exact-cut longevity measurements.}
+\label{tab:prior_art_matrix}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.25cm} >{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}p{2.15cm} >{\raggedright\arraybackslash}p{2.30cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Work} & \textbf{Models / Scope} & \textbf{Formal Proofs} & \textbf{Routing / BF16} & \textbf{Primary Overlap \& Distinction} \\
+\midrule
+\code{SHED} \citep{liu2026shed} & 4+ sparse MoEs incl.\ \code{Qwen4}; 0 dense; full agent tasks & Pen-and-paper Prop.~1 only & Approximate 50--62.5\% static pruning & Direct conceptual overlap on \code{Qwen4} recall vs.\ agentic dissociation; \S5.1 counterfactual-reading confound adopted as our explicit fence. \\
+\citet{houliston2025intool} & Architecture-free tools vs.\ weights & Pen-and-paper capacity bounds & --- & Core in-weight vs.\ in-tool separation; we formalize exact minima, conservation, \code{half\_costs\_all}, and NVFP4 blocks in Lean~4. \\
+\code{averyputer} \citep{averyputer2026} & Frozen \code{Qwen3.5-4B} Layer-15 edits & Pure Lean 4.37.0 FP32/BF16 RNE & Masked coordinate non-interference & Contemporary Lean~4.37.0 BF16 non-interference formalization; we address top-$k$ MoE routing, dense entanglement, and dual share floors. \\
+\citet{marosi2026compiling} & \code{Qwen3.6-35B-A3B} compiled programs & --- & Softmax-over-all router-row drift & Identified unchosen-row softmax non-invariance; we formalize iff conditions (\code{Ties}), a 1-line BF16 witness (\code{drift}), and \code{Qwen4} counts. \\
+\code{autohalo} \citep{west2026autohalo} & \code{Qwen4-35B-A3B} Triton kernels & --- & 32.29\% BF16 rank-8/9 ties; FP32 sort & Prior measurement of \code{Qwen4} BF16 router ties; we confirm 33.01\% over 479{,}920 choices and add BF16-safe $46/1024$-slack certificates. \\
+\code{MouseWurX} \citep{mousewurx2026qwen4stats} & \code{Qwen4-35B-A3B} 31 domains & --- & Curvature removal costs & Independent Apache-2.0 statistics dataset validating our \code{trivia-1}/\code{10} and \code{skill-10} cuts across 393{,}216 tokens. \\
+\textbf{This work} & Matched MoE vs.\ dense (30B \& 2--7B); 16.6k session tok & 239 distinct Lean 4.37.0 thms (171 new) + \code{nanoda} & Exact tie/renorm iff + 88 kernel certs & Unifies formal storage/cutting bounds, matched MoE-vs.-dense floors, exact BF16 certificates, and real-session caching negative law. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Contribution Classification and Dated Prior-Art Boundary.}
+Following a four-category contribution taxonomy (\emph{Original Discovery}, \emph{Formalization}, \emph{Independent Verification}, and \emph{Rediscovery + Extension}), we classify our results strictly under \textbf{Formalization}, \textbf{Rediscovery + Extension}, and \textbf{Independent Verification}, assigning \emph{Original Discovery} to no claim.
+Our live public-API literature sweeps---conducted on December 29, 2026 UTC across arXiv, Zenodo, Crossref, OpenAlex, GitHub, and Hugging Face---do not exhaustively cover paywalled journals, MathSciNet, zbMATH, doctoral theses, or unindexed private repositories; accordingly, we do not assert global priority for any theorem or empirical finding.
+Rather, the compounding value lies in a self-contained, machine-checked library, exact anti-inflation verification receipts, and deterministic cross-architecture measurements that future architectures and offloading policies can build upon directly.
+
+\paragraph{Summary of Contributions and Three-Tier Trust Boundary.}
+To keep formal guarantees strictly separated from numerical scripts and empirical model runs, every result in this paper is tagged with one of three trust tiers (Figure~\ref{fig:architecture_tcb}b): \textbf{Tier~1} (checked inside the pure-\code{Init} Lean~4.37.0 and independent Rust \code{nanoda} kernels), \textbf{Tier~2} (verified by exact-integer Python replay outside Lean), and \textbf{Tier~3} (measured empirically via our deterministic 784-line IEEE-754 C++20 engine).
+For traceability to the public repository, we retain the verbatim Lean library names \code{CertEdit}, \code{MsrTrim}, and \code{MsrProbe} solely as code-level package identifiers.
+\begin{itemize}
+  \item \textbf{R1 (Tier~1; Formalization, Rediscovery + Extension):} Exact architecture-free agent storage lower bounds (\code{MsrTrim.Worlds}, \code{Agent}, \code{Storage}; 44 new theorems), including \code{closed\_iff}, \code{open\_iff}, \code{executes\_iff}, tight weight--transcript \code{conservation}, error-ball bounds (\code{errors\_save\_little}), the partial-retention index tax (\code{self\_knowledge}, \code{half\_costs\_all}), and exact NVFP4 16-weight block capacity (\code{block\_bits}, \code{nvfp4\_capacity}, \code{nvfp4\_agent}).
+  \item \textbf{R2 (Tier~1; Formalization, Rediscovery + Extension):} Depth-independent causal prefix invariance for MoE expert removal from routing order alone (\code{MsrTrim.Route}, \code{Network}, \code{Margin}, \code{Mass}; 25 new theorems), dense neuron/direction cutting and linear-span entanglement floors (\code{MsrTrim.Dense}, \code{Entangle}; 12 new theorems), and 16-bit certificate checking plus sharpness witnesses (\code{MsrTrim.Cert}, \code{Sharp}; 21 new theorems).
+  \item \textbf{R3 (Tier~1; Formalization, Rediscovery + Extension):} Exact if-and-only-if tie-breaking, renumbering, and BF16 softmax-renormalization theory (\code{MsrProbe.Ties}), BF16-safe packed 32-token bit-arithmetic checking (\code{MsrProbe.Packed}, \code{Strip}, \code{Rounded}), and dual unit-share optimality (\code{MsrProbe.Choice}; 57 new theory theorems), together with 12 kernel-evaluated model theorems covering 88 whole-text exact-bit certificates (74 \code{Qwen4} texts at BF16-safe $46/1024$ slack and 14 \code{OLMoE} texts at non-BF16 $14/1024$ slack) and three unit-share floor banks (\code{OLMoE}, regenerated \code{Qwen4}, \code{Qwen3.5-2B}).
+  \item \textbf{R4 (Tiers~2--3; Rediscovery + Extension, Independent Verification):} Matched sparse-vs.-dense trimming (\code{Qwen4-35B-A3B} vs.\ \code{Muse-Glimmer-1.5-30B}; \code{OLMoE-1B-7B} vs.\ \code{Qwen3.5-2B}) showing that 1\% ratio-ranked removal erases half of known trivia via entity-category concentration (credits vs.\ capitals, persisting above 90\% confidence), while universal output-share floors separate sparse MoEs (9.78\% \code{Qwen4}, 16.87\% \code{OLMoE}) from dense MLPs (39.21\% \code{Glimmer} in Tier~2 exact-integer Python replay; 39.50\% \code{Qwen3.5-2B} in Tier~1 Lean) by $4.01\times$ for the 30B pair and $2.34\times$ for the smaller control pair on the default mixes ($3.02\times$ and $1.94\times$ under matched token-summed controls with \code{lookup}; $8.75\times$ and $3.67\times$ without \code{lookup}), corroborated by external \code{MouseWurX} curvature costs.
+  \item \textbf{R5 (Tiers~2--3; Rediscovery + Extension, Independent Verification):} A sharp longevity negative law on 16{,}573 tokens of ten real multi-turn \code{Qwen4} agent sessions: 95.1\% of tokens require an expert deleted by the 611-expert benchmark-exact \code{agent} cut, and 42.0\% still collide at a $d=0.50$ router-score safety margin that passes 170/170 benchmark held-outs. Good--Turing unseen-species estimation tracks collision lifetimes, and exact dynamic residency caching (Belady 7.72, LRU 19.92 loads/token at 50\% residency) strictly outperforms static expert subsets (48.31 loads/token).
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Parametric Knowledge Capacity versus Externalized Tool Memory}
+\citet{allenzhu2024capacity} measured that trained language models store roughly two bits of factual knowledge per parameter across architectures, with recent empirical capacity scaling analyses refining how representation geometry constrains stored information \citep{basareh2026information}.
+\citet{mallen2023popqa} demonstrated on PopQA that parametric recall degrades sharply on long-tail entities while retrieval restores accuracy, motivating retrieval-augmented and tool-augmented designs including RAG \citep{lewis2020rag}, RETRO \citep{borgeaud2022retro}, Toolformer \citep{schick2023toolformer}, limited-memory pretraining \citep{zhao2025lmlm}, evidence-grounded ``knowledgeless'' training \citep{cohen2026knowledgeless}, and conditional lookup tables \citep{cheng2026engram}.
+Most directly related to our storage theory, \citet{houliston2025intool} established provable scaling separations between storing facts in weights and offloading them behind external tools.
+Our \code{MsrTrim.Worlds}, \code{Agent}, and \code{Storage} modules formalize this boundary in pure-\code{Init} Lean~4.37.0 with tight two-sided characterizations, arbitrary plan-execution depth invariance, weight--transcript conservation, the partial-trimming self-knowledge index tax (\code{half\_costs\_all}), and exact NVFP4 16-weight block capacity.
+
+\subsection{Recall-vs.-Execution Decoupling, Entanglement, and Unlearning}
+Empirical studies across dense and sparse models show that down-scaling, quantization, and pruning erode closed-book factual recall before in-context learning or instruction following \citep{jin2024recall,martra2025fragile,merullo2025curvature}.
+Classical mechanistic work framed feed-forward layers as key-value memories \citep{geva2021kv,dai2022knowledge} and introduced rank-one/mass factual editing \citep{meng2022rome,meng2023memit}, though causal localization does not reliably predict editability \citep{hase2023localization} and superposition couples distinct features across shared subspaces \citep{elhage2022superposition}.
+Recent controlled studies confirm that representation entanglement amplifies collateral damage during unlearning \citep{wybitul2026entangled}, that smooth closed-gate activations in SwiGLU/GeGLU MLPs still transmit information rather than vanishing identically \citep{xu2026closedgate}, and that null-space projection methods can bound collateral drift on protected subspaces \citep{fang2025alphaedit,wang2026uue}.
+For MoEs specifically, \citet{liu2026shed} (\code{SHED}) systematically decoupled parametric knowledge from agentic skills in sparse MoEs including \code{Qwen4-35B-A3B} at 50--62.5\% static pruning and highlighted prior-driven faithfulness under context--memory conflict (\S5.1), while \citet{jin2026rex} investigated training-time relocation of hazardous knowledge into removable experts.
+Our study complements \code{SHED} by adding matched 30B and 2--7B dense counterparts under the exact same pruning rule, a confidence-controlled entity breakdown at 1\% pruning, universal dual output-share lower bounds, and Lean-checked linear-span entanglement theorems (\code{MsrTrim.Dense}, \code{MsrTrim.Entangle}).
+
+\subsection{MoE Pruning, Domain Specialization, and Dynamic Expert Caching}
+One-shot unstructured and structured LLM pruning baselines include SparseGPT \citep{frantar2023sparsegpt} and Wanda \citep{sun2024wanda}; for sparse MoEs, NAEE \citep{lu2024naee} and REAP \citep{lasby2025reap} established activation-weighted expert importance, with REAP's router-weight-times-output-norm metric matching our unit-share definition.
+Prior studies documented that MoE experts amplify memorization relative to reasoning \citep{jelassi2024parrots}, specialize by knowledge category, context faithfulness, or domain \citep{li2025attribution,bai2025faithfulness,he2026lessismoe}, and exhibit higher tool-use pruning tolerance than dense models \citep{zhang2026smarthomes}, whereas agentic compression benchmarks caution that gentle compression can pass perplexity checks yet alter procedural execution \citep{dong2025acbench,kennedy2026fidelity}.
+Per-prompt and role-specific expert sparsity has been leveraged dynamically by DEP \citep{koo2026dep} and KEEP \citep{kleinegger2026keep}, while exact offloading without changing routing has been studied through online eviction policies \citep{bacon2026eviction,angelopoulos2025cache} benchmarked against Belady's offline optimum \citep{belady1966replacement}.
+Our real-session measurements unify these perspectives with classical Good--Turing unseen-species estimation \citep{good1953population} and scenario-theoretic generalization intuition \citep{calafiore2006scenario}, quantifying why static exact cuts fail rapidly in multi-turn agent trajectories while dynamic exact caching stays practical.
+
+\subsection{Routing Non-Interference, BF16 Ties, Steering, and Formal Certificates}
+Bit-exact MoE execution requires controlling three router subtleties.
+First, \citet{marosi2026compiling} observed on \code{Qwen3.6-35B-A3B} that when softmax runs over all experts before renormalization, mutating router rows of never-chosen experts perturbs chosen weights in floating point, leaving only 27--93\% of outputs bit-identical.
+Second, \citet{west2026autohalo} (\code{autohalo}) measured 32.29\% BF16 rank-8/9 router ties on \code{Qwen4-35B-A3B}, showed that \code{torch.topk} becomes data-order-dependent on ties, and proposed FP32 stable-sorted routing; \citet{khare2026qwenlab} catalogued domain-specialist \code{Qwen4} experts and sparse-attention top-$k$ tie non-determinism beyond 2{,}051 tokens; and \citet{mousewurx2026qwen4stats} released Apache-2.0 curvature-based removal costs for \code{Qwen4} across 31 domains.
+Third, in distinct adjacent local-inference work, \citet{beveridge2026prefill} (Version \doi{10.5281/zenodo.24963068}, Concept \doi{10.5281/zenodo.24963067}, CC-BY-4.0) fits analytical prefill-routing heads and applies route-gated residual-stream activation steering on frozen 4-bit \code{Qwen3.5-9B} without pruning experts or neurons.
+On the formal and deterministic execution side, \citet{eamaz2026behavioral} studied behavioral capacity certificates for quantized LLMs, \citet{buljic2026flexible} analyzed MoE routing feasibility limits, \citet{stepanek2026sovereign} and \citet{karim2026deterministic} pursued output-exact memory-sovereign and exact-integer inference, \citet{yang2026verus} formally verified MoE-inference kernels in Verus, and \citet{averyputer2026} released pure Lean~4.37.0 proofs of FP32/BF16 RNE exactness and masked Layer-15 coordinate non-interference on frozen \code{Qwen3.5-4B}.
+Our Lean packages build directly upon six verbatim byte-identical \code{CertEdit.*} foundation modules from our published NVFP4 compilation and weight-editing archive \citep{crick2026nvfp4compiler} (and sit alongside our earlier E2M1/NVFP4 verified-circuit releases \citep{crick2026certifiediwsp,crick2026exacte2m1}), extending formal certification to top-$k$ routing invariance, BF16-safe packed whole-text certificates, and dual output-share floors.
+
+\section{Architecture-Free Storage Lower Bounds for Tool-Using Agents}
+\label{sec:storage}
+
+We begin with the information-theoretic question: before committing to transformers, MoEs, or any floating-point format, how many parameter states must an agent possess to execute skills and recall facts with or without a lookup tool?
+Every definition and theorem in this section is formalized over Lean's built-in \code{Nat} and \code{List} types in \code{MsrTrim.Worlds}, \code{MsrTrim.Agent}, and \code{MsrTrim.Storage} (44 new audited theorems).
+
+\subsection{Worlds, Exact Capacity, and Error Balls}
+A \emph{world} is a finite table of facts $t \in \code{worlds}(as)$, where the list $as = [a_0,\dots,a_{n-1}]$ gives the number of admissible answers $a_q$ to question $q$, and $\code{size}(as) = \prod_{q} a_q$ is the total number of worlds (\code{length\_worlds}).
+A model is \emph{any} function $\code{eval} : \mathbb{N} \to \mathbb{N} \to \mathbb{N}$ mapping a parameter index $\theta < P$ and question $q$ to an answer, with zero assumptions on network architecture, continuity, or training dynamics.
+Let $\code{wrong}(g, t)$ count coordinates where $g(q) \neq t_q$, and define the Hamming ball volume recursively by
+\begin{align*}
+\code{ball}([], e) &= 1,\qquad
+\code{ball}(a :: as, 0) = \code{ball}(as, 0),\\
+\code{ball}(a :: as, e+1) &= \code{ball}(as, e+1) + (a - 1)\,\code{ball}(as, e).
+\end{align*}
+A model class of size $P$ satisfies $\code{Knows}(P, as, e)$ if there exists a model $\code{eval}$ such that for every world $t \in \code{worlds}(as)$ there exists $\theta < P$ with $\code{wrong}(\code{eval}\,\theta, t) \le e$.
+
+\begin{theorem}[Counting Law, Exact Capacity, and Error Balls; \code{MsrTrim.Worlds}]
+\label{thm:worlds}
+For every answer-count list $as$, parameter count $P$, and error budget $e$:
+\begin{enumerate}
+  \item (\code{recall\_count\_le}, \code{Knows.lower}) For any model $\code{eval}$, at most $P\cdot \code{ball}(as,e)$ worlds are recalled with at most $e$ errors by some $\theta < P$. Consequently, $\code{Knows}(P, as, e)$ implies $\code{size}(as) \le P \cdot \code{ball}(as,e)$.
+  \item (\code{knows\_iff}, \code{bits\_iff}) Exact recall is tightly characterized by $\code{Knows}(P, as, 0) \iff \code{size}(as) \le P$, and in bits by $\code{Knows}(2^p, \code{replicate}\;n\;(2^h), 0) \iff n h \le p$.
+  \item (\code{errors\_save\_little}) Tolerating $e$ errors on $n$ uniform $a$-valued facts still requires $a^n \le P \cdot ((a-1)n + 1)^e$, so each allowed error saves at most the bits needed to specify one index and one alternative answer.
+  \item (\code{share\_of\_worlds}) For any model $\code{eval}$, $p+m$ one-bit facts, and $2^p$ parameter settings, $2^m$ times the count of exactly recalled worlds is at most $2^{p+m}$: each missing parameter bit halves the fraction of representable worlds.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Closed-Book versus Open-Book Agents, Conservation, and the Self-Knowledge Tax}
+An agent answers two request types (\code{Ask.skill i} and \code{Ask.fact q}): skills specify fixed behavioral assignments (e.g., mapping $i$ request categories to $2^k$ tools) that must live in the weights, whereas facts may live in the weights or behind a lookup oracle.
+In \code{ClosedBook P skills facts}, one weight setting $\theta < P$ must jointly reproduce both a skill assignment $r \in \code{worlds}(\code{skills})$ and a fact table $t \in \code{worlds}(\code{facts})$.
+In \code{OpenBook P skills}, the agent receives a lookup function $\code{look} : \mathbb{N} \to \mathbb{N}$ returning $t_q$, and a single weight setting $\theta < P$ per skill assignment must succeed across \emph{all} fact tables of arbitrary size simultaneously.
+For multi-step plans, \code{execute choice tools plan x} iteratively pipes state $x$ through unknown environment functions $\code{tools}(\code{choice}(i), \cdot)$ along any finite plan list, and \code{Executes P I T} demands exact plan execution for every assignment of $T$ tools to $I$ request kinds.
+
+\begin{theorem}[Weights-vs.-Tools Separation, Plan Depth, and Conservation; \code{MsrTrim.Agent}]
+\label{thm:agent}
+\leavevmode
+\begin{enumerate}
+  \item (\code{closed\_iff}, \code{open\_iff}, \code{closed\_bits}, \code{open\_bits}) Closed-book and open-book agents obey exact parameter bounds:
+  \begin{align*}
+  \code{ClosedBook}(P, \code{skills}, \code{facts}) &\iff \code{size}(\code{skills})\cdot \code{size}(\code{facts}) \le P,\\
+  \code{OpenBook}(P, \code{skills}) &\iff \code{size}(\code{skills}) \le P.
+  \end{align*}
+  In bit form ($i$ request kinds, $2^k$ tools, $n$ facts of $h$ bits), closed-book storage requires $ik + nh \le p$ while open-book storage requires only $ik \le p$ (\code{separation}).
+  \item (\code{executes\_iff}) Plan depth incurs zero additional weight-storage cost:
+  $\code{Executes}(P, I, T) \iff T^I \le P$.
+  \item (\code{conservation}, \code{conservation\_tight}, \code{conservation\_bits}) If in every world $t \in \code{worlds}(as)$ an agent uses weight index $\code{weights}(t) < P$ and tool transcript $\code{transcript}(t) < Q$ to answer every question via $\code{read}(\code{weights}(t), \code{transcript}(t))$, then $\code{size}(as) \le P \cdot Q$ (in bits, $nh \le p + s$), and every split $as = as_1 \mathbin{+\!\!+} as_2$ is attainable with $P = \code{size}(as_1)$ and $Q = \code{size}(as_2)$.
+\end{enumerate}
+\end{theorem}
+
+A subtler pitfall arises when an agent is \emph{partially} trimmed rather than converted cleanly to lookup-by-default.
+Suppose an agent retains $m$ of $n$ facts (each with $a$ answers) in its weights and must invoke the tool on \emph{exactly} the missing $n-m$ facts (returning \code{some x} for retained facts and \code{none} for tool calls, enumerated by \code{parts a n m} of length $\binom{n}{m}a^m$ via \code{length\_parts}).
+
+\begin{theorem}[Self-Knowledge Index Tax; \code{MsrTrim.Agent}]
+\label{thm:self_knowledge}
+\leavevmode
+\begin{enumerate}
+  \item (\code{self\_knowledge}) Any model \code{eval} mapping $(\theta, q)$ into $\code{Option}\;\mathbb{N}$ that covers every partial memory in \code{parts a n m} with $P$ parameter settings satisfies $\binom{n}{m} a^m \le P$.
+  \item (\code{two\_pow\_le\_binom}, \code{half\_costs\_all}) Since $2^m \le \binom{2m}{m}$, keeping half of $2m$ one-bit facts while knowing precisely which half is kept requires $2m \le p$ bits of weights---no fewer bits than memorizing all $2m$ facts.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Practical implication for partial trimming]
+Theorem~\ref{thm:self_knowledge} explains why deleting an unstructured subset of factual memory from an agent does not yield a clean memory win unless the calling policy also changes: either the weights must store an index of what was retained, or the agent miscalibrates tool invocation (hallucinating on forgotten facts or querying redundantly). Looking up all facts by default eliminates the index altogether.
+\end{remark}
+
+\subsection{Exact NVFP4 Block Capacity}
+In hardware-native NVFP4 \citep{crick2026certifiediwsp,crick2026nvfp4compiler}, each block of 16 weights carries sixteen 4-bit E2M1 codes and one 8-bit non-negative finite E4M3 scale factor.
+Because $+0$ and $-0$ coincide in E2M1, only 15 distinct weight values exist per code (\code{e2m1\_values}), while the scale takes 127 distinct finite values (\code{e4m3\_values}), yielding $\code{blockValues} = 15^{16}\cdot 127$.
+
+\begin{proposition}[NVFP4 Capacity Ceiling; \code{MsrTrim.Storage}]
+\label{prop:nvfp4}
+Kernel evaluation proves $2^{69} < \code{blockValues} < 2^{70}$ (\code{block\_bits}), i.e., strictly below $70/16 = 4.375$ bits (precisely $\log_2(15^{16}\cdot 127)/16 \approx 4.344$ bits) per weight.
+Consequently, $b$ NVFP4 blocks satisfy $n h \le 70 b$ for exact recall (\code{nvfp4\_capacity}) and $ik + nh \le 70 b$ for closed-book agents (\code{nvfp4\_agent}).
+\end{proposition}
+
+Proposition~\ref{prop:nvfp4} is a hard information-theoretic ceiling independent of optimization; by contrast, the ${\approx}2$~bits/parameter law of \citet{allenzhu2024capacity} is an empirical training regularity that this counting bound does not explain.
+Table~\ref{tab:storage_laws} summarizes all seven agent storage regimes proved in \code{MsrTrim}.
+
+\begin{table}[tbp]
+\centering
+\caption{Summary of exact architecture-free storage bounds formalized in \code{MsrTrim.Worlds}, \code{Agent}, and \code{Storage} (Tier~1 pure-\code{Init} Lean~4.37.0). All minima hold over arbitrary functions \code{eval} without architectural hypotheses.}
+\label{tab:storage_laws}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{5.7cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Agent Regime} & \textbf{Exact Parameter / Bit Requirement} & \textbf{Lean Theorem Identifiers} \\
+\midrule
+Closed-book recall & $\code{size}(\code{skills})\cdot\code{size}(\code{facts}) \le P$; $ik + nh \le p$ bits & \code{closed\_iff}, \code{closed\_bits} \\
+Open-book with lookup & $\code{size}(\code{skills}) \le P$; $ik \le p$ bits for all fact sizes & \code{open\_iff}, \code{open\_bits}, \code{separation} \\
+Arbitrary-depth plans & $T^I \le P$ (plan length is storage-free) & \code{executes\_iff} \\
+Mixed weights + tool & $\code{size}(as) \le P \cdot Q$; $nh \le p + s$ (every split tight) & \code{conservation}, \code{conservation\_tight}, \code{conservation\_bits} \\
+$e$ tolerated errors & $a^n \le P \cdot ((a-1)n + 1)^e$ & \code{Knows.lower}, \code{errors\_save\_little} \\
+Partial self-knowledge & $\binom{n}{m} a^m \le P$; half of $2m$ 1-bit facts costs $\ge 2m$ bits & \code{self\_knowledge}, \code{half\_costs\_all} \\
+NVFP4 $b$-block ceiling & $2^{69} < 15^{16}\!\cdot\!127 < 2^{70}$; $ik + nh \le 70b$ bits & \code{block\_bits}, \code{nvfp4\_capacity}, \code{nvfp4\_agent} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Exact Expert Cutting, Dense Entanglement, Router Ties, and Dual Share Floors}
+\label{sec:trimming_theory}
+
+Having established what an agent \emph{must} store in principle, we formalize what can be deleted from a trained network---and when deletion alters zero bits versus incurs unavoidable collateral shift.
+All field-theoretic statements hold over an arbitrary linearly ordered field $K$ (\code{CertEdit.Field}).
+
+\subsection{Order-Based Routing and Depth-Independent Prefix Invariance}
+Consider a layer with $E$ experts and top-$k$ routing defined by any strict partial order $\code{before} : \mathbb{N}\to\mathbb{N}\to\code{Bool}$ (\code{IsOrder}: irreflexive and transitive), instantiated for scores $g : \mathbb{N}\to K$ by $\code{better}(g, j, e) \equiv (g_e < g_j) \lor (g_j = g_e \land j < e)$ (\code{better\_isOrder}).
+Under a cut mask $\code{cut} : \mathbb{N}\to\code{Bool}$, define $\code{rank}(\code{before}, \code{cut}, E, e)$ as the number of uncut experts $j < E$ with $\code{before}(j, e) = \code{true}$, and $\code{route}(\code{before}, \code{cut}, E, k)$ as the list of uncut experts $e < E$ with $\code{rank} < k$ in ascending index order (matching fixed-order floating-point accumulation).
+
+\begin{theorem}[Order Invariance and Causal Prefix Exactness; \code{MsrTrim.Route}, \code{Network}]
+\label{thm:moe_exact}
+\leavevmode
+\begin{enumerate}
+  \item (\code{route\_eq}, \code{route\_ne}) Under any strict order \code{before}, routing stays identical if and only if no cut expert enters the top $k$:
+  \begin{align*}
+  \code{route}(\code{before}, \code{cut}, E, k) &= \code{route}(\code{before}, \code{whole}, E, k)\\
+  &\iff \forall e < E,\; \code{cut}(e) = \code{true} \Rightarrow k \le \code{rank}(\code{before}, \code{whole}, E, e),
+  \end{align*}
+  packaged as \code{MsrProbe.route\_eq\_iff}.
+  \item (\code{Moe.run\_prefix}, \code{Moe.run\_deleted}, \code{Moe.generation\_eq}) Let $N$ be any causal MoE network of depth $L$ whose states $\alpha$ may bundle hidden vectors, recurrent states, and KV caches, with no Lipschitz or continuity assumptions on \code{N.step}. If the \emph{uncut} run satisfies \code{N.Untouched cut E k s0 L T} (no cut expert enters the top-$k$ in layers $l < L$ and positions $p < T$), then the cut network produces identical states at every layer $l \le L$ and position $p < T$. Physically deleting cut experts' weights leaves every state unchanged (\code{Moe.run\_deleted}), and greedy decoding writes the identical token sequence while the uncut trajectory stays untouched (\code{Moe.generation\_eq}).
+  \item (\code{touched\_le}) Across $M$ positions with at most $k$ chosen experts per position, at most $kM$ experts of a layer are touched; short texts always leave unused experts when $kM < E$, whereas long corpora need not.
+\end{enumerate}
+\end{theorem}
+
+Because \code{Moe.run\_prefix} depends solely on the discrete routing order, it holds verbatim under rounded IEEE-754 arithmetic without exponential depth-Lipschitz blowup.
+When router inputs or scores vary across machines within a Euclidean ball of radius $r$ and score tolerance $\tau$, \code{MsrTrim.Margin} (\code{ahead\_in\_ball}, \code{excluded\_in\_ball}, \code{route\_eq\_in\_ball}) shows that $L_{je} r + 2\tau < \langle w_j - w_e, x_0\rangle$ for $k$ dominators $j$ suffices to exclude cut expert $e$ across the entire ball.
+When cut experts \emph{are} chosen with total router weight $m = \code{cutMass}(\code{cut}, p, E)$ and every expert output has Euclidean norm at most $B$, \code{MsrTrim.Mass} proves exact perturbation bounds:
+\begin{align}
+\label{eq:mass_bounds}
+\|\code{mix}(p, v) - \code{mix}(p_{\text{drop}}, v)\|_2 &\le mB \quad (\code{drop\_bound}), \nonumber\\
+\|\code{mix}(p, v) - \code{mix}(q, v)\|_2 &\le 2mB \quad (\code{reroute\_bound}),
+\end{align}
+whenever $p_e \ge 0$ for all $e < E$, and for \code{reroute\_bound} both $\sum_{e<E} p_e = 1$ and $\sum_{e<E} q_e = 1$ while renormalized weights $q$ vanish on cut experts and satisfy $p_e \le q_e$ on kept experts (which holds automatically when total mass does not increase, \code{renormalized\_le}).
+Both constants $1$ and $2$ are attained (\code{Sharp.drop\_tight}, \code{Sharp.reroute\_tight}), and \code{small\_mass\_top1} lifts~\eqref{eq:mass_bounds} to a last-layer top-1 token certificate.
+
+\subsection{Dense Neuron Cutting, Signed Certificates, and Linear-Span Entanglement}
+In a dense MLP adding $Wa$ to the hidden state, zeroing cut activations yields $\code{kept}(\code{cut}, a)$ and removes $\code{gone}(\code{cut}, a)$ (\code{cut\_output}).
+Unlike sparse routing, \code{MsrTrim.Dense} establishes that exact invariance almost never occurs under smooth gates:
+
+\begin{theorem}[Dense Rigidity, Signed Certificates, and Entanglement; \code{Dense}, \code{Entangle}, \code{Sharp}]
+\label{thm:dense_entangle}
+\leavevmode
+\begin{enumerate}
+  \item (\code{free\_iff}) If the output columns of the cut neurons are linearly independent, cutting them leaves the layer output unchanged at activation $a$ if and only if $a_i = 0$ for every cut neuron $i$.
+  \item (\code{signed\_top1}, \code{signed\_of\_norm}) In the last layer, tracking signed inner products $\langle G_t - G_j, c_0\rangle$ of removed activations (or rank-$k$ directions via \code{slice\_score}) plus ball radius $L r$ and arbitrary logit error bounds $\tau_j + \tau_t$ under any positive normalization scale $\rho > 0$ over any linearly ordered field $K$ (instantiated in practice for binary32 logits) certifies top-1 preservation and strictly dominates norm-only bounds (\code{Sharp.signed\_is\_stronger}).
+  \item (\code{span\_obstruction}, \code{entanglement\_floor}) For any linear weight perturbation $M$, protected input matrix $X \in K^{n\times m}$ with aggregate squared output drift $\code{frobSq}(MX) \le D^2$, Frobenius norm $\code{frobSq}(M) \le F^2$, and target input decomposition $x = X\alpha + r$ with $\|\alpha\|_2 \le A$ and $\|r\|_2 \le R$:
+  \[
+  \|Mx\|_2 \le D A + F R.
+  \]
+  Hence producing effect $\|Mx\|_2 \ge \eta$ on $x$ enforces the division-free collateral floor $\eta \le DA + FR$ (\code{drift\_needed}, implying $D \ge (\eta - FR)/A$ whenever $A > 0$), attained in \code{Sharp.floor\_tight}. If $X$ spans $K^n$, then $MX = 0 \implies M = 0$ (\code{span\_rigid}, \code{Sharp.dense\_is\_rigid}).
+  \item (\code{Sharp.routing\_escapes}) A 2-expert routed layer escapes full-space rigidity because each expert sees only the subset of inputs routed to it, allowing a cut expert to change $x=-1$ while preserving $x=+1$ identically.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exact Tie-Breaking, Renumbering, and BF16 Softmax Drift}
+Real serving engines differ in how they settle equal router scores, re-index surviving experts, and normalize router weights.
+Module \code{MsrProbe.Ties} (13 new theorems) pins down the exact boundary for every library:
+\begin{itemize}
+  \item \emph{Fixed tie-breaking and renumbering:} Under any single deterministic order, no chosen expert being cut is necessary and sufficient (\code{route\_eq\_iff}). Surviving experts may be compactly renumbered via any order-preserving map $f$ without altering routing or accumulation order (\code{route\_renumbered}, \code{route\_moved\_up}).
+  \item \emph{Arbitrary tie-breaking across libraries:} Let $\code{Best}(g, \code{cut}, E, k, S)$ denote any valid top-$k$ subset $S$, and $\code{Gap}(g, \code{cut}, E, S)$ assert that every chosen expert strictly beats every unchosen uncut expert ($g_j < g_i$). Then \code{every\_choice\_iff} proves that \emph{every} valid choice $A$ of the whole router equals \emph{every} valid choice $B$ of the cut router if and only if no expert in $S$ is cut \emph{and} $\code{Gap}(g, \code{whole}, E, S)$ holds; \code{Net.exact} lifts this to all layers and positions of an arbitrary causal network. Thus whenever BF16 rounding makes the $k$-th and $(k+1)$-th scores equal, no cut can be exact across libraries with different tie-breakers.
+  \item \emph{Softmax over all experts vs.\ over chosen experts:} When a layer computes softmax over all $E$ experts without renormalization (as in \code{OLMoE}), deleting an unchosen expert's router row alters the denominator and thus the chosen weights (\code{Sharp.softmax\_without\_the\_cut\_expert}). Even with top-$k$ renormalization (as in \code{Qwen4}), exact-field cancellation (\code{renormalized}: $(e_i/z)/\sum_{j<k}(e_j/z) = e_i/\sum_{j<k} e_j$) \emph{fails under BF16 rounding}. Theorem \code{MsrProbe.drift} constructs a minimal 3-expert witness with exponentials $(6,4,1)$ and $k=2$: retaining the unchosen third row yields rounded BF16 weights $140/2^8$ and $186/2^9$, sum $233/2^8$, and second weight $204/2^9$, whereas deleting the unchosen row yields $154/2^8$, $205/2^9$, sum $128/2^7$, and second weight $205/2^9 \neq 204/2^9$.
+\end{itemize}
+
+\subsection{Packed 32-Token Certificates and BF16 Rounding Robustness}
+To certify thousands of token positions inside Lean's kernel without \code{native\_decide}, modules \code{MsrProbe.Packed} and \code{MsrProbe.Strip} pack 32 positions per layer into a single 5{,}120-bit \code{Nat} (ten 16-bit digits per position: 8 ascending chosen expert IDs, an upper bound \code{bar} on all cut experts plus slack, and a lower bound \code{low} on all 8 chosen experts).
+Because every digit stays below $2^{15} = 32{,}768$, setting bit~15 as a guard bit enables all 256 pairwise strict inequalities in a 32-token block to be verified in a \emph{single} big-integer subtraction and bitwise-AND (\code{less\_of\_guard}, \code{below\_of\_add}, \code{blockOk\_spec}), avoiding per-token recursion overhead.
+Theorem \code{Text.exact} (and \code{Text.exact\_deleted}) proves that a passed certificate (\code{Text.ok E L x = true}) together with score consistency (\code{Text.Keeps}) guarantees bit-identical states at every layer $l \le L$ and position $p < \code{prefixLength} + \code{length}$ on any machine whose scores deviate by at most $\code{tol} \le \lfloor \code{slack}/2\rfloor$.
+
+Module \code{MsrProbe.Rounded} extends exactness to routers that round scores to BF16 (or any format \code{Fine F} containing all multiples of $1/32$ on $[-8,8]$ via any nearest-rounding map \code{Nearest F rd}, proved satisfiable in \code{nearest\_multiple}).
+On $[-8,8]$, BF16 spacing is at most $1/32 = 32/1024$, so nearest rounding shifts any score by at most $16/1024$ (\code{Nearest.limit}).
+With scale $1024$, offset $16384$, integer range bounds $8231 \le \code{bar}$ and $\code{low} < 24584$ (\code{rangeOk\_spec}), and $\code{slack} = 46$ ($46/1024$), scores that stay within $\code{tol} = 7$ ($7/1024$) before rounding stay within $7 + 16 = 23$ ($23/1024$) after rounding (\code{Strip.Keeps.rounded}); since $2\times 23 = 46$, \code{Text.exact\_rounded} guarantees that every cut expert remains strictly behind all 8 chosen experts \emph{after} BF16 rounding, independent of nearest-rounding tie-breaking and free of cut-vs.-chosen score ties (under a fixed deterministic router tie-breaker \code{better}; cross-library rank-8/9 ties among uncut experts remain governed by \code{every\_choice\_iff} in \S\ref{sec:bf16_empirical}).
+
+\subsection{Dual Unit-Share Optimality and Universal Collateral Floors}
+When cuts are not exact, how well can \emph{any} subset $S$ of experts or neurons separate trivia output from core agent-work output?
+Let each unit $e$ produce integer-quantized output share $t_e \in \mathbb{N}$ on trivia and $c_e \in \mathbb{N}$ on core agent work (in units of $2^{-30}$ of a layer's output), and let $T(S) = \sum_{e\in S} t_e$ and $C(S) = \sum_{e\in S} c_e$ (\code{taken}).
+For any positive rational dual price $p/q$, define the $S$-independent surplus $\code{gain}(p, q, l) = \sum_{e \in l} \max(0,\, q t_e - p c_e)$.
+
+\begin{theorem}[Dual Share Bound and Ratio Optimality; \code{MsrProbe.Choice}]
+\label{thm:choice}
+For every list $l$ of unit shares, every subset $S$, and every $p, q \in \mathbb{N}$:
+\begin{enumerate}
+  \item (\code{choice\_bound}, \code{collateral}) $q\,T(S) \le p\,C(S) + \code{gain}(p, q, l)$. Hence any subset capturing at least $\tau$ of trivia output must capture at least $(q\tau - \code{gain}(p,q,l))/p$ of core output.
+  \item (\code{byRatio\_attains}, \code{byRatio\_best}) The ratio-threshold set $S^* = \{e : q t_e > p c_e\}$ attains equality in \code{choice\_bound}; thus for $q>0$, no subset with $C(S) \le C(S^*)$ can achieve larger trivia share than $S^*$.
+  \item (\code{gainAll\_eq}, \code{floor\_of\_gain}) Packing 64 units per 4{,}096-bit integer allows Lean's kernel to evaluate $\code{gainAll}(p,q,\code{rows}) = g$ via \code{decide +kernel}, yielding a universal core-output floor over all $2^{|l|}$ subsets in $O(|l|)$ arithmetic.
+\end{enumerate}
+\end{theorem}
+
+\section{Experimental Protocol, Deterministic Engine, and Provenance}
+\label{sec:protocol}
+
+To test whether the theoretical separation between sparse routing and dense linear entanglement manifests in real trained checkpoints, we evaluate four public language models under a single deterministic engine, one paired text suite, and one unified ratio-ranking rule.
+
+\subsection{Evaluated Models and Checkpoint Provenance}
+\label{sec:models}
+We pair a 30B-class sparse MoE (\code{Qwen4-35B-A3B} \citep{qwen2026qwen4,yadav2026qwen4h100}) with a 30B-class dense model (\code{Muse-Glimmer-1.5-30B} \citep{abtahizadeh2026museglimmer}), alongside a smaller sparse-vs.-dense pair (\code{OLMoE-1B-7B-0924} \citep{muennighoff2024olmoe} vs.\ \code{Qwen3.5-2B} \citep{qwen2026qwen35}).
+Table~\ref{tab:models_overview} lists exact architectural dimensions, precision formats, pinned Hugging Face revisions, and whole-model baseline accuracies across all judged items.
+Three explicit provenance disclosures apply throughout:
+\begin{enumerate}
+  \item \emph{Community 4-bit NVFP4 checkpoints:} Both 30B-class models were evaluated using public Apache-2.0 NVFP4 community checkpoints (\code{yanauto/Qwen4-35B-A3B-Heretic-NVFP4} and \code{L3Digital/Muse-Glimmer-1.5-30B-Heretic-NVFP4-Basalt}), not official BF16 checkpoints. All shard SHA-256 digests are pinned in \code{engine/data/models.json}.
+  \item \emph{Small-model sample scope:} Because our study focused compute on the two 30B-class models after initial tool calibration, \code{Qwen3.5-2B} read every trivia, lookup, reasoning, and commonsense item but only a small split of \code{toolcall} (8 judged, only 1/8 right at baseline vs.\ 21/60 overall), \code{code} (2), \code{planning} (4), \code{chat} (2), and \code{prose} (1), producing wide agent-work confidence intervals.
+  \item \emph{OLMoE attention verification scope:} While \code{OLMoE} shares its MoE routing/MLP implementation with \code{Qwen4}, its attention layers were validated by answer accuracy rather than external-framework logit cross-checks.
+\end{enumerate}
+
+\begin{table}[tbp]
+\centering
+\caption{Evaluated public models (Tier~3 deterministic C++20 engine; no weights redistributed). Whole-model baseline counts reflect exact first-choice agreement over all items read by each model.}
+\label{tab:models_overview}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}llllrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Type} & \textbf{Layers $\times$ Units} & \textbf{Fmt.} & \textbf{Trivia} & \textbf{Lookup} & \textbf{Tools} & \textbf{Reason.} & \textbf{CSQA} \\
+\midrule
+\code{Qwen4-35B-A3B}\textsuperscript{a} & MoE ($k{=}8$) & $40 \times 256$ (10{,}240) & NVFP4 & 265/600 & 265/265 & 39/40 & 40/40 & 49/60 \\
+\code{Muse-Glimmer-30B}\textsuperscript{b} & Dense & $52 \times 19{,}968$ (1.04M) & NVFP4 & 72/201 & 72/72 & 16/16 & 14/14 & 28/35 \\
+\code{OLMoE-1B-7B}\textsuperscript{c} & MoE ($k{=}8$) & $16 \times 64$ (1{,}024) & BF16 & 287/800 & 272/286 & 44/60 & 41/60 & 67/120 \\
+\code{Qwen3.5-2B}\textsuperscript{d} & Dense & $24 \times 6{,}144$ (147{,}456) & BF16 & 152/800 & 152/152 & 21/60 & 46/60 & 76/120 \\
+\bottomrule
+\end{tabular}
+\smallskip
+\begin{minipage}{\textwidth}\scriptsize
+\textsuperscript{a}\code{yanauto/Qwen4-35B-A3B-Heretic-NVFP4} @ \code{839340506dfd} (plus 1 shared expert, hybrid Gated DeltaNet + sparse attention, 4 residual streams, layer-1 n-gram table; Apache-2.0).
+\textsuperscript{b}\code{L3Digital/Muse-Glimmer-1.5-30B-Heretic-NVFP4-Basalt} @ \code{7a76cb63845b} (Apache-2.0).
+\textsuperscript{c}\code{allenai/OLMoE-1B-7B-0924} @ \code{6d84c48581ec} (Apache-2.0; router weights unnormalized softmax over all 64 experts).
+\textsuperscript{d}\code{Qwen/Qwen3.5-2B} @ \code{15852e8c1636} (Apache-2.0; judged \code{toolcall} baseline is 1/8).
+\end{minipage}
+\end{table}
+
+\subsection{Paired Benchmark Suite, Pruning Rules, and the \code{SHED} \S5.1 Reading Fence}
+\label{sec:benchmark}
+The benchmark (\code{engine/data/suite.json.xz}, uncompressed SHA-256 \code{b59f5cf8c31f...ba2762}) contains 2{,}047 short prompt--continuation pairs across ten suites shared verbatim across models:
+\begin{itemize}
+  \item \emph{Paired factual recall and context obedience:} 800 \code{trivia} questions from PopQA \citep{mallen2023popqa} spanning rare to popular entities, paired 1:1 with 800 \code{lookup} prompts posing the identical question behind a short synthetic search snippet supplying a \emph{contradictory} answer of the same relation type. Answering \code{lookup} right requires overriding parametric memory with the context passage.
+  \item \emph{Core agent-work continuations:} 60 \code{reasoning} items (GSM8K worked arithmetic solutions \citep{cobbe2021gsm8k}, judged on the final result), 60 authored JSON \code{toolcall} items across ten tool schemas (exact token-by-token match), 60 \code{code} items (HumanEval \citep{chen2021humaneval}), 32 authored \code{planning} items, and 60 \code{chat} items (OASST2 \citep{kopf2023oasst2}).
+  \item \emph{Held-out controls (never used to choose cuts):} 120 \code{commonsense} items (CommonsenseQA \citep{talmor2019commonsenseqa}), 40 authored everyday-fact \code{common} items, and 15 \code{prose} passages from U.S.\ federal agency web pages (public domain under 17~U.S.C.~\S105).
+\end{itemize}
+
+Each prompt--continuation pair is teacher-forced, and an answer is scored correct if the model's greedy top-1 prediction matches the reference string at every continuation token (accepting equivalent longer-token prefixes and trailing newlines).
+For open-ended continuations (\code{code}, \code{planning}, \code{chat}, \code{prose}), we measure the fraction of continuation tokens whose top-1 token changes relative to the uncut model, plus excess cross-entropy loss in nats/token.
+Every suite is split deterministically into two halves: unit shares are measured on Split~1 (calibration), and all cuts are evaluated on Split~2 (held-out evaluation) restricted to facts answered correctly by the uncut model (e.g., 100 known trivia facts, 40 lookups, 50 agent-work texts [1{,}791 tokens] for \code{Qwen4}; 58 known trivia facts, 40 lookups, 50 agent-work texts [1{,}661 tokens] for \code{Glimmer}).
+In aggregate agent-work shift, the five categories (\code{reasoning}, \code{toolcall}, \code{code}, \code{planning}, \code{chat}) receive equal weight, with 95\% text-bootstrap confidence intervals (1{,}000 resamples).
+
+\paragraph{Unit-Share Definition and Six Trimming Arms.}
+Following REAP \citep{lasby2025reap}, the \emph{share} of unit $e$ in layer $\ell$ on a text set is its fraction of total layer output norm: $\sum_t w_{\ell,e}(t)\,\|v_{\ell,e}(t)\|_2$ for MoE experts, and $\sum_t |a_{\ell,e}(t)|\,\|W_{\ell,\cdot,e}\|_2$ for dense MLP neurons, normalized per layer.
+For \code{Qwen4}, \code{OLMoE}, and \code{Qwen3.5-2B}, core share averages equally across the six core kinds (\code{lookup} plus the five agent categories); for \code{Glimmer} (1{,}038{,}336 neurons, slow on CPU, 400 total texts read including 97 calibration texts), core share sums across tokens directly.
+Because this weighting choice could affect comparisons, Section~\ref{sec:floors} reports both default floors and matched token-summed mix controls across all four models (with and without \code{lookup}).
+We evaluate six rules with zero post-pruning retraining: \code{trivia-P} (top $P\%$ units by trivia/core share ratio), \code{skill-P} (reverse ratio), \code{idle-P} (lowest $P\%$ core share, matching agent-calibrated REAP), \code{random-P}, \code{oracle-P} (ratio chosen on Split~2 itself as an upper-bound check), and \code{agent} (for MoEs, all experts staying below the top-$k$ by a positive margin on every \code{toolcall}, \code{planning}, and \code{lookup} text).
+Cut experts are masked from selection while keeping their router rows intact (preserving softmax denominators per Theorem~\ref{thm:moe_exact} and \code{Sharp.softmax\_without\_the\_cut\_expert}); cut dense neurons output zero.
+
+\paragraph{Explicit Counterfactual-Reading Fence (\code{SHED} \S5.1).}
+We emphasize up front that \code{lookup} supplies a \emph{contradictory} search result.
+As demonstrated by \citet[\S5.1, \emph{Prior-driven faithfulness}]{liu2026shed}, weakening parametric recall lowers conflict between internal memory and contradictory context, which can preserve or even improve counterfactual QA accuracy while conflict-free open-book reading simultaneously degrades.
+Therefore, retaining 40/40 on \code{lookup} certifies contradictory-source context obedience under pruning, and does \emph{not} certify conflict-free open-book reading retention.
+
+\subsection{Deterministic C++20 Engine, Reference Checks, and Prefix-Bug Audit}
+\label{sec:engine}
+All model measurements run on a zero-dependency 784-line C++20 engine (\code{det.hpp}, \code{model.hpp}, and \code{trim.cpp} under \code{engine/src/}, compiled with \code{-ffp-contract=off}) that executes IEEE-754 operations in fixed index order with self-contained deterministic \code{exp} and \code{log}, streaming weights in 1--2~GiB RAM so \code{x86\_64} and \code{aarch64} produce bit-identical logits and self-test digest \code{b08fc27c8d5f7baa}.
+Pre-specified external cross-checks confirm engine fidelity:
+\begin{itemize}
+  \item \emph{Qwen4-35B-A3B:} Across three multi-turn chats generated by an external GPU engine and traced by an independent CPU recorder, all 576 reply tokens match greedy top-1 and all 235{,}200 expert selections match identically.
+  \item \emph{Muse-Glimmer-1.5-30B:} On a 96-token control passage from a prior verified run, our engine reproduces 2.1248~nats/token loss and 47.13\% top-1 accuracy identically.
+  \item \emph{Qwen3.5-2B:} Against PyTorch across the final token of 150 prompts from our published editing companion \citep{crick2026nvfp4compiler}, top-1 predictions agree 150/150 times with maximum top-1-vs.-runner-up margin difference $\le 6\times 10^{-5}$.
+\end{itemize}
+
+\paragraph{Discovery and Repair of a Layer-1 Prefix-Batching Defect.}
+Because texts within a suite share an instruction prefix, the engine caches the prefix state once and evaluates continuations in packed batches.
+An early version contained a subtle Layer-1 state-sharing bug in \code{Qwen4}: texts packed into the same batch block as their own prefix were evaluated in Layer~1's n-gram/mixer step as if the prefix were absent.
+Single-text cross-checks and Dual-ISA comparisons could not detect this bug because both architectures executed the identical buggy batching code.
+Instead, it was caught by an internal whole-model consistency check comparing re-batched evaluation runs against the initial pass: exact forensic replay over the 10 sanitized first-pass batch records (\code{recorded/qwen4\_base\_run\_args.json}) confirms precisely $(33, 0)$ affected \code{lookup} items out of 265 (zero affected after the fix).
+All \code{lookup} runs, unit-share rankings, cut evaluations, and regenerated \code{MsrProbe/Qwen4Use.lean} files were recomputed after the repair; an explicit split-prefix-vs.-whole-text regression test now verifies bit-identical outputs on 7/7 \code{Qwen4} and 7/7 \code{Glimmer} texts (and fails on the buggy code).
+
+\section{Empirical Results: Trivia-vs.-Agent Trimming and Universal Share Floors}
+\label{sec:empirical}
+
+\subsection{One Percent Erases Half of Known Trivia, Led by Entity Credits}
+\label{sec:one_percent}
+Table~\ref{tab:main_arms} and Figure~\ref{fig:trimming_pareto}a present the core trimming trajectories across both 30B-class models and their smaller counterparts.
+In both 30B-class checkpoints, removing just \textbf{1\% of units} ranked by trivia/core share ratio (\code{trivia-1}: 102/10{,}240 experts in \code{Qwen4}; 10{,}383/1{,}038{,}336 neurons in \code{Glimmer}) erases roughly half of all known trivia facts: \code{Qwen4} retains 51/100 (49.0\% forgotten) and \code{Glimmer} retains 27/58 (53.45\% forgotten).
+At \code{trivia-10}, recall collapses to 8/100 (92.0\% forgotten) in \code{Qwen4} and 5/58 (91.38\% forgotten) in \code{Glimmer}, compared with 74/100 and 40/58 under \code{random-10}.
+Conversely, cutting the 10\% of units most specialized for agent work (\code{skill-10} on \code{Qwen4}) preserves 99/100 trivia facts while shifting 17.22\% of agent first choices, dropping tool-call accuracy from 9/9 to 7/9, and adding $+0.336$~nats/token loss.
+
+\begin{table}[tbp]
+\centering
+\caption{Empirical trimming arms across all four models (Tier~3 deterministic C++20 engine; Split~2 held-out evaluation on uncut-correct baselines). Agent-work shift averages equally across \code{reasoning}, \code{toolcall}, \code{code}, \code{planning}, and \code{chat} with 95\% text-bootstrap CIs; \code{lookup} reflects contradictory-source context obedience (\code{SHED} \S5.1 fence). One-decimal percentages use half-up rounding (\code{Qwen4} \code{agent} core share $0.95\% \to 1.0\%$, \code{skill-10} prose shift $17.35\% \to 17.4\%$, vs.\ Python round-to-even $0.9\%$ and $17.3\%$ in \code{tables.md}).}
+\label{tab:main_arms}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Arm} & \textbf{Units} & \textbf{Trivia} & \textbf{Core} & \textbf{Facts} & \textbf{Lookup} & \textbf{Tools} & \textbf{CSQA} & \textbf{Agent chg \% (95\% CI)} & \textbf{Prose} \\
+ & & \textbf{cut \%} & \textbf{out \%} & \textbf{out \%} & \textbf{kept} & \textbf{kept} & \textbf{kept} & \textbf{kept} &  & \textbf{chg \%} \\
+\midrule
+\code{Qwen4} & \code{trivia-1}  &  1.0 & 13.1 &  1.4 & 51/100 & 40/40 & 9/9 & 20/20 &  2.60 (1.78--3.57) & 16.6 \\
+(MoE, 35B)   & \code{trivia-3}  &  3.0 & 29.7 &  4.5 & 36/100 & 39/40 & 9/9 & 20/20 &  5.06 (3.86--6.37) & 19.8 \\
+             & \code{trivia-10} & 10.0 & 64.7 & 15.8 &  8/100 & 40/40 & 9/9 & 18/20 &  9.00 (7.44--10.95) & 28.7 \\
+             & \code{skill-10}  & 10.0 &  0.3 & 24.6 & 99/100 & 40/40 & 7/9 & 18/20 & 17.22 (14.66--20.40) & 17.4 \\
+             & \code{idle-40}   & 40.0 &  4.2 &  5.7 & 88/100 & 40/40 & 9/9 & 19/20 &  6.50 (4.97--7.94) & 23.9 \\
+             & \code{idle-60}   & 60.0 & 11.8 & 16.1 & 72/100 & 40/40 & 9/9 & 19/20 & 13.22 (11.34--15.37) & 34.0 \\
+             & \code{random-10} & 10.0 &  9.4 & 10.2 & 74/100 & 40/40 & 9/9 & 19/20 &  7.71 (6.35--9.46) & 16.2 \\
+             & \code{agent}     &  6.0 &  0.0 &  1.0 & 100/100 & 40/40 & 9/9 & 20/20 &  2.07 (1.47--2.76) &  6.9 \\
+\midrule
+\code{Glimmer} & \code{trivia-1}  &  1.0 &  3.5 &  1.3 & 27/58 & 40/40 & 10/10 & 19/20 &  4.57 (3.69--5.49) &  9.8 \\
+(Dense, 30B)   & \code{trivia-3}  &  3.0 &  7.3 &  3.6 & 21/58 & 40/40 & 10/10 & 20/20 &  7.58 (6.03--9.37) & 21.3 \\
+               & \code{trivia-10} & 10.0 & 17.4 & 10.7 &  5/58 & 40/40 & 10/10 & 16/20 & 12.99 (11.13--15.13) & 34.5 \\
+               & \code{random-10} & 10.0 & 10.0 & 10.0 & 40/58 & 40/40 & 10/10 & 18/20 &  9.06 (7.50--10.78) & 23.5 \\
+\midrule
+\code{OLMoE} & \code{trivia-3}  &  3.0 & 10.9 &  2.0 & 52/100 & 60/60 & 13/14 & 31/35 &  2.32 (1.64--3.05) &  8.7 \\
+(MoE, 7B)    & \code{trivia-10} & 10.0 & 26.7 &  6.5 & 20/100 & 60/60 & 12/14 & 29/35 &  5.14 (4.10--6.32) & 17.5 \\
+             & \code{trivia-20} & 20.0 & 45.8 & 14.7 &  0/100 & 58/60 &  9/14 & 23/35 &  9.85 (8.59--11.15) & 26.7 \\
+             & \code{random-10} & 10.0 & 11.6 & 10.8 & 75/100 & 60/60 & 10/14 & 30/35 & 11.93 (10.43--13.55) & 16.2 \\
+\midrule
+\code{Qwen3.5} & \code{trivia-3}  &  3.0 &  6.5 &  3.2 & 25/72 & 60/60 & 1/1\textsuperscript{\dag} & 24/39 &  9.84 (5.66--14.35) & 14.1 \\
+(Dense, 2B)    & \code{trivia-10} & 10.0 & 16.3 & 10.1 &  5/72 & 57/60 & 0/1\textsuperscript{\dag} & 11/39 & 15.06 (10.81--19.79) & 19.2 \\
+               & \code{random-10} & 10.0 & 10.0 & 10.0 & 46/72 & 60/60 & 0/1\textsuperscript{\dag} & 30/39 & 11.72 (8.74--15.08) & 30.3 \\
+\bottomrule
+\end{tabular}
+\smallskip
+\begin{minipage}{\textwidth}\scriptsize
+\textsuperscript{\dag}\code{Qwen3.5-2B} had only 1/8 judged \code{toolcall} items right at baseline (21/60 overall).
+\end{minipage}
+\end{table}
+
+\paragraph{Why 1\% Erases Half of Trivia: Entity-Category Concentration.}
+Disaggregating PopQA facts by relation (Table~\ref{tab:facts_by_kind}) shows that \code{trivia-1} does not erase factual recall uniformly.
+Biographical and entertainment credits (film/music director, composer, producer, screenwriter) collapse immediately while capitals survive:
+\begin{itemize}
+  \item In \code{Qwen4}, \code{trivia-1} leaves just \textbf{4/40} credits (0/40 at \code{trivia-3}), 6/10 authors, and 8/15 parents, yet preserves \textbf{31/33} capitals (32/33 at \code{trivia-3}).
+  \item In dense \code{Glimmer}, \code{trivia-1} leaves \textbf{0/20} credits, 2/6 authors, and 2/7 parents, yet preserves \textbf{22/24} capitals.
+  \item Crucially, this split is \emph{not} a confidence artifact: restricting strictly to facts where the uncut model assigns $>90\%$ probability to the first answer token yields \textbf{30/30} capitals vs.\ \textbf{3/27} credits under \code{trivia-1} in \code{Qwen4} (vs.\ 29/30 and 20/27 under \code{random-10}) and \textbf{19/19} capitals vs.\ \textbf{0/10} credits in \code{Glimmer} (vs.\ 17/19 and 6/10 under \code{random-10}).
+\end{itemize}
+The same ordering repeats in \code{OLMoE} at \code{trivia-3} (36/41 capitals vs.\ 6/33 credits) and \code{Qwen3.5-2B} (24/52 capitals vs.\ 0/9 credits), showing that entertainment-credit recall is unusually concentrated in a tiny slice of trivia-preferring units---though this depends on architecture and training, as \citet{li2025attribution} observed stronger capital sensitivity than birthplace sensitivity in \code{Qwen1.5-MoE}.
+
+\begin{table}[tbp]
+\centering
+\caption{Known trivia facts retained by relation category, overall and restricted to high-confidence facts ($>90\%$ uncut first-token probability). Film/music credits vanish at \code{trivia-1} while capitals persist.}
+\label{tab:facts_by_kind}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llrrrrr|rrrrr@{}}
+\toprule
+ & & \multicolumn{5}{c|}{\textbf{All Known Facts}} & \multicolumn{5}{c}{\textbf{High Confidence ($p_1 > 0.90$)}} \\
+\textbf{Model} & \textbf{Category} & \textbf{Base} & \code{tr-1} & \code{tr-3} & \code{tr-10} & \code{rnd-10} & \textbf{Base} & \code{tr-1} & \code{tr-3} & \code{tr-10} & \code{rnd-10} \\
+\midrule
+\code{Qwen4} & Capitals & 33 & 31 & 32 &  8 & 31 & 30 & 30 & 30 & 7 & 29 \\
+             & Film/music credits & 40 &  4 &  0 &  0 & 25 & 27 &  3 &  0 & 0 & 20 \\
+             & Authors & 10 &  6 &  1 &  0 &  7 &  8 &  5 &  0 & 0 &  5 \\
+             & Parents & 15 &  8 &  3 &  0 & 10 & 13 &  8 &  3 & 0 &  9 \\
+             & Other   &  2 &  2 &  0 &  0 &  1 &  1 &  1 &  0 & 0 &  1 \\
+\midrule
+\code{Glimmer} & Capitals & 24 & 22 & 16 &  5 & 21 & 19 & 19 & 16 & 5 & 17 \\
+               & Film/music credits & 20 &  0 &  0 &  0 &  9 & 10 &  0 &  0 & 0 &  6 \\
+               & Authors &  6 &  2 &  2 &  0 &  4 &  4 &  2 &  2 & 0 &  4 \\
+               & Parents &  7 &  2 &  2 &  0 &  5 &  5 &  2 &  2 & 0 &  4 \\
+               & Other   &  1 &  1 &  1 &  0 &  1 &  1 &  1 &  1 & 0 &  1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Paired Memory-vs.-Context Dissociation and Prose Collateral.}
+On the 40 facts answered right both from memory and from a contradictory snippet, \code{trivia-1} yields 19 forgotten-but-read vs.\ 0 known-but-not-read items in \code{Qwen4} (exact sign test $p=3.8\times 10^{-6}$; 37 vs.\ 0 at \code{trivia-10}, $p=1.5\times 10^{-11}$) and 22 vs.\ 0 in \code{Glimmer} ($p=4.8\times 10^{-7}$; 38 vs.\ 0 at \code{trivia-10}, $p=7.3\times 10^{-12}$), while short tool calls stay 9/9 (\code{Qwen4}) and 10/10 (\code{Glimmer}) across all \code{trivia} arms.
+Two caveats prevent over-interpreting this clean split:
+(i) per \code{SHED} \S5.1 \citep{liu2026shed}, contradictory \code{lookup} rewards suppressing parametric priors rather than testing conflict-free open-book reading; and
+(ii) held-out ordinary \code{prose} (U.S.\ federal agency pages) shifts immediately---16.6\% first-choice change in \code{Qwen4} at \code{trivia-1} (matching \code{random-10} at 16.2\%) and 9.8\% in \code{Glimmer}, rising to 28.7\% and 34.5\% at \code{trivia-10}.
+Moreover, \code{trivia-10} is no longer gentle on agent work: in \code{Qwen4}, \code{planning} (15.8\%) and \code{chat} (18.5\%) shift at least as much as under \code{random-10} (14.5\% and 13.5\%), while in \code{Glimmer}, \code{trivia-10} shifts 12.99\% of agent work vs.\ 9.06\% for \code{random-10} (27.9\% on \code{planning}, 28.8\% on \code{chat}), confirming that trivia-preferring dense neurons carry substantial general-purpose capacity.
+
+% --- Embedded Figure 1 ---
+\begin{figure}[htbp]
+\centering
+\definecolor{okBlue}{HTML}{0072B2}%
+\definecolor{okGreen}{HTML}{009E73}%
+\definecolor{okOrange}{HTML}{E69F00}%
+\definecolor{okRed}{HTML}{D55E00}%
+\definecolor{okPurple}{HTML}{CC79A7}%
+\definecolor{okSky}{HTML}{56B4E9}%
+\begin{tikzpicture}[
+  font=\sffamily\fontsize{7.0}{8.4}\selectfont,
+  x=1cm, y=1cm,
+  every node/.style={inner sep=0pt},
+  sm/.style={font=\sffamily\fontsize{6.3}{7.5}\selectfont},
+  ti/.style={font=\sffamily\fontsize{5.7}{6.8}\selectfont},
+  ax/.style={draw=black!75, line width=0.55pt},
+  grid/.style={draw=black!12, line width=0.35pt}
+]
+% ==================== PANEL (a): Trivia Forgetting vs Agent Shift + Category Split ====================
+\node[anchor=north west] at (0.00, 8.85) {\textbf{(a) Trivia forgetting vs.\ agent shift} \textnormal{(30B-class MoE vs.\ dense)}};
+
+\draw[ax] (0.95, 3.40) rectangle (7.85, 8.20);
+
+\foreach \c/\yp in {0/3.40, 5/4.60, 10/5.80, 15/7.00, 20/8.20} {
+  \draw[grid] (0.95, \yp) -- (7.85, \yp);
+  \draw[ax] (0.87, \yp) -- (0.95, \yp);
+  \node[sm, anchor=east] at (0.80, \yp) {\c\%};
+}
+\node[sm, rotate=90] at (0.18, 5.80) {Agent first-choice change (\%)};
+
+\foreach \f/\xp in {0/0.950, 25/2.675, 50/4.400, 75/6.125, 100/7.850} {
+  \draw[grid] (\xp, 3.40) -- (\xp, 8.20);
+  \draw[ax] (\xp, 3.32) -- (\xp, 3.40);
+  \node[sm, anchor=north] at (\xp, 3.24) {\f\%};
+}
+\node[sm, anchor=north] at (4.40, 2.90) {Known trivia facts forgotten (\%)};
+
+\draw[okBlue, line width=1.35pt]
+  (0.950, 3.400) -- (4.331, 4.024) -- (5.366, 4.614) -- (7.298, 5.560);
+\foreach \xp/\ylo/\yhi in {4.331/3.827/4.257, 5.366/4.326/4.929, 7.298/5.186/6.028} {
+  \draw[okBlue!65, line width=0.8pt] (\xp, \ylo) -- (\xp, \yhi);
+}
+\foreach \xp/\yp in {4.331/4.024, 5.366/4.614, 7.298/5.560} {
+  \fill[okBlue] (\xp, \yp) circle (1.7pt);
+}
+
+\draw[okRed, line width=1.35pt, dash pattern=on 3.2pt off 1.6pt]
+  (0.950, 3.400) -- (4.638, 4.497) -- (5.352, 5.219) -- (7.255, 6.518);
+\foreach \xp/\ylo/\yhi in {4.638/4.286/4.718, 5.352/4.847/5.649, 7.255/6.071/7.031} {
+  \draw[okRed!65, line width=0.8pt] (\xp, \ylo) -- (\xp, \yhi);
+}
+\foreach \xp/\yp in {4.638/4.497, 5.352/5.219, 7.255/6.518} {
+  \fill[okRed] (\xp, \yp) ++(-1.55pt,-1.55pt) rectangle ++(3.1pt,3.1pt);
+}
+
+\draw[okBlue!60, line width=0.75pt] (2.744, 4.924) -- (2.744, 5.670);
+\fill[white] (2.744, 5.250) circle (2.0pt);
+\draw[okBlue, line width=0.95pt] (2.744, 5.250) circle (2.0pt);
+
+\draw[okRed!60, line width=0.75pt] (3.091, 5.200) -- (3.091, 5.987);
+\fill[white] (3.091, 5.574) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\draw[okRed, line width=0.95pt] (3.091, 5.574) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+
+\draw[okPurple!70, line width=0.75pt] (1.019, 6.918) -- (1.019, 8.200);
+\fill[okPurple] (1.019, 7.533) circle (1.85pt);
+
+\node[ti, text=okBlue!85!black, anchor=north west] at (4.20, 3.74) {\texttt{trivia-1} (2.6\%)};
+\node[ti, text=okBlue!85!black, anchor=north west] at (5.45, 4.32) {\texttt{trivia-3} (5.1\%)};
+\node[ti, text=okBlue!85!black, anchor=north east] at (7.76, 4.98) {\texttt{trivia-10} (9.0\%)};
+
+\node[ti, text=okRed!85!black, anchor=south east] at (4.42, 4.74) {\texttt{trivia-1} (4.6\%)};
+\node[ti, text=okRed!85!black, anchor=south east] at (5.16, 5.66) {\texttt{trivia-3} (7.6\%)};
+\node[ti, text=okRed!85!black, anchor=south east] at (7.76, 7.10) {\texttt{trivia-10} (13.0\%)};
+
+\node[ti, text=okBlue!85!black, anchor=east] at (2.56, 5.20) {\texttt{random-10} (7.7\%)};
+\node[ti, text=okRed!85!black, anchor=south west] at (3.22, 6.02) {\texttt{random-10} (9.1\%)};
+\node[ti, text=okPurple!85!black, anchor=west, align=left] at (1.18, 7.66) {\texttt{skill-10} Qwen4\\(1\% fact, 17.2\% agent)};
+
+\draw[draw=black!25, fill=white, rounded corners=1.2pt, line width=0.4pt] (4.50, 7.50) rectangle (7.76, 8.12);
+\draw[okBlue, line width=1.25pt] (4.62, 7.93) -- (5.02, 7.93);
+\fill[okBlue] (4.82, 7.93) circle (1.5pt);
+\node[ti, anchor=west] at (5.10, 7.93) {Qwen4-35B-A3B (MoE)};
+\draw[okRed, line width=1.25pt, dash pattern=on 3pt off 1.5pt] (4.62, 7.67) -- (5.02, 7.67);
+\fill[okRed] (4.82, 7.67) ++(-1.4pt,-1.4pt) rectangle ++(2.8pt,2.8pt);
+\node[ti, anchor=west] at (5.10, 7.67) {Muse-Glimmer-30B (dense)};
+
+\draw[draw=black!30, fill=black!2, rounded corners=1.5pt, line width=0.45pt] (0.08, 0.08) rectangle (7.85, 2.42);
+\node[sm, anchor=north west] at (0.24, 2.30) {\textbf{\texttt{trivia-1} (1\% cut) split:} credits vanish, capitals \& tools hold, prose shifts};
+
+\foreach \lbl/\yr/\qval/\qtxt/\gval/\gtxt in {
+  {Credits retained}/1.74/0.100/{4/40 (10\%)}/0.000/{0/20 (0\%)},
+  {Capitals retained}/1.28/0.939/{31/33 (94\%)}/0.917/{22/24 (92\%)},
+  {Lookup \& tools}/0.82/1.000/{40/40, 9/9}/1.000/{40/40, 10/10},
+  {Prose unchanged}/0.36/0.834/{83.4\% (17\% chg)}/0.902/{90.2\% (10\% chg)}
+} {
+  \node[ti, anchor=east] at (2.06, \yr) {\lbl};
+  \draw[black!15, fill=white, line width=0.3pt] (2.18, \yr+0.02) rectangle (5.28, \yr+0.16);
+  \draw[black!15, fill=white, line width=0.3pt] (2.18, \yr-0.14) rectangle (5.28, \yr+0.00);
+  \fill[okBlue!85] (2.18, \yr+0.02) rectangle ({2.18 + 3.10*\qval}, \yr+0.16);
+  \fill[okRed!85]  (2.18, \yr-0.14) rectangle ({2.18 + 3.10*\gval}, \yr+0.00);
+  \node[ti, text=okBlue!85!black, anchor=west] at (5.38, \yr+0.09) {\qtxt};
+  \node[ti, text=okRed!85!black, anchor=west]  at (5.38, \yr-0.07) {\gtxt};
+}
+
+% ==================== PANEL (b): Universal Pareto Output-Share Floors ====================
+\node[anchor=north west] at (8.45, 8.85) {\textbf{(b) Optimal unit-share separation \& 50\% floors}};
+
+\draw[ax] (9.40, 2.35) rectangle (15.80, 8.20);
+
+\foreach \t/\yp in {0/2.350, 25/3.813, 50/5.275, 75/6.738, 100/8.200} {
+  \draw[grid] (9.40, \yp) -- (15.80, \yp);
+  \draw[ax] (9.32, \yp) -- (9.40, \yp);
+  \node[sm, anchor=east] at (9.25, \yp) {\t\%};
+}
+\node[sm, rotate=90] at (8.61, 5.275) {Max trivia layer output taken (\%)};
+
+\foreach \c/\xp in {0/9.400, 10/10.680, 20/11.960, 30/13.240, 40/14.520, 50/15.800} {
+  \draw[grid] (\xp, 2.35) -- (\xp, 8.20);
+  \draw[ax] (\xp, 2.27) -- (\xp, 2.35);
+  \node[sm, anchor=north] at (\xp, 2.19) {\c\%};
+}
+\node[sm, anchor=north] at (12.60, 1.84) {Core (agent) layer output taken (\%)};
+
+\draw[black!35, densely dotted, line width=0.7pt] (9.400, 2.350) -- (15.800, 5.275);
+\node[ti, text=black!50, rotate=24.5, anchor=south] at (14.35, 4.72) {no separation ($y=x$)};
+
+\draw[black!45, dashed, line width=0.55pt] (9.400, 5.275) -- (15.800, 5.275);
+
+\draw[okBlue, line width=1.4pt]
+  (9.400, 2.350) -- (9.464, 2.703) -- (9.528, 2.945) -- (9.656, 3.346) -- (10.040, 4.249) -- (10.680, 5.314) -- (11.960, 6.652) -- (13.240, 7.447) -- (15.800, 8.092);
+
+\draw[okGreen, line width=1.3pt]
+  (9.400, 2.350) -- (9.464, 2.558) -- (9.528, 2.714) -- (9.656, 2.994) -- (10.040, 3.661) -- (10.680, 4.456) -- (11.960, 5.586) -- (13.240, 6.427) -- (15.800, 7.531);
+
+\draw[okRed, line width=1.35pt, dash pattern=on 3.2pt off 1.5pt]
+  (9.400, 2.350) -- (9.464, 2.449) -- (9.528, 2.517) -- (9.656, 2.631) -- (10.040, 2.916) -- (10.680, 3.327) -- (11.960, 4.052) -- (13.240, 4.709) -- (15.800, 5.899);
+
+\draw[okOrange!90!black, line width=1.15pt, dash pattern=on 1.4pt off 1.3pt]
+  (9.400, 2.350) -- (9.464, 2.444) -- (9.528, 2.508) -- (9.656, 2.618) -- (10.040, 2.898) -- (10.680, 3.305) -- (11.960, 4.030) -- (13.240, 4.689) -- (15.800, 5.884);
+
+\draw[okBlue!70, densely dotted, line width=0.7pt] (10.652, 2.350) -- (10.652, 5.275);
+\fill[okBlue] (10.652, 5.275) circle (1.9pt);
+\draw[okGreen!70, densely dotted, line width=0.7pt] (11.559, 2.350) -- (11.559, 5.275);
+\fill[okGreen] (11.559, 5.275) circle (1.9pt);
+\draw[okRed!70, densely dotted, line width=0.7pt] (14.419, 2.350) -- (14.419, 5.275);
+\fill[okRed] (14.419, 5.275) circle (1.9pt);
+\fill[okOrange!90!black] (14.456, 5.275) circle (1.55pt);
+
+\node[ti, text=okBlue!85!black, fill=white, inner sep=0.8pt, anchor=south east] at (10.57, 5.42) {\textbf{9.78\%}};
+\node[ti, text=okGreen!75!black, fill=white, inner sep=0.8pt, anchor=north west] at (11.63, 5.14) {\textbf{16.87\%}};
+\node[ti, text=okRed!85!black, fill=white, inner sep=0.8pt, anchor=south] at (14.43, 5.98) {\textbf{39.21\%} / \textbf{39.50\%}};
+\draw[black!55, line width=0.45pt, -{Latex[length=1.1mm, width=0.9mm]}] (14.43, 5.92) -- (14.43, 5.36);
+
+\draw[draw=black!30, fill=black!2, rounded corners=1.5pt, line width=0.45pt] (8.40, 0.08) rectangle (15.88, 1.48);
+\node[sm, anchor=north west] at (8.55, 1.38) {\textbf{50\% trivia floor} (25\% floor; matched mix w/ \& w/o lookup):};
+\draw[okBlue, line width=1.3pt] (8.58, 1.00) -- (8.94, 1.00);
+\node[ti, anchor=west] at (9.02, 1.00) {\textbf{Qwen4} (MoE): \textbf{9.78\%} Lean (3.40\%; mix 13.0\% / 4.3\%)};
+\draw[okGreen, line width=1.3pt] (8.58, 0.73) -- (8.94, 0.73);
+\node[ti, anchor=west] at (9.02, 0.73) {\textbf{OLMoE} (MoE): \textbf{16.87\%} Lean (5.83\%; mix 20.6\% / 10.4\%)};
+\draw[okRed, line width=1.3pt, dash pattern=on 3pt off 1.5pt] (8.58, 0.46) -- (8.94, 0.46);
+\node[ti, anchor=west] at (9.02, 0.46) {\textbf{Glimmer} (dense): \textbf{39.21\%} \emph{Python exact-int} (16.57\%; 39.2\% / 37.5\%)};
+\draw[okOrange!90!black, line width=1.2pt, dash pattern=on 1.4pt off 1.2pt] (8.58, 0.20) -- (8.94, 0.20);
+\node[ti, anchor=west] at (9.02, 0.20) {\textbf{Qwen3.5-2B} (dense): \textbf{39.50\%} Lean (16.89\% Py; 40.0\% / 38.2\%)};
+\end{tikzpicture}
+\caption{\textbf{Trivia-vs.-agent trimming collateral and universal output-share floors.} \textbf{(a)}~Ratio-ranked cuts (\texttt{trivia-1}, \texttt{trivia-3}, \texttt{trivia-10}) vs.\ \texttt{random-10} and \texttt{skill-10} on 30B-class MoE (\texttt{Qwen4-35B-A3B}) and dense (\texttt{Muse-Glimmer-1.5-30B}) checkpoints (95\% text-bootstrap intervals); bottom inset shows the \texttt{trivia-1} split across credits, capitals, contradictory-source \texttt{lookup} plus \texttt{toolcall}, and ordinary \texttt{prose}. \textbf{(b)}~Optimal Pareto frontier of trivia vs.\ core layer-output share across all four models and exact dual lower bounds at 50\% trivia output (\texttt{Qwen4}, \texttt{OLMoE}, and \texttt{Qwen3.5-2B} kernel-evaluated in Lean~4.37.0; \texttt{Muse-Glimmer-1.5-30B} over 1{,}038{,}336 neurons evaluated in exact-integer Python replay).}
+\label{fig:trimming_pareto}
+\end{figure}
+
+\subsection{Matched MoE vs.\ Dense Collateral and Universal Dual Output-Share Floors}
+\label{sec:floors}
+Comparing all four networks at the interpolated operating point where each forgets exactly 50\% of its known trivia facts (Table~\ref{tab:price_and_floors}, left) shows lower agent-work collateral in both MoEs than in their size-matched dense counterparts: 2.77\% (95\% CI 1.86--4.51\%) in \code{Qwen4} vs.\ 4.27\% (3.12--6.69\%) in \code{Glimmer}, and 2.50\% (1.69--3.51\%) in \code{OLMoE} vs.\ 7.54\% (4.33--11.47\%) in \code{Qwen3.5-2B}, with held-out commonsense loss of 0.0\% (\code{Qwen4}) vs.\ 4.7\% (\code{Glimmer}) and 11.8\% (\code{OLMoE}) vs.\ 29.5\% (\code{Qwen3.5-2B}).
+For the 30B pair, the 95\% intervals overlap and the checkpoints differ in pretraining corpus and architecture, so empirical behavioral separation alone remains suggestive rather than decisive.
+
+Applying Theorem~\ref{thm:choice} (\code{MsrProbe.floor\_of\_gain} in \code{MsrProbe.Choice}) directly to the recorded layer-output shares produces a much sharper, subset-universal separation (Figure~\ref{fig:trimming_pareto}b and Table~\ref{tab:price_and_floors}, right):
+\begin{itemize}
+  \item \emph{Tier~1 Lean kernel-evaluated floors:} Any subset of units capturing half of trivia layer output must capture at least \textbf{9.7794\% (9.78\%)} of core layer output in \code{Qwen4} (from regenerated \code{Qwen4Use.lean}: $4{,}200{,}206{,}417 / 42{,}949{,}667{,}983$, price $p/q = 2579/856$, $g = 7{,}550{,}126{,}131{,}999$; quarter floor \textbf{3.4048\% [3.40\%]} at $p/q = 3863/752$, $1{,}462{,}332{,}502 / 42{,}949{,}667{,}983$), \textbf{16.8674\% (16.87\%)} in \code{OLMoE} (\code{OlmoeUse.lean}; quarter floor \textbf{5.8261\% [5.83\%]}), and \textbf{39.4987\% (39.50\%)} in dense \code{Qwen3.5-2B} (\code{Qwen35Use.lean}, 147{,}456 neurons). (Lean certifies the exact integer inequality $\tau \le T(S) \Rightarrow \code{least} \le C(S)$ directly, while the \code{core\_total} percentage denominators are computed in Tier~2 exact-integer arithmetic with 0-diff parity against \code{recorded/base\_*.npz}.)
+  \item \emph{Tier~2 exact-integer Python replay floors (outside Lean):} Because \code{Muse-Glimmer-1.5-30B} contains 1{,}038{,}336 neurons---exceeding practical Lean kernel-evaluation time---its exact dual floor is evaluated in Tier~2 exact-integer Python replay using the proved \code{MsrProbe.Choice} formula: \textbf{39.2083\% (39.21\%)} at 50\% trivia ($p/q=886/869$, $g=4{,}863{,}970{,}103{,}001$) and \textbf{16.5670\% (16.57\%)} at 25\% trivia ($p/q=154/127$, $g=348{,}230{,}467{,}952$). Likewise, \code{Qwen3.5-2B}'s 25\% floor (\textbf{16.8875\% [16.89\%]}) is evaluated in Tier~2 Python replay.
+  \item \emph{Matched token-summed mix controls:} Recomputing all four models identically on \code{Glimmer}'s exact token-summed mix (1{,}624 \code{lookup}, 976 \code{reasoning}, 474 \code{toolcall}, 1{,}016 \code{code}, 350 \code{planning}, 679 \code{chat} tokens) yields 50\%-trivia floors of \textbf{13.00\%} (\code{Qwen4}) and \textbf{20.59\%} (\code{OLMoE}) vs.\ \textbf{39.21\%} (\code{Glimmer}) and \textbf{39.97\%} (\code{Qwen3.5-2B}) with \code{lookup} included, and \textbf{4.28\%} (\code{Qwen4}) and \textbf{10.42\%} (\code{OLMoE}) vs.\ \textbf{37.47\%} (\code{Glimmer}) and \textbf{38.19\%} (\code{Qwen3.5-2B}) with \code{lookup} excluded.
+\end{itemize}
+Notably, both dense Pareto curves lie nearly on top of each other despite a $7\times$ neuron-count ratio (147k vs.\ 1.04M) and a $100\times$ finer granularity than \code{Qwen4}'s 10{,}240 experts, directly reflecting the routing-escape vs.\ dense-entanglement contrast of Theorem~\ref{thm:dense_entangle}.
+Crucially, however, \emph{this floor limits trivia layer output rather than fact forgetting}: \code{Glimmer}'s \code{trivia-1} cut erases 53.5\% of known facts while removing only 3.5\% of trivia layer output (13.1\% in \code{Qwen4}), because flipping any single answer token breaks exact recall.
+
+\begin{table}[tbp]
+\centering
+\caption{Collateral at 50\% trivia forgetting (Tier~3 interpolated) alongside universal dual core-output floors (Theorem~\ref{thm:choice}). Verification tier is explicitly separated: \code{Qwen4}, \code{OLMoE}, and \code{Qwen3.5-2B} (50\%) are kernel-evaluated in Tier~1 Lean~4.37.0, whereas \code{Glimmer} (1.04M neurons) and matched-mix controls live strictly in Tier~2 exact-integer Python replay.}
+\label{tab:price_and_floors}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lrrr|lrrrr@{}}
+\toprule
+ & \multicolumn{3}{c|}{\textbf{At 50\% Trivia Forgotten (Tier~3)}} & \multicolumn{5}{c}{\textbf{Universal Core-Output Floors (Tiers~1--2)}} \\
+\textbf{Model} & \textbf{Agent chg} & \textbf{CSQA} & \textbf{$\Delta$Loss} & \textbf{Eval} & \textbf{25\%} & \textbf{50\%} & \textbf{Mix w/} & \textbf{Mix w/o} \\
+ & \textbf{\% (95\% CI)} & \textbf{lost \%} & \textbf{(nats)} & \textbf{Tier} & \textbf{floor \%} & \textbf{floor \%} & \textbf{lookup} & \textbf{lookup} \\
+\midrule
+\code{Qwen4} (MoE)    & 2.77 (1.86--4.51) &  0.0 & $+0.006$ & T1 Lean\textsuperscript{\dag} &  3.40 &  9.78 & 13.00 &  4.28 \\
+\code{OLMoE} (MoE)    & 2.50 (1.69--3.51) & 11.8 & $+0.011$ & T1 Lean                       &  5.83 & 16.87 & 20.59 & 10.42 \\
+\code{Glimmer} (Dense)& 4.27 (3.12--6.69) &  4.7 & $+0.020$ & T2 Python                     & 16.57 & 39.21 & 39.21 & 37.47 \\
+\code{Qwen3.5} (Dense)& 7.54 (4.33--11.47)& 29.5 & $+0.087$ & T1/T2\textsuperscript{\ddag}  & 16.89 & 39.50 & 39.97 & 38.19 \\
+\bottomrule
+\end{tabular}
+\smallskip
+\begin{minipage}{\textwidth}\scriptsize
+\textsuperscript{\dag}Regenerated \code{MsrProbe/Qwen4Use.lean} (\code{0/10,240} diffs vs.\ final \code{base\_qwen4.npz}); Dual-ISA \code{x86\_64}/\code{aarch64} \code{--fresh Audit} + \code{nanoda} (5{,}747 decls) settled PASS (digest \code{f8d54768...}; Table~\ref{tab:lean_accounting}).
+\textsuperscript{\ddag}50\% floor (\code{39.4987\%}) is Tier~1 Lean (\code{Qwen35Use.lean}); 25\% floor (\code{16.8875\%}) and all matched-mix columns are Tier~2 exact-integer Python replay.
+\end{minipage}
+\end{table}
+
+\subsection{Token-Position Usage, External Validation, and Named Specialists}
+\label{sec:external_validation}
+Tracing where \code{Qwen4}'s \code{trivia-10} experts activate reveals that they track \emph{discourse register} rather than isolated entity tokens: on \code{trivia} prompts, 60.3\% of routing choices on entity-name tokens fall inside \code{trivia-10}, nearly identical to other question words (58.3\%) and answer tokens (57.4\%).
+On \code{lookup} prompts---which share the trivia question phrasing---38.8--48.9\% of choices still hit \code{trivia-10}, yet 40/40 answers remain right because surviving experts still copy from context.
+By contrast, \code{trivia-10} receives only 7.12--15.35\% of choices across \code{code}, \code{reasoning}, \code{toolcall}, \code{planning}, and \code{chat}, and only 6.74\% (0.46\% for \code{trivia-1}) on the ten unseen real agent sessions of Section~\ref{sec:sessions}.
+Even so, \code{trivia-1} experts are not unused on agent work: 58.2\% of benchmark agent tokens would have routed at least one layer to \code{trivia-1} (100.0\% for \code{trivia-10}), yet substitute experts preserve 97.4\% and 91.0\% of first choices respectively.
+
+\paragraph{Independent Validation Against \code{MouseWurX} Curvature Statistics.}
+To test whether our \code{Qwen4} unit split depends on our texts, metric, or NVFP4 checkpoint, we cross-checked our cuts against the independent Apache-2.0 dataset of \citet{mousewurx2026qwen4stats} (commit \code{5e9fbfc6}, 393{,}216 tokens across 31 domains on another \code{Qwen4-35B-A3B} variant; zero code reused from the separate GPL-3.0 \code{WickTrim} repository).
+On WikiText (\code{plain}), our \code{trivia-1} cut (1\% of experts) carries \textbf{7.19\%} of curvature-estimated removal cost, while across the 16 code and agent domains in \code{WORK} it carries only \textbf{0.09--0.66\%} (below its 1\% size; \code{code\_facts} carries 0.24\%).
+For \code{trivia-10}, the split is \textbf{36.28\%} on WikiText vs.\ \textbf{2.99--9.78\%} across the 16 code/agent domains (with \code{code\_facts} at \textbf{11.07\%}); for \code{skill-10}, \textbf{6.34\%} vs.\ \textbf{10.12--32.38\%} (\code{code\_facts} 11.65\%); and for \code{random-10}, \textbf{9.43\%} vs.\ \textbf{7.37--14.91\%} (\code{code\_facts} 11.27\%).
+
+\paragraph{Calibration-Blindness Warning from Named Domain Experts.}
+Cross-referencing the seven domain-specialist \code{Qwen4} experts catalogued by \citet{khare2026qwenlab} (\code{qwen-lab}, commit \code{bbb3188d}) exposes a concrete calibration hazard: because our benchmark includes arithmetic word problems (GSM8K) but no formal LaTeX mathematics, two of three named math experts (Layer~20 Expert~253 and Layer~37 Expert~225) record $\le 0.01\%$ output share (0.0\% to one decimal place; exact 0.0\% for Layer~37 Expert~225 and 0.01\% on \code{code} for Layer~20 Expert~253) across all seven calibration suites and are deleted by our exact \code{agent} cut (and \code{idle-40}/\code{60}).
+Conversely, Layer~29 Expert~234 (Python) produces 4.8\% of its layer's output on \code{code} and enters \code{skill-10}, while Layer~21 Expert~148---labeled for JSON tool calls---actually produces 14.9\% of its layer's output on \code{trivia} vs.\ 3.2\% on \code{toolcall} and is pruned by \code{trivia-10}.
+Every calibration-driven cut therefore fits only the workload distribution included during selection \citep{rasymas2026lithuanian}.
+
+\section{Certified Exact Cuts, BF16 Router Ties, and Real-Session Longevity}
+\label{sec:sessions}
+
+We now turn from approximate ratio-ranked cuts to \emph{bit-exact} expert removal: which cuts leave every intermediate and final bit unchanged, how BF16 router rounding threatens cross-engine exactness, and how long a benchmark-exact cut actually lasts during live multi-turn agent trajectories.
+
+\subsection{Kernel-Certified Single-Text and Narrow-Agent Exact Cuts}
+\label{sec:exact_cuts}
+Using the packed 32-token bit-arithmetic checker of Section~\ref{sec:trimming_theory} (\code{MsrProbe.Packed}, \code{Strip}, \code{Rounded}), we generated and kernel-checked whole-text routing certificates across 88 prompts in two sparse MoEs (Table~\ref{tab:exact_certs}):
+\begin{itemize}
+  \item \emph{\code{Qwen4-35B-A3B} common narrow-agent cut (\code{MsrProbe.Qwen4Agent}, 60 texts, BF16-safe $46/1024$ slack):} Removing the same \textbf{611/10{,}240 experts (5.97\%)} preserves every single bit across all \textbf{60/60} narrow-agent benchmark prompts (40~\code{lookup}, 10~\code{toolcall}, 10~\code{planning}; 7{,}507 total prefix-plus-text token positions across 40 layers). Lean's kernel certifies both \code{all\_ok} (all 8 chosen experts strictly lead every cut expert by at least $46/1024 \approx 0.0449$, smallest observed gap $0.0480$) and \code{in\_range} (all bounds inside $[-8,8]$), triggering \code{Text.exact\_rounded} for BF16 routers.
+  \item \emph{\code{Qwen4-35B-A3B} per-text cuts (\code{MsrProbe.Qwen4Own}, 14 texts, BF16-safe $46/1024$ slack):} Allowing an individualized cut per prompt (two prompts from each of seven suites; 2{,}054 tokens) certifies removal of \textbf{3{,}231--5{,}410 experts (31.6--52.8\%)} with 14/14 bit-identical C++20 replays (smallest gap $0.0469$). However, these cuts do not transfer: across all $14 \times 13 = 182$ off-diagonal prompt pairs, \textbf{0/182} remain bit-identical (first-choice token agreement drops to 71.2--85.3\%).
+  \item \emph{\code{OLMoE-1B-7B-0924} per-text cuts (\code{MsrProbe.OlmoeOwn}, 14 texts, non-BF16 $14/1024$ slack):} Because \code{OLMoE} has only 64 experts per layer ($k=8$), single-text cuts shrink to \textbf{22--154 experts (2.1--15.0\%)} across 2{,}080 tokens (14/14 bit-identical in C++20; 0/182 cross-text exact; 89.1--98.5\% first-choice agreement). Critically, the stage-one \code{OLMoE} certificates use a slack of $14/1024 \approx 0.0137$ (smallest gap $0.0159$), which certifies binary32 machines within $7/1024$ (\code{Text.exact}) and is \emph{not} wide enough for BF16 rounding. Moreover, \code{OLMoE} admits \textbf{no} common cut on the narrow-agent benchmark: every one of its 1{,}024 experts is activated within ${\sim}1{,}000$ cumulative tokens (Figure~\ref{fig:exact_cuts_sessions}b).
+\end{itemize}
+
+\begin{table}[tbp]
+\centering
+\caption{Kernel-checked whole-text exact-cut certificates (Tier~1 Lean~4.37.0 \code{decide +kernel} + Tier~3 C++20 bit comparison). Note the strict slack split: 74 \code{Qwen4} texts carry BF16-safe $46/1024$ slack (\code{in\_range} proved), whereas 14 \code{OLMoE} texts carry non-BF16 $14/1024$ slack.}
+\label{tab:exact_certs}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llrrrlrr@{}}
+\toprule
+\textbf{Module} & \textbf{Model \& Scope} & \textbf{Texts} & \textbf{Tokens} & \textbf{Experts Cut} & \textbf{Gap / Slack} & \textbf{BF16 Safe} & \textbf{Changed} \\
+\midrule
+\code{Qwen4Agent} & \code{Qwen4}, common   & 60 & 7{,}507 & 611 (5.97\%) & $0.0480 / 0.0449$ & Yes ($46/1024$) & 0/60 \\
+\code{Qwen4Own}   & \code{Qwen4}, per-text & 14 & 2{,}054 & 3{,}231--5{,}410 (31.6--52.8\%) & $0.0469 / 0.0449$ & Yes ($46/1024$) & 0/14\textsuperscript{\dag} \\
+\code{OlmoeOwn}   & \code{OLMoE}, per-text & 14 & 2{,}080 & 22--154 (2.1--15.0\%) & $0.0159 / 0.0137$ & No ($14/1024$) & 0/14\textsuperscript{\dag} \\
+\bottomrule
+\end{tabular}
+\smallskip
+\begin{minipage}{\textwidth}\scriptsize
+\textsuperscript{\dag}Per-text cuts preserve 14/14 target texts bit-identically, but 0/182 off-diagonal prompt pairs remain exact (first-choice agreement 71.2--85.3\% on \code{Qwen4}, 89.1--98.5\% on \code{OLMoE}). Both \code{Qwen4} modules prove \code{in\_range} on $[-8,8]$.
+\end{minipage}
+\end{table}
+
+\paragraph{Held-Out Benchmark Fragility and Role-Specific Cuts.}
+Even within our own short-text benchmark, zero-margin exact cuts generalize poorly to unseen prompts.
+Choosing the unused-expert cut on Split~1 of \code{Qwen4}'s narrow-agent suites (167 texts, 5{,}253 tokens) removes 8.84\% of experts but breaks \textbf{86/170 (50.6\%)} held-out Split~2 texts---including \textbf{20/20} \code{toolcall} and \textbf{16/16} \code{planning} prompts (246/5{,}458 tokens collide).
+Widening calibration to all non-trivia suites (285 texts, 13{,}531 tokens) shrinks the unused cut to 1.86\% yet still breaks 42/287 held-out texts (74/13{,}525 tokens).
+Partitioning by agent role (cf.\ DEP \citep{koo2026dep}) leaves larger per-role unused pools at equal token budget (996 tokens: 1{,}682--4{,}280 unused experts vs.\ 1{,}221 pooled across all six roles), but Split-1 per-role exact cuts collide on 16.8\% (\code{lookup}) to 80.8\% (\code{planning}) of Split-2 tokens, leaving 0/20 \code{reasoning}, 0/20 \code{toolcall}, 0/20 \code{code}, 0/16 \code{planning}, and 0/20 \code{chat} held-out texts exact.
+Requiring a wider router-score safety margin $d$ on Split~1 reduces held-out benchmark failures smoothly: at $d=0.25$ (3.91\% cut on Split~1), 10/170 (5.9\%) held-out texts break (7/337 leave-one-out); at $d=0.50$ (1.50\% cut on Split~1; 123 experts [1.20\%] on all 337 texts), \textbf{0/170} held-out texts and \textbf{0/337} leave-one-out texts break (95\% upper bound 2.21\%, consistent with scenario-theory bounds \citep{calafiore2006scenario} under i.i.d.\ draws).
+Section~\ref{sec:real_sessions} demonstrates why this apparent in-distribution safety collapses under real distribution shift.
+
+\subsection{Empirical BF16 Router Ties and Softmax-Over-All Weight Drift}
+\label{sec:bf16_empirical}
+To quantify the operational reach of \code{MsrProbe.Ties} and \code{MsrProbe.Rounded}, we analyzed all \textbf{479{,}920} \code{Qwen4-35B-A3B} router decisions recorded during Dual-ISA certification via \code{router.py} (11{,}998 tokens $\times$ 40 layers; Table~\ref{tab:router_bf16}):
+\begin{enumerate}
+  \item \emph{Ubiquitous BF16 rank-8/9 ties:} In IEEE binary32, only \textbf{2 / 479{,}920} router decisions tie at the rank-8/9 boundary. After rounding router logits to BF16, however, \textbf{158{,}438 / 479{,}920 choices (33.01\%; layer range 25.6--43.4\%)} exhibit an exact rank-8/9 tie, and \textbf{11{,}998 / 11{,}998 tokens (100.0\%)} encounter a tie in at least one layer, independently reproducing the 32.29\% tie rate reported by \citet{west2026autohalo}. Because the 8th chosen score lies in $[-5.444, -1.539]$, BF16 spacing reaches $1/32$ throughout the active boundary. By \code{MsrProbe.every\_choice\_iff}, no BF16-score router can guarantee cross-library exactness on any token unless tie-breaking is fixed or routing runs in binary32.
+  \item \emph{Router-row deletion breaks renormalized weights:} Deleting the router rows of never-chosen cut experts---even on certified texts where every top-8 expert choice stays identical---alters at least one of the 8 renormalized weights in \textbf{98.7\%} of binary32 softmax-over-all decisions (only 5{,}743 / 442{,}480 [1.30\%] common-cut and 1{,}064 / 82{,}160 [1.30\%] per-text choices keep all 8 bits) and in \textbf{97.5\%} of BF16 softmax-over-all decisions (10{,}929 / 442{,}480 [2.47\%] and 2{,}040 / 82{,}160 [2.48\%]), confirming \citet{marosi2026compiling} and \code{MsrProbe.drift}. Computing softmax in binary32 and rounding the resulting weights to BF16 restores bit-identity on 99.992--99.996\% of choices (still failing on 36/442{,}480 and 3/82{,}160 choices), whereas computing softmax strictly over the 8 chosen experts---or masking cut experts while retaining their router rows---preserves 100.0\% of bits identically.
+\end{enumerate}
+
+\begin{table}[tbp]
+\centering
+\caption{Empirical BF16 router-tie incidence and softmax-renormalization weight preservation on \code{Qwen4-35B-A3B} (live Dual-ISA \code{certify-qwen4-r10}: 11{,}998 tokens, 479{,}920 total choices; offline Tier~2 archive covers 2 texts / 8{,}360 choices).}
+\label{tab:router_bf16}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}X r r @{}}
+\toprule
+\textbf{Router Regime (All 8 Chosen Weights Bit-Identical After Deleting Cut Rows)} & \textbf{Common (442{,}480)} & \textbf{Per-Text (82{,}160)} \\
+\midrule
+Softmax over all 256 experts in binary32, then renormalize & 5{,}743 (1.30\%) & 1{,}064 (1.30\%) \\
+Softmax over all 256 experts in BF16, then renormalize & 10{,}929 (2.47\%) & 2{,}040 (2.48\%) \\
+Softmax over all 256 experts in binary32, then round weights to BF16 & 442{,}444 (99.992\%) & 82{,}157 (99.996\%) \\
+Softmax over the 8 chosen experts only (or keep router rows and mask choice) & 442{,}480 (100.00\%) & 82{,}160 (100.00\%) \\
+\bottomrule
+\end{tabularx}
+\smallskip
+\begin{minipage}{\textwidth}\scriptsize
+\emph{Rank-8/9 ties across all 479{,}920 choices:} 2 in binary32 vs.\ \textbf{158{,}438 (33.01\%)} in BF16 (layer range 25.6--43.4\%); all 11{,}998/11{,}998 tokens (100\%) encounter a BF16 tie in at least one layer.
+\end{minipage}
+\end{table}
+
+\subsection{The Real-Session Longevity Negative Law, Good--Turing Forecasts, and Caching}
+\label{sec:real_sessions}
+To test whether benchmark-certified exact cuts survive real agent execution, we analyzed integer expert-selection traces (\code{recorded/routes\_qwen4.npz}; no user text or PII) from \textbf{10 real multi-turn \code{Qwen4-35B-A3B} agent sessions} spanning 8 distinct software/tool tasks (\textbf{16{,}573 tokens}) plus 32 chat replies.
+Figure~\ref{fig:exact_cuts_sessions} and Table~\ref{tab:sessions_caching} establish a sharp empirical negative law against static whole-session exact pruning:
+\begin{enumerate}
+  \item \emph{Rapid expert exhaustion:} Across the 16{,}573 real agent tokens, the fraction of never-chosen experts decays steadily from 83.92\% at 10 tokens to 49.77\% at 100 tokens, 12.68\% at 1{,}000 tokens, 2.21\% at 10{,}000 tokens, and just \textbf{1.63\% (167/10{,}240)} at 16{,}573 tokens---falling further to \textbf{78/10{,}240 (0.76\%)} once the 32 chat replies are included.
+  \item \emph{Benchmark-certified cuts fail almost immediately in live work:} On the 10 real sessions, the 611-expert \code{agent} cut certified bit-identical on 60/60 benchmark texts collides with \textbf{15{,}769 / 16{,}573 tokens (95.15\%)}, surviving a median of only \textbf{4.0 tokens} before first touch. Every approximate benchmark cut collides even faster: \code{trivia-1} touches 65.5\% of session tokens (median 0 tokens), \code{trivia-3} 92.9\%, \code{trivia-10} 99.9\%, and \code{skill-10}/\code{idle-40}/\code{idle-60}/\code{random-10} 100.0\%.
+  \item \emph{Wide safety margins pass in-distribution checks yet fail out-of-distribution:} Even cutting only experts trailing by router-score margin $d = 0.50$ across all 337 narrow-agent benchmark texts (123 experts, 1.20\%)---which broke \textbf{0/170} held-out benchmark texts---still collides on \textbf{42.00\%} of real session tokens (median 29.0 exact tokens, \textbf{0/10} sessions untouched). At $d=0.75$ (48 experts, 0.47\%), 18.58\% of tokens collide (1/10 sessions untouched); even at $d=1.00$ (13 experts, 0.13\%), 4.99\% of tokens still collide (1/10 sessions untouched).
+  \item \emph{Even oracle-domain least-used cuts collapse above 1--2\%:} Cutting the least-used experts selected on the \emph{other} real agent tasks and 32 chats gives a median exact lifetime of 472 tokens at 1\% cut (0.20\% tokens hit), dropping sharply to \textbf{27 tokens} at 2\% cut (3.16\% hit), \textbf{5 tokens} at 5\% cut (30.37\% hit), and \textbf{0 tokens} at $\ge 10\%$ cut (73.79\% hit at 10\%, 98.08\% at 20\%, 100.0\% at 50\%).
+  \item \emph{Good--Turing unseen-expert forecasting:} Treating each expert activation as species discovery \citep{good1953population}, the unseen-expert collision rate after $N$ observed tokens is estimated by $n_1 / N$, where $n_1$ is the count of experts activated by exactly one token so far, yielding predicted mean wait $N / n_1$. Averaged across 200 random text orderings, after $N = 2{,}035$ agent tokens ($n_1 = 357$, 668 unused), Good--Turing predicts \textbf{8.5} tokens vs.\ \textbf{8.5} observed; after $N = 6{,}026$ ($n_1 = 152$, 308 unused), \textbf{40.3} predicted vs.\ \textbf{29.6} observed; and after $N = 10{,}844$ ($n_1 = 81$, 208 unused), \textbf{135.3} predicted vs.\ \textbf{103.0} observed (on chats at $10{,}163.5$ tokens: \textbf{187.4} predicted vs.\ \textbf{220.9} observed). Thus practitioners can forecast static exact-cut exhaustion online directly from singleton counts.
+  \item \emph{Exact dynamic residency caching dominates static cuts:} Rather than permanently pruning experts, consider keeping all 10{,}240 experts on storage while holding a fixed fraction resident in RAM (each token activates $40 \times 8 = 320$ experts, with zero bits changed). At \textbf{50\% expert residency} (Table~\ref{tab:sessions_caching}), a static cross-task subset incurs \textbf{48.31} loads/token, simple Least-Recently-Used (LRU) eviction cuts this by $2.43\times$ to \textbf{19.92} loads/token, and Belady's offline optimum \citep{belady1966replacement} reaches \textbf{7.72} loads/token (a further $2.58\times$ headroom for learned/prompt-aware prefetchers \citep{bacon2026eviction,angelopoulos2025cache}). Each NVFP4 \code{Qwen4} expert stores $3 \times 2048 \times 512 = 3{,}145{,}728$ weights in 16-weight 9-byte blocks, i.e., exactly $1{,}769{,}472\text{ B} = 1{,}728.00\text{ KiB} = 1.6875\text{ MiB}$ ($1.77\text{ MB}$ decimal). Thus 50\% residency requires $35.25\text{ MB/token}$ ($33.62\text{ MiB/token}$) under LRU and $13.66\text{ MB/token}$ ($13.03\text{ MiB/token}$) under Belady---a calculated (not wall-clock measured) transfer time of ${\sim}5.0\text{ ms}$ and ${\sim}2.0\text{ ms}$ per token on a 7~GB/s NVMe SSD, with zero output drift.
+\end{enumerate}
+
+% --- Embedded Figure 2 ---
+\begin{figure}[htbp]
+\centering
+\definecolor{okBlue}{HTML}{0072B2}%
+\definecolor{okGreen}{HTML}{009E73}%
+\definecolor{okOrange}{HTML}{E69F00}%
+\definecolor{okRed}{HTML}{D55E00}%
+\definecolor{okPurple}{HTML}{CC79A7}%
+\definecolor{okSky}{HTML}{56B4E9}%
+\begin{tikzpicture}[
+  font=\sffamily\fontsize{7.0}{8.4}\selectfont,
+  x=1cm, y=1cm,
+  every node/.style={inner sep=0pt},
+  sm/.style={font=\sffamily\fontsize{6.3}{7.5}\selectfont},
+  ti/.style={font=\sffamily\fontsize{5.6}{6.8}\selectfont},
+  ax/.style={draw=black!75, line width=0.55pt},
+  grid/.style={draw=black!12, line width=0.35pt}
+]
+% ==================== PANEL (a): Certified Exact Cuts vs Real-Session Collision ====================
+\node[anchor=north west] at (0.00, 8.85) {\textbf{(a) Certified exact cuts vs.\ real-session collision} \textnormal{(Qwen4)}};
+
+\draw[draw=okGreen!65!black, fill=okGreen!6, rounded corners=1.5pt, line width=0.5pt] (0.05, 6.70) rectangle (7.65, 8.32);
+\node[sm, text=okGreen!65!black, anchor=north west] at (0.20, 8.21) {\textbf{Kernel-certified bit-identical cuts (0 changed bits in C++20)}};
+\node[ti, anchor=west, text width=7.25cm, align=left] at (0.20, 7.82) {\textbf{Qwen4 common:} \textbf{611/10{,}240} (6.0\%) $\rightarrow$ \textbf{60/60} exact (7{,}507 tok, BF16 46/1024)};
+\node[ti, anchor=west, text width=7.25cm, align=left] at (0.20, 7.42) {\textbf{Qwen4 per-text:} 31.6--52.8\% cut $\rightarrow$ \textbf{14/14} exact (2{,}054 tok; \textbf{0/182} cross-text)};
+\node[ti, anchor=west, text width=7.25cm, align=left] at (0.20, 7.02) {\textbf{OLMoE per-text:} 2.1--15.0\% cut $\rightarrow$ \textbf{14/14} exact (2{,}080 tok; 14/1024 non-BF16)};
+
+\draw[ax] (0.95, 1.35) rectangle (7.65, 6.18);
+\foreach \p/\yp in {0/1.350, 25/2.558, 50/3.765, 75/4.973, 100/6.180} {
+  \draw[grid] (0.95, \yp) -- (7.65, \yp);
+  \draw[ax] (0.87, \yp) -- (0.95, \yp);
+  \node[sm, anchor=east] at (0.80, \yp) {\p\%};
+}
+\node[sm, rotate=90] at (0.18, 3.765) {Break / collision rate (\%)};
+
+\foreach \xc/\lbl/\subA/\subB/\bp/\blbl/\sp/\slbl in {
+  1.62/{unused / agent}/{S1: 8.8\%}/{611 (6.0\%)}/50.6/{50.6\%}/95.1/{95.1\%},
+  2.96/{$d{=}0.25$}/{S1: 3.9\%}/{314 (3.1\%)}/5.9/{5.9\%}/76.2/{76.2\%},
+  4.30/{$d{=}0.50$}/{S1: 1.5\%}/{123 (1.2\%)}/0.0/{0.0\%}/42.0/{42.0\%},
+  5.64/{$d{=}0.75$}/{S1: 0.7\%}/{48 (0.5\%)}/0.0/{0.0\%}/18.6/{18.6\%},
+  6.98/{$d{=}1.00$}/{S1: 0.2\%}/{13 (0.1\%)}/0.0/{0.0\%}/5.0/{5.0\%}
+} {
+  \fill[okSky!90!black] ({\xc-0.44}, 1.350) rectangle ({\xc-0.03}, {1.350 + 0.0483*\bp});
+  \draw[okBlue!80!black, line width=0.4pt] ({\xc-0.44}, 1.350) rectangle ({\xc-0.03}, {1.350 + 0.0483*\bp});
+  \node[ti, text=okBlue!85!black, anchor=south] at ({\xc-0.28}, {1.350 + 0.0483*\bp + 0.08}) {\blbl};
+  \fill[okRed!88] ({\xc+0.03}, 1.350) rectangle ({\xc+0.44}, {1.350 + 0.0483*\sp});
+  \draw[okRed!75!black, line width=0.4pt] ({\xc+0.03}, 1.350) rectangle ({\xc+0.44}, {1.350 + 0.0483*\sp});
+  \node[ti, text=okRed!85!black, anchor=south] at ({\xc+0.24}, {1.350 + 0.0483*\sp + 0.08}) {\textbf{\slbl}};
+  \node[sm, anchor=north] at (\xc, 1.24) {\lbl};
+  \node[ti, text=okBlue!85!black, anchor=north] at (\xc, 0.96) {\subA};
+  \node[ti, text=okRed!85!black, anchor=north] at (\xc, 0.72) {\subB};
+}
+\node[sm, anchor=north] at (4.30, 0.42) {Cut margin $d$ (blue: Split-1 \%; red: all-337 experts)};
+
+\draw[draw=black!25, fill=white, rounded corners=1.2pt, line width=0.4pt] (3.70, 5.26) rectangle (7.58, 6.10);
+\fill[okSky!90!black] (3.81, 5.77) rectangle (4.05, 5.96);
+\node[ti, anchor=west] at (4.14, 5.865) {Split-1 cuts: held-out broken (170)};
+\fill[okRed!88] (3.81, 5.40) rectangle (4.05, 5.59);
+\node[ti, anchor=west] at (4.14, 5.495) {All-337 cuts: session hit (16{,}573)};
+
+\node[ti, text=okRed!80!black, fill=white, draw=okRed!50, rounded corners=1.2pt, inner sep=2pt, align=center] at (5.92, 4.35)
+  {$d{=}0.50$: \textbf{0/170} bench broken,\\yet \textbf{42.0\%} session tok hit};
+\draw[okRed!75!black, line width=0.5pt, -{Latex[length=1.1mm, width=0.9mm]}] (5.25, 3.92) -- (4.79, 3.12);
+
+% ==================== PANEL (b): Unused-Expert Survival vs Token Budget ====================
+\node[anchor=north west] at (8.30, 8.85) {\textbf{(b) Unused-expert decay vs.\ token budget}};
+
+\draw[ax] (9.25, 2.65) rectangle (15.85, 8.20);
+
+\foreach \p/\yp in {0/2.650, 25/4.038, 50/5.425, 75/6.813, 100/8.200} {
+  \draw[grid] (9.25, \yp) -- (15.85, \yp);
+  \draw[ax] (9.17, \yp) -- (9.25, \yp);
+  \node[sm, anchor=east] at (9.10, \yp) {\p\%};
+}
+\node[sm, rotate=90] at (8.46, 5.425) {Experts unused by any token (\%)};
+
+\foreach \lbl/\xp in {10/9.250, 100/11.083, {1{,}000}/12.917, {10{,}000}/14.750} {
+  \draw[grid] (\xp, 2.65) -- (\xp, 8.20);
+  \draw[ax] (\xp, 2.57) -- (\xp, 2.65);
+  \node[sm, anchor=north] at (\xp, 2.49) {\lbl};
+}
+\node[sm, anchor=north] at (12.55, 2.14) {Cumulative tokens read ($\log_{10}$ scale)};
+
+\draw[okGreen, line width=1.4pt]
+  (9.250, 5.086) -- (10.125, 3.745) -- (11.083, 2.878) -- (11.958, 2.674) -- (12.917, 2.650) -- (15.800, 2.650);
+\foreach \xp/\yp in {9.250/5.086, 10.125/3.745, 11.083/2.878, 11.958/2.674, 12.917/2.650} {
+  \fill[okGreen] (\xp, \yp) circle (1.55pt);
+}
+\node[ti, text=okGreen!75!black, fill=white, inner sep=1pt, align=center] at (11.18, 3.72) {OLMoE: \textbf{0.0\%}\\at $\sim$1{,}000 tok};
+\draw[okGreen!75!black, line width=0.45pt, -{Latex[length=1.0mm, width=0.8mm]}] (11.62, 3.46) -- (12.86, 2.71);
+
+\draw[okBlue, line width=1.4pt]
+  (9.250, 7.387) -- (10.125, 6.771) -- (11.083, 5.523) -- (11.958, 4.237) -- (12.917, 3.243) -- (13.792, 2.910) -- (14.750, 2.781) -- (15.543, 2.739);
+\foreach \xp/\yp in {9.250/7.387, 10.125/6.771, 11.083/5.523, 11.958/4.237, 12.917/3.243, 13.792/2.910, 14.750/2.781, 15.543/2.739} {
+  \fill[okBlue] (\xp, \yp) circle (1.55pt);
+}
+
+\draw[okRed, line width=1.35pt, dash pattern=on 3.2pt off 1.5pt]
+  (9.250, 7.308) -- (10.125, 6.548) -- (11.083, 5.412) -- (11.958, 4.197) -- (12.917, 3.354) -- (13.792, 2.955) -- (14.750, 2.773) -- (15.152, 2.740);
+\foreach \xp/\yp in {9.250/7.308, 10.125/6.548, 11.083/5.412, 11.958/4.197, 12.917/3.354, 13.792/2.955, 14.750/2.773, 15.152/2.740} {
+  \fill[okRed] (\xp, \yp) ++(-1.45pt,-1.45pt) rectangle ++(2.9pt,2.9pt);
+}
+\node[ti, text=okRed!85!black, fill=white, inner sep=0.8pt, anchor=south east] at (15.76, 3.26) {1.63\% (167/10{,}240)};
+\draw[okRed!80!black, line width=0.45pt, -{Latex[length=1.0mm, width=0.8mm]}] (15.15, 3.20) -- (15.15, 2.82);
+
+\draw[draw=black!25, fill=white, rounded corners=1.2pt, line width=0.4pt] (11.55, 6.76) rectangle (15.74, 8.08);
+\draw[okBlue, line width=1.3pt] (11.68, 7.82) -- (12.12, 7.82);
+\fill[okBlue] (11.90, 7.82) circle (1.5pt);
+\node[ti, anchor=west] at (12.22, 7.82) {Qwen4 benchmark (27{,}056 tok)};
+\draw[okRed, line width=1.3pt, dash pattern=on 3pt off 1.5pt] (11.68, 7.42) -- (12.12, 7.42);
+\fill[okRed] (11.90, 7.42) ++(-1.4pt,-1.4pt) rectangle ++(2.8pt,2.8pt);
+\node[ti, anchor=west] at (12.22, 7.42) {Qwen4 real sessions (16{,}573 tok)};
+\draw[okGreen, line width=1.3pt] (11.68, 7.02) -- (12.12, 7.02);
+\fill[okGreen] (11.90, 7.02) circle (1.5pt);
+\node[ti, anchor=west] at (12.22, 7.02) {OLMoE benchmark (37{,}381 tok)};
+
+\draw[draw=black!30, fill=black!2, rounded corners=1.5pt, line width=0.45pt] (8.35, 0.16) rectangle (15.85, 1.80);
+\node[sm, anchor=north west, text width=7.25cm, align=left] at (8.48, 1.71) {\textbf{Lifetime forecast \& exact caching (10 real Qwen4 sessions)}};
+\node[ti, anchor=north west, text width=7.25cm, align=left] at (8.48, 1.38)
+  {\textbf{Good--Turing (10{,}844 tok, 208 unused):} \textbf{135} pred vs.\ \textbf{103} obs (chats 187/221).\\[2.5pt]
+   \textbf{50\% residency (0 pruned, exact):} Belady \textbf{7.7} $\cdot$ LRU \textbf{19.9} $\cdot$ Fixed \textbf{48.3} loads/tok.\\[2.5pt]
+   {\color{black!70}Static 50\% cut hits \textbf{100\%} of session tokens (2\% least-used: median 27 tok).}};
+\end{tikzpicture}
+\caption{\textbf{Kernel-certified exact cuts and the real-session longevity negative law.} \textbf{(a)}~Summary of kernel-certified bit-identical cuts (top) and held-out benchmark break rate vs.\ real agent-session token collision rate on \texttt{Qwen4-35B-A3B} across router-score safety margins $d$. Blue bars evaluate Split-1 half-sample cuts ($d{=}0$ zero-margin \texttt{unused} cut of 8.84\% [905 experts] at the leftmost tick; 3.91\%--0.21\% for $d{=}0.25$--$1.00$) on the 170 held-out Split-2 texts, whereas red bars evaluate the narrower all-337-text cuts (\texttt{agent} at $d{=}46/1024$: 611 experts [6.0\%]; 314--13 experts [3.1\%--0.1\%] for $d{=}0.25$--$1.00$) on the 16{,}573 real agent-session tokens: at $d{=}0.50$, 0/170 benchmark texts fail while 42.0\% of real-session tokens still require a removed expert (95.1\% for the 611-expert \texttt{agent} cut). \textbf{(b)}~Fraction of experts unused by any token vs.\ cumulative token budget ($\log_{10}$ scale): \texttt{OLMoE-1B-7B} exhausts all 1{,}024 experts by ${\sim}1{,}000$ tokens, while \texttt{Qwen4-35B-A3B} falls to 1.63\% unused (167/10{,}240) across 16{,}573 real agent tokens, matching Good--Turing forecasts and favoring dynamic residency caching (Belady~7.7, LRU~19.9 vs.\ fixed~48.3 loads/token at 50\% residency) over static exact pruning.}
+\label{fig:exact_cuts_sessions}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\caption{Good--Turing unseen-expert wait forecasts (left, 200 random orderings; 198 valid in the final Chats row) and exact dynamic expert residency caching (right, loads per token out of 320 active experts, zero pruning) across the 10 real \code{Qwen4-35B-A3B} agent sessions (16{,}573 tokens).}
+\label{tab:sessions_caching}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lrrrrr|rrrr@{}}
+\toprule
+\multicolumn{6}{@{}c|}{\textbf{Good--Turing Unseen-Expert Wait (Tokens)}} & \multicolumn{4}{c@{}}{\textbf{Exact Residency Loads / Token}} \\
+\textbf{Trace} & \textbf{Watched} & \textbf{Unused} & \textbf{Seen $1\times$} & \textbf{Pred.} & \textbf{Obs.} & \textbf{RAM} & \textbf{Belady} & \textbf{LRU} & \textbf{Fixed} \\
+\midrule
+Agent &  2{,}035 & 668 & 357 &   8.5 &   8.5 & 25\% & 29.55 & 64.66 & 126.32 \\
+Agent &  6{,}026 & 308 & 152 &  40.3 &  29.6 & 50\% &  7.72 & 19.92 &  48.31 \\
+Agent & 10{,}844 & 208 &  81 & 135.3 & 103.0 & 60\% &  4.24 & 11.74 &  30.39 \\
+Chats &  2{,}188 & 459 & 225 &  10.7 &  25.8 & 80\% &  0.79 &  2.44 &   8.01 \\
+Chats &  5{,}217 & 180 &  87 &  62.3 &  84.7 & 90\% &  0.16 &  0.54 &   1.87 \\
+Chats & 10{,}164 & 114 &  55 & 187.4 & 220.9 & \multicolumn{4}{l@{}}{\scriptsize ($1\text{ expert} = 1{,}728\text{ KiB} = 1.6875\text{ MiB}$)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verification Architecture, Anti-Inflation Accounting, and Trust Boundaries}
+\label{sec:verification}
+
+Because this paper combines pure-\code{Init} formal proofs, exact-integer Python replay, and deterministic C++20 model execution, we enforce an explicit three-tier trust boundary (Figure~\ref{fig:architecture_tcb}) and strict SHA-256-deduplicated theorem accounting.
+
+\subsection{Exact Anti-Inflation Lean 4.37.0 Theorem Accounting}
+Both Lean packages (\code{repro/lean/trim} for \code{MsrTrim} and \code{repro/lean/probe} for \code{MsrProbe}) pin \code{leanprover/lean4:v4.37.0} (commit \code{8ace68f13a4e}) with an empty dependency list (\code{packages = []}) in \code{lake-manifest.json}: zero Mathlib, external dependencies, \code{sorry}, custom \code{axiom}, \code{native\_decide}, \code{bv\_decide}, \code{unsafe}, \code{partial}, or \code{Float}.
+Every audited theorem depends solely on subsets of Lean's three standard axioms \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}.
+
+Summing \code{lean/trim/Audit.lean} (170 appearances) and \code{lean/probe/Audit.lean} (178 appearances) would produce an inflated count of 348.
+Exact SHA-256 deduplication removes precisely \textbf{109 cross-package duplicates}---68 verbatim \code{CertEdit.*} theorems copied into both packages plus 41 \code{MsrTrim.*} theorems (\code{Cert}, \code{Network}, \code{Route}, \code{Worlds}) imported verbatim into \code{MsrProbe}---leaving \textbf{239 distinct public audited theorems across 28 distinct library modules}:
+\begin{itemize}
+  \item \textbf{68 verbatim imported \code{CertEdit.*} theorems (6 modules):} \code{Edit} (8), \code{Field} (22), \code{Greedy} (2), \code{Norm} (9), \code{Sum} (19), and \code{Top1} (8), 100\% SHA-256 byte-identical to our published NVFP4 compilation and weight-editing archive \citep{crick2026nvfp4compiler} (Version DOI \doi{10.5281/zenodo.25734298}, Concept DOI \doi{10.5281/zenodo.25734297}). Note that $348 - 171 = 177$ is the excess of naive appearances over \emph{genuinely new} theorems, whereas $348 - 239 = 109$ is the exact cross-package duplicate count.
+  \item \textbf{171 genuinely new theorems (22 modules):} \textbf{102} core theory theorems in \code{MsrTrim.*} across 11 modules, \textbf{57} probe-theory and packed-checker theorems across 5 modules (\code{MsrProbe.Choice}, \code{Packed}, \code{Strip}, \code{Rounded}, \code{Ties}), and \textbf{12} kernel-evaluated model-certificate and share-floor theorems across 6 generated \code{MsrProbe} data modules (Table~\ref{tab:lean_accounting}).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\definecolor{okBlue}{HTML}{0072B2}%
+\definecolor{okGreen}{HTML}{009E73}%
+\definecolor{okOrange}{HTML}{E69F00}%
+\definecolor{okRed}{HTML}{D55E00}%
+\definecolor{okPurple}{HTML}{CC79A7}%
+\definecolor{okSky}{HTML}{56B4E9}%
+\begin{tikzpicture}[
+  font=\sffamily\fontsize{6.9}{8.2}\selectfont,
+  x=1cm, y=1cm,
+  every node/.style={inner sep=0pt},
+  sm/.style={font=\sffamily\fontsize{6.0}{7.2}\selectfont},
+  ti/.style={font=\sffamily\fontsize{5.30}{6.45}\selectfont},
+  box/.style={rounded corners=2pt, line width=0.6pt},
+  arr/.style={draw=black!65, line width=0.6pt, -{Latex[length=1.4mm, width=1.1mm]}}
+]
+% ==================== PANEL (a): Anti-Inflation Pure-Init Lean 4.37.0 Architecture ====================
+\node[anchor=north west] at (0.00, 9.75) {\textbf{(a) Anti-inflation Lean 4.37.0 architecture} \textnormal{(pure \texttt{Init}, 0 Mathlib)}};
+
+\draw[box, draw=okBlue!75!black, fill=okBlue!7] (0.05, 8.15) rectangle (7.90, 9.30);
+\node[sm, text=okBlue!80!black, anchor=north west, text width=7.55cm, align=left] at (0.20, 9.18)
+  {\textbf{Exact SHA-256-deduplicated theorem accounting (no naive summing)}};
+\node[ti, anchor=north west, text width=7.55cm, align=left] at (0.20, 8.85)
+  {\textbf{348} Audit appearances (170 \texttt{MsrTrim} + 178 \texttt{MsrProbe}) $\mathbf{-}$ \textbf{109} cross-package duplicates (68 \texttt{CertEdit.*} + 41 \texttt{MsrTrim.*}) $\mathbf{=}$ \textbf{239 distinct public theorems} (28 modules): \textbf{68 verbatim imported} + \textbf{171 genuinely new}.};
+
+\draw[box, draw=okOrange!85!black, fill=okOrange!10] (0.05, 6.20) rectangle (7.90, 7.75);
+\node[sm, text=okOrange!70!black, anchor=north west, text width=7.55cm, align=left] at (0.20, 7.64)
+  {\textbf{\texttt{MsrProbe.*} Kernel-Evaluated Data \& Certs} \textnormal{(6 modules, \textbf{12 new thms})}};
+\node[ti, anchor=north west, text width=7.55cm, align=left] at (0.20, 7.30)
+  {\textbf{88 whole-text certs} (\texttt{decide +kernel}): \texttt{Qwen4Agent} (60) \& \texttt{Qwen4Own} (14, BF16 46/1024); \texttt{OlmoeOwn} (14, non-BF16 14/1024).\\[1.5pt]
+   \textbf{3 Dual-ISA share-floor banks:} \texttt{OlmoeUse} (16.87\%), \texttt{Qwen35Use} (39.50\%), regenerated \texttt{Qwen4Use} (9.78\% / 3.40\%; \emph{Glimmer 1.04M u $\rightarrow$ Tier~2}).};
+
+\draw[box, draw=okBlue!80!black, fill=okBlue!8] (0.05, 3.35) rectangle (3.94, 5.75);
+\node[sm, text=okBlue!80!black, anchor=north west, text width=3.62cm, align=left] at (0.18, 5.64)
+  {\textbf{\texttt{MsrTrim.*} Core Theory}};
+\node[ti, text=okBlue!70!black, anchor=north west, text width=3.62cm, align=left] at (0.18, 5.34)
+  {11 modules $\cdot$ \textbf{102 new thms}};
+\node[ti, anchor=north west, text width=3.62cm, align=left] at (0.18, 5.02)
+  {\textbf{Storage (44):} \texttt{Worlds}, \texttt{Agent}, \texttt{Storage}\\[1.5pt]
+   \textbf{Routing/Mass (25):} \texttt{Route}, \texttt{Network},\\
+   \texttt{Margin}, \texttt{Mass}\\[1.5pt]
+   \textbf{Dense/Span (12):} \texttt{Dense}, \texttt{Entangle}\\[1.5pt]
+   \textbf{Cert/Sharp (21):} \texttt{Cert}, \texttt{Sharp}\\
+   (4 modules reused in \texttt{MsrProbe})};
+
+\draw[box, draw=okGreen!80!black, fill=okGreen!8] (4.16, 3.35) rectangle (7.90, 5.75);
+\node[sm, text=okGreen!70!black, anchor=north west, text width=3.48cm, align=left] at (4.29, 5.64)
+  {\textbf{\texttt{MsrProbe.*} Theory/Checker}};
+\node[ti, text=okGreen!65!black, anchor=north west, text width=3.48cm, align=left] at (4.29, 5.34)
+  {5 modules $\cdot$ \textbf{57 new thms}};
+\node[ti, anchor=north west, text width=3.48cm, align=left] at (4.29, 5.02)
+  {\texttt{Choice} (10): \texttt{byRatio\_best},\\
+   \texttt{floor\_of\_gain}\\[1.5pt]
+   \texttt{Packed} (13), \texttt{Strip} (12):\\
+   32-token bit checker\\[1.5pt]
+   \texttt{Rounded} (9): BF16 46/1024 cert\\[1.5pt]
+   \texttt{Ties} (13): \texttt{route\_eq\_iff}, \texttt{drift}};
+
+\draw[box, draw=black!50, fill=black!5] (0.05, 1.80) rectangle (7.90, 2.98);
+\node[sm, text=black!85, anchor=north west] at (0.20, 2.86)
+  {\textbf{Imported \texttt{CertEdit.*} Foundation} \textnormal{(6 modules, \textbf{68 verbatim imported})}};
+\node[ti, anchor=north west, text width=7.55cm, align=left] at (0.20, 2.52)
+  {\raggedright\texttt{Edit}, \texttt{Field}, \texttt{Greedy}, \texttt{Norm}, \texttt{Sum}, \texttt{Top1} --- SHA-256 byte-identical to published companion (DOI \texttt{10.5281/zenodo.25734298}, Concept \texttt{25734297}); verbatim in both packages.};
+
+\draw[box, draw=okPurple!80!black, fill=okPurple!8] (0.05, 0.04) rectangle (7.90, 1.56);
+\node[sm, text=okPurple!75!black, anchor=north west] at (0.20, 1.46)
+  {\textbf{Dual-ISA Kernel \& Mutation Verification (\texttt{x86\_64} \& \texttt{aarch64})}};
+\node[ti, anchor=north west, text width=7.55cm, align=left] at (0.20, 1.15)
+  {\raggedright\textbf{Dual-ISA PASS:} \texttt{MsrTrim} (17 mods) \& regen.\ \texttt{MsrProbe} (21 mods, \texttt{f8d54768...}) pass \texttt{--fresh} \& Dual-ISA \texttt{nanoda} (5{,}461 / 5{,}747 decls).\\[1.5pt]
+   \textbf{Mutants (59/59):} 26 \texttt{MsrTrim} + 33 regen.\ \texttt{MsrProbe} Dual-ISA PASS (\texttt{82f6d9b9...}; 0/33 touch \texttt{Qwen4Use}).};
+
+\draw[arr] (1.98, 2.98) -- (1.98, 3.35);
+\draw[arr] (6.03, 2.98) -- (6.03, 3.35);
+\draw[arr] (3.94, 4.55) -- (4.16, 4.55);
+\draw[arr] (6.03, 5.75) -- (6.03, 6.20);
+\draw[arr] (2.40, 5.75) -- (2.40, 6.20);
+
+% ==================== PANEL (b): Explicit Three-Tier Trust Boundary (TCB) ====================
+\node[anchor=north west] at (8.30, 9.75) {\textbf{(b) Explicit three-tier trust boundary (TCB)}};
+
+\draw[box, draw=okGreen!80!black, fill=okGreen!8] (8.30, 6.56) rectangle (15.90, 9.30);
+\node[sm, text=okGreen!70!black, anchor=north west, text width=7.30cm, align=left] at (8.45, 9.18)
+  {\textbf{Tier 1 --- Pure-\texttt{Init} Lean 4.37.0 + \texttt{nanoda} Kernel Proofs}};
+\node[ti, anchor=north west, text width=7.30cm, align=left] at (8.45, 8.84)
+  {\textbf{Certified inside the kernels (standard axioms only):}\\[1.5pt]
+   $\bullet$ 239 distinct public theorems (68 imported + 171 new) across 28 modules.\\
+   $\bullet$ 88 whole-text certs (74 Qwen4 at BF16 46/1024; 14 OLMoE at non-BF16 14/1024).\\
+   $\bullet$ Dual-ISA share floors: \textbf{OLMoE} (16.87\%), regenerated \textbf{Qwen4} (9.78\% / 3.40\%, \texttt{f8d54768...}), and \textbf{Qwen3.5-2B} (39.50\%).\\[1.5pt]
+   \textbf{TCB:} Lean~4.37.0 kernel, Rust kernel \texttt{nanoda}, abstract router/step hypotheses.};
+
+\draw[box, draw=okBlue!80!black, fill=okBlue!8] (8.30, 3.35) rectangle (15.90, 6.08);
+\node[sm, text=okBlue!80!black, anchor=north west, text width=7.30cm, align=left] at (8.45, 5.96)
+  {\textbf{Tier 2 --- Exact-Integer Python Replay (Outside Lean Kernel)}};
+\node[ti, anchor=north west, text width=7.30cm, align=left] at (8.45, 5.62)
+  {\textbf{Verified with exact integers \& independent parsers:}\\[1.5pt]
+   $\bullet$ \textbf{Muse-Glimmer-1.5-30B share floor: 39.21\%} (quarter 16.57\%, 1{,}038{,}336 neurons; \textbf{exact-integer Python replay only}, NOT Lean kernel-evaluated).\\
+   $\bullet$ Matched token-summed mix controls (w/ \& w/o lookup) and 4/4 cut tables.\\
+   $\bullet$ \texttt{check\_cert.py} (88 live / 5 archived texts, 7/7 corruptions) \& \texttt{router.py} BF16 tie/weight-drift replay.\\
+   $\bullet$ Byte-exact \texttt{make\_lean.py} parity (0 diffs on \texttt{Olmoe/Qwen4/Qwen35Use}).};
+
+\draw[box, draw=okRed!80!black, fill=okRed!7] (8.30, 0.08) rectangle (15.90, 2.86);
+\node[sm, text=okRed!80!black, anchor=north west, text width=7.30cm, align=left] at (8.45, 2.74)
+  {\textbf{Tier 3 --- Deterministic C++20 IEEE-754 Engine \& Model Runs}};
+\node[ti, anchor=north west, text width=7.30cm, align=left] at (8.45, 2.40)
+  {\textbf{Empirical execution (784-LOC C++20, \texttt{-ffp-contract=off}):}\\[1.5pt]
+   $\bullet$ Arithmetic self-test (\texttt{b08fc27c8d5f7baa}) bit-identical on \texttt{x86\_64} \& \texttt{aarch64}.\\
+   $\bullet$ \textbf{5 Dual-ISA matched full model-run twins} (10 runs) + \textbf{128 single-ISA} runs (106 \texttt{x86\_64}, 22 \texttt{aarch64}); prefix vs.\ whole-text 7/7 Qwen4 \& 7/7 Glimmer.\\[1.5pt]
+   \textbf{Scope fences:} community NVFP4 checkpoints; short continuations; 40/40 contradictory \texttt{lookup} = context obedience (SHED \S5.1), not conflict-free QA.};
+
+\draw[arr] (12.10, 6.08) -- (12.10, 6.56);
+\node[ti, text=black!65, fill=white, inner sep=1pt, anchor=west] at (12.22, 6.32) {0-diff \texttt{Use.lean} \& cert bridge};
+\draw[arr] (12.10, 2.86) -- (12.10, 3.35);
+\node[ti, text=black!65, fill=white, inner sep=1pt, anchor=west] at (12.22, 3.10) {recorded \texttt{.npz} scores \& shares};
+\end{tikzpicture}
+\caption{\textbf{Anti-inflation Lean~4.37.0 proof architecture and three-tier trust boundary.} \textbf{(a)}~Exact SHA-256-deduplicated decomposition of \texttt{MsrTrim} and \texttt{MsrProbe}: subtracting 109 cross-package duplicates (68~\texttt{CertEdit.*} + 41~\texttt{MsrTrim.*}) from 348~\texttt{Audit.lean} appearances leaves 239 distinct public theorems (68 verbatim imported from DOI~\texttt{10.5281/zenodo.25734298} + 171 genuinely new). Both \texttt{MsrTrim} (all 17 modules) and the regenerated \texttt{MsrProbe} package (all 21 modules including updated \texttt{Qwen4Use.lean} at 9.78\% / 3.40\%) pass Dual-ISA (\texttt{x86\_64} and \texttt{aarch64}) \texttt{leanchecker --fresh Audit} and independent Rust kernel \texttt{nanoda} verification (5{,}461 and 5{,}747 declarations; regenerated \texttt{MsrProbe} digest \texttt{f8d54768...}), alongside 59/59 Dual-ISA localized mutants (26 \texttt{MsrTrim} + 33 regenerated \texttt{MsrProbe} settled bit-identically across \texttt{x86\_64} [150.8~s] and \texttt{aarch64} [158.2~s], digest \texttt{82f6d9b9...}; 0/33 touch \texttt{Qwen4Use.lean}). \textbf{(b)}~Explicit separation of Tier~1 (Lean/\texttt{nanoda} kernels), Tier~2 (exact-integer Python replay outside Lean, including the 39.21\% \texttt{Muse-Glimmer} floor), and Tier~3 (deterministic C++20 model runs: 5 Dual-ISA twins + 128 single-ISA runs).}
+\label{fig:architecture_tcb}
+\end{figure}
+
+\subsection{Cross-Architecture Receipts, Regenerated \code{Qwen4Use.lean}, and Negative Controls}
+\label{sec:receipts}
+Table~\ref{tab:lean_accounting} records all Dual-ISA receipts (pinned \code{Init} digest \code{b169f478e142}..\code{75602c5c}), including the settled Dual-ISA verification of the regenerated \code{MsrProbe/Qwen4Use.lean}:
+\begin{itemize}
+  \item \emph{Settled Dual-ISA verification pairs:} All three \code{MsrTrim} suites (\code{check}, \code{mutants}, \code{fresh}), the C++20+NumPy \code{replay} suite, all three historical pre-regeneration \code{MsrProbe} suites, and the post-regeneration \code{MsrProbe} suites (18 sanitized JSON receipts = 9 Dual-ISA pairs in \code{repro/replays/}) produced bit-identical \code{cross\_isa\_digest} values across \code{x86\_64} and \code{aarch64}, including the independent Rust kernel \code{nanoda} running natively on \emph{both} ISAs (5{,}461 declarations for \code{MsrTrim} in 2.66~s / 5.43~s; 5{,}747 declarations for regenerated \code{MsrProbe} in 14.89~s / 19.07~s, and 29.78~s / 14.49~s historically) and \textbf{59/59} localized semantic mutants refused strictly in their target modules (26~\code{MsrTrim} + 33~\code{MsrProbe}).
+  \item \emph{Regenerated \code{MsrProbe/Qwen4Use.lean} Dual-ISA settlement:} During pre-release auditing, byte-level comparison against \code{recorded/base\_*.npz} confirmed 0/1{,}024 diffs on \code{OlmoeUse.lean} and 0/147{,}456 diffs on \code{Qwen35Use.lean}, but caught 6{,}950/10{,}240 stale core entries in an earlier \code{Qwen4Use.lean} generated prior to the Layer-1 prefix-bug repair (which had yielded 3.4071\% / 9.7835\%). Regenerating \code{Qwen4Use.lean} (SHA-256 \code{79772300}..\code{a29e6ebc}) from final post-fix \code{base\_qwen4.npz} yields exact \textbf{0/10{,}240 diffs} and exact agreement with \code{RESULTS.json} (3.4048\% / 9.7794\%), while all other 20/21 library modules remain byte-identical to the historical Dual-ISA tree. The regenerated \code{MsrProbe} package settled \textbf{Dual-ISA PASS} for full \code{check\_fresh} (\code{lake --wfail build}, 178/178 standard-axiom checks, \code{leanchecker -v --fresh Audit}, and Dual-ISA independent Rust kernel \code{nanoda} over 5{,}747 declarations) in 167.2~s (\code{x86\_64}) and 238.6~s (\code{aarch64}) with bit-identical \code{cross\_isa\_digest} \code{f8d54768a0e3}..\code{ec4eadeb}. Its 33/33 localized mutants (0/33 touching \code{Qwen4Use.lean}; all 7 target modules are byte-identical to the historical Dual-ISA tree) also settled \textbf{Dual-ISA PASS} in 150.8~s (\code{x86\_64}) and 158.2~s (\code{aarch64}) with bit-identical \code{cross\_isa\_digest} \code{82f6d9b9adbc}..\code{a6c61b29}; all four sanitized post-regeneration receipts are archived in \code{repro/replays/} and \code{repro/lean\_verification\_receipt.json} is finalized (\code{status: "complete"}, \code{missing: []}).
+  \item \emph{Model-run ledger and online-vs.-offline certificate scope:} Across 138 deterministic C++20 runs (111 on \code{x86\_64} and 27 on \code{aarch64}), five matched full model-run twins (\code{arms-olmoe-trivia}, \code{certify-olmoe}, \code{certify-qwen4-r10}, \code{refs-glimmer}, and \code{refs-qwen4}) plus the engine self-test (\code{b08fc27c8d5f7baa}) are Dual-ISA bit-identical; the remaining 128 runs (106 \code{x86\_64}, 22 \code{aarch64}) ran on one ISA each. Live Dual-ISA certification verified all \textbf{88} texts (0 faults, 7/7 corruptions caught) and all \textbf{479{,}920} router choices, whereas the model-free offline replay (\code{verify.py --assets}) verifies the \textbf{5 archived score-tensor texts} (2 \code{OLMoE}, 2 \code{Qwen4Own}, 1 \code{Qwen4Agent}; 16{,}120 layer-positions; 7/7 corruptions per module) and the 2-text (8{,}360-choice) router slice stored in the companion archive, plus 2/2 Python replay mutation probes and byte-exact \code{Use.lean} regeneration parity.
+  \item \emph{Standalone read-only integrity suite:} Running \code{verify\_all.py} (631-line pure Python 3 stdlib, zero writes inside \code{repro/}) completes in under 10~s, validating all 106 hashed files in \code{repro/SHA256SUMS}, anti-inflation counts ($239 = 68 + 171$), all 9 Dual-ISA receipt pairs, and \textbf{31/31 in-memory single-fault damaged-copy controls}.
+\end{itemize}
+
+\begin{table}[tbp]
+\centering
+\caption{Dual-ISA verification receipts across \code{x86\_64} and \code{aarch64} for \code{MsrTrim}, the regenerated \code{MsrProbe} package (including updated \code{Qwen4Use.lean}), and historical pre-regeneration \code{MsrProbe} runs.}
+\label{tab:lean_accounting}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{} l l r r l >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Suite} & \textbf{Scope} & \textbf{\code{x86\_64} (s)} & \textbf{\code{aarch64} (s)} & \textbf{Digest Prefix} & \textbf{Status / Key Counts} \\
+\midrule
+\code{trim check}   & 17 mods, 170 thms &  28.0 &  59.5 & \code{fdf88d67b1dc} & Dual-ISA PASS; \code{nanoda} 5{,}461 decls (both ISAs) \\
+\code{trim mutants} & 11 \code{MsrTrim} mods &  33.2 &  35.8 & \code{a63e1af78ea2} & Dual-ISA PASS; 26/26 localized mutants refused \\
+\code{trim fresh}   & \code{--fresh MsrTrim} & 133.4 &  83.8 & \code{c59f962ba2cc} & Dual-ISA PASS; cold \code{Init} + all 17 modules \\
+\midrule
+\code{probe regen}\textsuperscript{a} & 21 mods, 178 thms & 167.2 & 238.6 & \code{f8d54768a0e3} & \textbf{Dual-ISA PASS}: build, 178 axioms, \code{--fresh Audit}, Dual-ISA \code{nanoda} 5{,}747 decls \\
+\code{probe mut.}\textsuperscript{b} & 7 \code{MsrProbe} mods & 150.8 & 158.2 & \code{82f6d9b9adbc} & \textbf{Dual-ISA PASS}: 33/33 mutants refused (0/33 touch \code{Qwen4Use}) \\
+\code{probe replay} & C++20 + NumPy & 143.0 &  84.7 & \code{6a173dac9559} & Dual-ISA PASS; 4 cut tables, 5-text cert, $(33,0)$ audit \\
+\midrule
+\code{probe check}\textsuperscript{c} & pre-regen (20/21=) & 222.0 & 2{,}293.4 & \code{918a725410c5} & Historical Dual-ISA PASS; \code{nanoda} 5{,}747 (both ISAs) \\
+\code{probe mut.}\textsuperscript{c} & pre-regen (7 mods) & 204.4 & 2{,}299.1 & \code{82f6d9b9adbc} & Historical Dual-ISA PASS; 33/33 mutants refused \\
+\code{probe fresh}\textsuperscript{c} & \code{--fresh MsrProbe} & 244.9 & 640.4 & \code{dcc6b9ee3544} & Historical Dual-ISA PASS; cold \code{Init} + all modules \\
+\bottomrule
+\end{tabularx}
+\smallskip
+\begin{minipage}{\textwidth}\scriptsize
+\textsuperscript{a}Post-regeneration \code{MsrProbe} with updated \code{Qwen4Use.lean} (\code{79772300..a29e6ebc}, 0/10{,}240 diffs vs.\ \code{base\_qwen4.npz}); settled bit-identical across \code{x86\_64} and \code{aarch64}.
+\textsuperscript{b}Post-regeneration \code{MsrProbe} 33/33 localized semantic mutants settled bit-identically across \code{x86\_64} (150.8~s) and \code{aarch64} (158.2~s) with identical digest \code{82f6d9b9adbc} (matching historical Dual-ISA \code{probe mut.} because 0/33 mutants modify \code{Qwen4Use.lean}; archived in \code{repro/replays/probe\_v100\_mutants\_\{x86\_64,aarch64\}.json}).
+\textsuperscript{c}Historical pre-regeneration Dual-ISA runs archived in \code{repro/replays/}; 20/21 library modules are 100\% SHA-256 byte-identical.
+\end{minipage}
+\end{table}
+
+\section{Implications for Small Agents, Limitations, and Conclusion}
+\label{sec:discussion}
+
+\subsection{Three Architectural Pathways for Memory-Bounded Tool-Using Agents}
+Our formal bounds and empirical measurements do not by themselves deliver a production small-footprint agent, but they establish concrete quantitative baselines and falsifiable next tests for three architectural routes:
+\begin{enumerate}
+  \item \emph{Small models trained to use tools natively:} Small checkpoints lack closed-book recall far more than context copying---\code{Qwen3.5-2B} knows only 152/800 PopQA facts yet answers 152/152 contradictory \code{lookup} items right, whereas its exact token-by-token \code{toolcall} baseline is only 21/60 vs.\ \code{Qwen4}'s 39/40. Theorem~\ref{thm:agent} guarantees that tool-calling skills require only $ik$ weight bits regardless of external database size, and Theorem~\ref{thm:self_knowledge} warns against hybrid partial-memorization designs. \emph{Next test:} Compare a native small tool-trained model against a pruned or dynamically offloaded large MoE at matched active RAM on unseen multi-turn agent benchmarks.
+  \item \emph{Dynamic exact expert residency caching:} Because static exact cuts collide on 95.1\% of real \code{Qwen4} session tokens (100\% at 50\% pruning), keeping all experts on fast storage and dynamically caching active subsets dominates static pruning for bit-exact serving. At 50\% residency, simple LRU requires 19.92 loads/token against Belady's 7.72 optimum ($2.58\times$ theoretical headroom). \emph{Next test:} Evaluate prompt- or trajectory-conditioned expert prefetchers \citep{bacon2026eviction,koo2026dep,kleinegger2026keep} on held-out real agent traces against the 19.92 LRU baseline and 7.72 Belady floor.
+  \item \emph{Architectures trained with modular removable fact stores:} In pretrained checkpoints, taking half of trivia layer output unavoidably drags at least 9.78\% (\code{Qwen4}) or 39.21\% (\code{Glimmer}) of core output along. \emph{Next test:} Train an MoE or memory-augmented network from initialization with explicit routing separation between parametric fact memory and skill pathways (cf.\ \citet{jin2026rex,cheng2026engram}) and measure whether its dual \code{MsrProbe.Choice} floor approaches zero while retaining full agent execution upon removal.
+\end{enumerate}
+
+\subsection{Limitations and Scope Fences}
+We record ten explicit limits on what this study establishes:
+\begin{enumerate}
+  \item \emph{Short teacher-forced continuations, not end-to-end tasks:} Every benchmark measurement evaluates teacher-forced top-1 agreement on short continuations (50 agent-work texts for each 30B model; 100 and 58 known trivia facts); only the 16{,}573-token \code{Qwen4} routing traces come from live multi-turn agent sessions. Full interactive task completion under pruning (as in \code{SHED} \citep{liu2026shed} or \citet{dong2025acbench}) was not measured.
+  \item \emph{Contradictory-source \code{lookup} confound (\code{SHED} \S5.1):} Retaining 40/40 on contradictory \code{lookup} certifies context-override obedience under weakened parametric priors, not conflict-free open-book reading retention.
+  \item \emph{Single-reference exact grading and entity-type mix:} Answers are judged correct only when greedy top-1 matches one canonical string; alternative valid phrasings count as wrong both before and after cutting. Moreover, 40/100 judged \code{Qwen4} facts (20/58 in \code{Glimmer}) are film/music credits, which concentrate sharply in \code{trivia-1}; corpora weighted toward capitals or historical dates will require larger cuts to reach 50\% forgetting.
+  \item \emph{Layer-output share is not storage location:} Output shares sum Euclidean norms per unit and therefore count cancelling vectors in full; a unit with high share on trivia prompts may compute discourse formatting rather than store facts directly.
+  \item \emph{Axis-aligned units only and zero post-cut retraining:} Dense cuts removed individual neurons rather than low-curvature linear subspaces \citep{merullo2025curvature,saha2026modular}, and no calibration, null-space compensation \citep{fang2025alphaedit,wang2026uue}, or distillation was applied after cutting.
+  \item \emph{Community 4-bit checkpoints and sample-size asymmetries:} Both 30B models used Apache-2.0 community NVFP4 (``Heretic'') checkpoints; \code{Qwen3.5-2B} had only 1/8 judged \code{toolcall} baseline successes; and \code{OLMoE} attention layers lacked external-framework logit cross-checks.
+  \item \emph{Short context below sparse-attention block dropping:} All benchmark prompts remain well under 2{,}048 tokens, so \code{Qwen4}'s sparse-attention block selection (and its vLLM top-$k$ tie non-determinism beyond token 2{,}051 \citep{khare2026qwenlab}) was not exercised.
+  \item \emph{No wall-clock serving speedups claimed:} Deleting experts saves parameter storage without reducing active FLOPs per token ($k=8$ remains fixed), and SSD residency transfer latencies (5.0~ms / 2.0~ms at 7~GB/s) are calculated from exact byte counts rather than benchmarked on serving hardware.
+  \item \emph{Abstract-model TCB boundary:} Lean formalizes properties of abstract routers and causal layer steps; that the 784-line C++20 engine implements those equations is supported empirically by Dual-ISA bit-identity and external cross-checks, not verified inside Lean.
+  \item \emph{Tier-2 Python floor for \code{Glimmer} and binary32-only \code{OLMoE} slack:} \code{Muse-Glimmer-1.5-30B}'s 39.21\% dual share floor (1{,}038{,}336 neurons) is verified by Tier-2 exact-integer Python replay rather than Lean kernel evaluation, and the 14 \code{OLMoE} whole-text certificates use non-BF16 $14/1024$ slack (binary32-only, unlike the 74 BF16-safe $46/1024$-slack \code{Qwen4} certificates).
+\end{enumerate}
+
+\subsection{Conclusion}
+Tool-using agents admit a clean theoretical separation between skill weights and externalized facts---formalized here in pure-\code{Init} Lean~4.37.0 with tight conservation bounds, a partial-retention self-knowledge tax (\code{half\_costs\_all}), and an exact 70-bit NVFP4 block ceiling.
+Inside trained checkpoints, however, factual recall and agentic skills are only partially separable: removing 1\% of ratio-ranked units erases half of known PopQA trivia (concentrated in entertainment credits) in both 30B-class sparse MoE and dense models, yet universal dual lower bounds establish an unavoidable core-output collateral gap of $4.01\times$ for the 30B pair and $2.34\times$ for the smaller control pair on the default mixes between sparse MoEs (9.78\% \code{Qwen4}, 16.87\% \code{OLMoE}) and dense MLPs (39.21\% \code{Glimmer}, 39.50\% \code{Qwen3.5-2B}), persisting under matched token-summed controls ($3.02\times$ and $1.94\times$ with \code{lookup}; $8.75\times$ and $3.67\times$ without).
+Finally, while pure-\code{Init} Lean certifies 88 whole-text bit-exact expert cuts (74 BF16-safe on \code{Qwen4} at $46/1024$ slack; 14 binary32-only on \code{OLMoE} at $14/1024$ slack) and pins down exact BF16 tie and softmax-renormalization failure modes, real multi-turn agent sessions exhaust nearly all experts rapidly (95.1\% collision on the certified common cut, 42.0\% even at $d=0.50$), confirming that exact memory reduction for live MoE agents belongs to dynamic residency caching or modular pretraining rather than static post-hoc exact pruning.
+
+\clearpage
+\appendix
+
+\section{Complete Lean 4.37.0 Module Inventory and Mutant Coverage}
+\label{app:lean_inventory}
+
+Table~\ref{tab:app_lean_modules} lists all 28 distinct library modules across \code{repro/lean/trim} (\code{MsrTrim}, 17 modules, 170 audited theorems) and \code{repro/lean/probe} (\code{MsrProbe}, 21 modules, 178 audited theorems), together with exact SHA-256 digests pinned in \code{repro/SHA256SUMS}, deduplicated theorem counts ($239 = 68 + 171$), and localized semantic mutant counts ($26 + 33 = 59$, all refused in their target modules).
+
+\begin{table}[htbp]
+\centering
+\caption{Deduplicated inventory of all 28 distinct Lean~4.37.0 library modules (pure \code{Init}, \code{packages = []}). Modules marked $\dagger$ appear byte-identically in both \code{lean/trim} and \code{lean/probe} ($68 + 41 = 109$ cross-package duplicates removed from 348 \code{Audit.lean} appearances).}
+\label{tab:app_lean_modules}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+\textbf{Category / Module} & \textbf{Provenance} & \textbf{Thms} & \textbf{Mutants} & \textbf{Size (KiB)} & \textbf{SHA-256 (prefix..suffix)} \\
+\midrule
+\multicolumn{6}{@{}l@{}}{\emph{Imported Foundation (\code{CertEdit.*}, 6 modules, 68 theorems, verbatim from DOI \texttt{10.5281/zenodo.25734298})\textsuperscript{$\dagger$}}} \\
+\code{CertEdit/Edit.lean}     & Imported\textsuperscript{$\dagger$} &  8 & 0 &  6.00 & \code{3fd7016dd189..cbf2cbfb} \\
+\code{CertEdit/Field.lean}    & Imported\textsuperscript{$\dagger$} & 22 & 0 &  4.44 & \code{d6ebcbe2942d..18172cad} \\
+\code{CertEdit/Greedy.lean}   & Imported\textsuperscript{$\dagger$} &  2 & 0 &  1.90 & \code{b747c9eb9606..a1073d1f} \\
+\code{CertEdit/Norm.lean}     & Imported\textsuperscript{$\dagger$} &  9 & 0 &  7.78 & \code{593298ce61bb..04ea787a} \\
+\code{CertEdit/Sum.lean}      & Imported\textsuperscript{$\dagger$} & 19 & 0 &  6.32 & \code{87c305ad7cd2..0d2735a2} \\
+\code{CertEdit/Top1.lean}     & Imported\textsuperscript{$\dagger$} &  8 & 0 &  7.17 & \code{da298f58aaa4..43497e16} \\
+\midrule
+\multicolumn{6}{@{}l@{}}{\emph{New Core Theory (\code{MsrTrim.*}, 11 modules, 102 theorems, 26 localized mutants)}} \\
+\code{MsrTrim/Worlds.lean}    & New\textsuperscript{$\dagger$}      & 16 & 3 & 11.17 & \code{3c7994f47da6..f0301779} \\
+\code{MsrTrim/Agent.lean}     & New                                 & 23 & 4 & 19.40 & \code{d088d88c83f8..d78ceef1} \\
+\code{MsrTrim/Storage.lean}   & New                                 &  5 & 1 &  2.56 & \code{5738bf6fd23c..a599544c} \\
+\code{MsrTrim/Route.lean}     & New\textsuperscript{$\dagger$}      & 10 & 3 &  7.67 & \code{9a7665570d13..bb94afe9} \\
+\code{MsrTrim/Network.lean}   & New\textsuperscript{$\dagger$}      &  5 & 2 &  7.56 & \code{df93409f7e4a..9551d201} \\
+\code{MsrTrim/Margin.lean}    & New                                 &  3 & 1 &  3.12 & \code{988da6acf9c3..1c0c4d5b} \\
+\code{MsrTrim/Mass.lean}      & New                                 &  7 & 2 &  6.45 & \code{e588963826e4..0e4d8245} \\
+\code{MsrTrim/Dense.lean}     & New                                 &  6 & 2 &  5.21 & \code{8300061464b8..bdb4dc3a} \\
+\code{MsrTrim/Entangle.lean}  & New                                 &  6 & 2 &  4.93 & \code{1ef73c03c499..c057649d} \\
+\code{MsrTrim/Cert.lean}      & New\textsuperscript{$\dagger$}      & 10 & 4 &  9.83 & \code{20080bbf2a95..4e07dc40} \\
+\code{MsrTrim/Sharp.lean}     & New                                 & 11 & 2 &  5.92 & \code{b334cdae3fd0..dbb2191b} \\
+\midrule
+\multicolumn{6}{@{}l@{}}{\emph{New Probe Theory \& Packed Checker (\code{MsrProbe.*}, 5 modules, 57 theorems, 27 localized mutants)}} \\
+\code{MsrProbe/Choice.lean}   & New                                 & 10 & 5 &  8.12 & \code{cda27abb8136..12499147} \\
+\code{MsrProbe/Packed.lean}   & New                                 & 13 & 3 &  6.20 & \code{ecff3595e83e..86277a63} \\
+\code{MsrProbe/Strip.lean}    & New                                 & 12 & 8 & 20.65 & \code{27eefd45daee..ad7e1a51} \\
+\code{MsrProbe/Rounded.lean}  & New                                 &  9 & 4 & 12.88 & \code{6d0b77234cc8..ff50013a} \\
+\code{MsrProbe/Ties.lean}     & New                                 & 13 & 7 & 15.88 & \code{cc04cb9dd2dc..4737e461} \\
+\midrule
+\multicolumn{6}{@{}l@{}}{\emph{New Kernel-Evaluated Model Certificates \& Share Floors (\code{MsrProbe.*}, 6 modules, 12 theorems, 6 mutants)}} \\
+\code{MsrProbe/OlmoeOwn.lean}   & New (14 certs)                    &  1 & 5 & 1{,}392.75 & \code{ef5d29b0435b..52c7a780} \\
+\code{MsrProbe/Qwen4Own.lean}   & New (14 certs)                    &  2 & 0 & 3{,}810.37 & \code{6b43f0789ddb..93441bcc} \\
+\code{MsrProbe/Qwen4Agent.lean} & New (60 certs)                    &  2 & 0 & 4{,}986.25 & \code{b70044d32b95..6b674821} \\
+\code{MsrProbe/OlmoeUse.lean}   & New (1{,}024 u)                   &  3 & 1 &    17.37 & \code{4e6964a6d40c..e5e55a29} \\
+\code{MsrProbe/Qwen4Use.lean}   & New (10{,}240 u, regen)           &  3 & 0 &   161.55 & \code{79772300f5d1..a29e6ebc} \\
+\code{MsrProbe/Qwen35Use.lean}  & New (147{,}456 u)                 &  1 & 0 & 2{,}307.30 & \code{978764af3f8c..ff8cee27} \\
+\midrule
+\textbf{Deduplicated Union}     & \textbf{28 distinct modules}      & \textbf{239} & \textbf{59} & --- & \textbf{68 imported + 171 new} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Reproducibility Artifact, Companion Asset, and Verification Commands}
+\label{app:repro}
+
+The Apache-2.0 reproducibility repository (\url{https://github.com/Keven-Crick/agent-memory-bounds-and-certified-expert-trimming}; Zenodo Version \doi{10.5281/zenodo.25764983}, Concept \doi{10.5281/zenodo.25764982}) contains \textbf{106 hashed files} in \code{repro/SHA256SUMS} totaling 14{,}363{,}473~bytes (14{,}026.83~KiB, 13.70~MiB; 14{,}373{,}393~bytes / 13.71~MiB including \code{SHA256SUMS}), with \textbf{zero model weights} and \textbf{zero GitHub Actions workflows}.
+Model-free NumPy/C++20 replay uses one pinned companion release asset listed in \code{repro/assets.sha256}:
+\begin{center}
+\small
+\code{recorded-replay-v1.0.0.tar} \quad (87{,}142{,}400~B = 85{,}100.00~KiB = 83.11~MiB)\\
+SHA-256: \code{a2fe8b344bfe6c4e9511f6d894a757e7caa466e73dcde38234fcdadba4ac9bf8}
+\end{center}
+Table~\ref{tab:app_key_digests} pins key artifact checksums and sizes directly from \code{repro/SHA256SUMS}.
+
+\begin{table}[htbp]
+\centering
+\caption{Pinned SHA-256 checksums and exact sizes of core non-Lean verification scripts, engine files, and result artifacts in \code{repro/SHA256SUMS}.}
+\label{tab:app_key_digests}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+\textbf{Repository Path (\code{repro/...})} & \textbf{Bytes} & \textbf{KiB} & \textbf{SHA-256 (prefix..suffix)} \\
+\midrule
+\code{verify\_all.py}                  &  33{,}736 &  32.95 & \code{99be03a1a943..3f5c7f5b} \\
+\code{verify.py}                       &  29{,}879 &  29.18 & \code{6fe0b8e5872b..31cffddf} \\
+\code{expected\_output.json}           &   5{,}183 &   5.06 & \code{b1e0c999a371..1fff314a} \\
+\code{lean\_verification\_receipt.json}&  14{,}071 &  13.74 & \code{ca4292f56ac8..86212bb0} \\
+\code{lean\_mutants.json}              &  19{,}763 &  19.30 & \code{7a0de1d6d11c..991a4654} \\
+\code{source\_edits.json}              &  27{,}441 &  26.80 & \code{e9f441502747..2829bf2e} \\
+\code{assets.sha256}                   &        93 &   0.09 & \code{fb2e64c0cbba..948b8fbf} \\
+\code{results/RESULTS.json}            & 149{,}983 & 146.47 & \code{17ff5bd0d19f..4a914749} \\
+\code{results/sessions.json}           &   7{,}424 &   7.25 & \code{5e510c142eee..860c690f} \\
+\code{results/tables.md}               &  27{,}851 &  27.20 & \code{d503e00ea3ea..4df1e501} \\
+\code{engine/data/suite.json.xz}       &  95{,}936 &  93.69 & \code{fab16ebb42b0..ddbcd8f3} \\
+\code{engine/data/models.json}         &   1{,}975 &   1.93 & \code{c4156c5d8087..d79d6fee} \\
+\code{engine/src/det.hpp}              &  24{,}681 &  24.10 & \code{80aa3af851d6..344426fb} \\
+\code{engine/src/model.hpp}            &  25{,}929 &  25.32 & \code{f6ba960a1a21..ceeacc00} \\
+\code{engine/src/trim.cpp}             &  28{,}708 &  28.04 & \code{2490ad425b41..652723a1} \\
+\code{lean/trim/Audit.lean}            &   6{,}650 &   6.49 & \code{a457cb1c3bd7..c4b03f7c} \\
+\code{lean/probe/Audit.lean}           &   6{,}980 &   6.82 & \code{685bd5faa029..5e323a02} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Read-Only Verification Commands and Exit Codes.}
+Both top-level verifiers are strictly read-only (safe when \code{repro/} is sealed \code{0555}/\code{0444} and invoked from any working directory) and write zero bytecode or temporary files inside the repository.
+Exit codes follow a strict fail-closed contract: \textbf{exit~0} = all requested checks pass; \textbf{exit~1} = a verification check failed (checksum mismatch, mutant accepted, digest drift, or Lean/replay error); \textbf{exit~2} = missing file/tool/companion asset, damaged copy with missing required path, or invalid CLI arguments:
+\begin{quote}\raggedright\footnotesize\ttfamily
+\# 1. Fast (<10 s) stdlib integrity, Lean hygiene, 239=68+171 parity, 31/31 controls\\
+python3 -I -B verify\_all.py\\[4pt]
+\# 2. Full model-free NumPy + C++20 replay + byte-exact Use.lean parity\\
+python3 -I -B verify.py --assets /path/to/release-assets\\[4pt]
+\# 3. Live Lean 4.37.0 build, --fresh Audit, controls, and 59 semantic mutants\\
+python3 -I -B verify.py --with-lean --pkg all --toolchain /path/to/lean-4.37.0
+\end{quote}
+
+\clearpage
+{\footnotesize\raggedright
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}

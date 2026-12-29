@@ -1,0 +1,381 @@
+{
+ "experts": 10240,
+ "agent_tokens": 16573,
+ "unused_by_the_agent": 167,
+ "unused_by_agent_and_chats": 78,
+ "unused_after_tokens": [
+  [
+   10,
+   8593.5
+  ],
+  [
+   30,
+   7193.0
+  ],
+  [
+   100,
+   5096.0
+  ],
+  [
+   300,
+   2855.0
+  ],
+  [
+   1000,
+   1298.5
+  ],
+  [
+   3000,
+   562.0
+  ],
+  [
+   10000,
+   226.5
+  ],
+  [
+   16573,
+   167.0
+  ]
+ ],
+ "held_out_sessions": [
+  {
+   "cut_percent": 1,
+   "median_exact_tokens": 472.0,
+   "tokens_before_the_first_touch": 7791,
+   "tokens_that_touch_a_cut_expert": 33,
+   "part_of_all_choices": 6e-06,
+   "random_cut": {
+    "median_exact_tokens": 0.0,
+    "tokens_that_touch": 16111
+   },
+   "sessions": {
+    "2": 367,
+    "3": 1433,
+    "4": 339,
+    "5": 1775,
+    "6": 1659,
+    "7": 345,
+    "8": 326,
+    "9": 577,
+    "10": 646,
+    "11": 324
+   }
+  },
+  {
+   "cut_percent": 2,
+   "median_exact_tokens": 27.0,
+   "tokens_before_the_first_touch": 504,
+   "tokens_that_touch_a_cut_expert": 523,
+   "part_of_all_choices": 0.000107,
+   "random_cut": {
+    "median_exact_tokens": 0.0,
+    "tokens_that_touch": 16545
+   },
+   "sessions": {
+    "2": 26,
+    "3": 36,
+    "4": 28,
+    "5": 7,
+    "6": 7,
+    "7": 67,
+    "8": 77,
+    "9": 15,
+    "10": 229,
+    "11": 12
+   }
+  },
+  {
+   "cut_percent": 5,
+   "median_exact_tokens": 5.0,
+   "tokens_before_the_first_touch": 127,
+   "tokens_that_touch_a_cut_expert": 5034,
+   "part_of_all_choices": 0.001317,
+   "random_cut": {
+    "median_exact_tokens": 0.0,
+    "tokens_that_touch": 16573
+   },
+   "sessions": {
+    "2": 3,
+    "3": 3,
+    "4": 28,
+    "5": 5,
+    "6": 5,
+    "7": 30,
+    "8": 30,
+    "9": 5,
+    "10": 15,
+    "11": 3
+   }
+  },
+  {
+   "cut_percent": 10,
+   "median_exact_tokens": 0.0,
+   "tokens_before_the_first_touch": 0,
+   "tokens_that_touch_a_cut_expert": 12229,
+   "part_of_all_choices": 0.005843,
+   "random_cut": {
+    "median_exact_tokens": 0.0,
+    "tokens_that_touch": 16573
+   },
+   "sessions": {
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0
+   }
+  },
+  {
+   "cut_percent": 20,
+   "median_exact_tokens": 0.0,
+   "tokens_before_the_first_touch": 0,
+   "tokens_that_touch_a_cut_expert": 16254,
+   "part_of_all_choices": 0.025012,
+   "random_cut": {
+    "median_exact_tokens": 0.0,
+    "tokens_that_touch": 16573
+   },
+   "sessions": {
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0
+   }
+  },
+  {
+   "cut_percent": 30,
+   "median_exact_tokens": 0.0,
+   "tokens_before_the_first_touch": 0,
+   "tokens_that_touch_a_cut_expert": 16560,
+   "part_of_all_choices": 0.054355,
+   "random_cut": {
+    "median_exact_tokens": 0.0,
+    "tokens_that_touch": 16573
+   },
+   "sessions": {
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0
+   }
+  },
+  {
+   "cut_percent": 50,
+   "median_exact_tokens": 0.0,
+   "tokens_before_the_first_touch": 0,
+   "tokens_that_touch_a_cut_expert": 16573,
+   "part_of_all_choices": 0.150955,
+   "random_cut": {
+    "median_exact_tokens": 0.0,
+    "tokens_that_touch": 16573
+   },
+   "sessions": {
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0
+   }
+  }
+ ],
+ "waits": {
+  "agent_sessions": [
+   {
+    "tokens_watched": 2035.0,
+    "experts_seen_once": 357.0,
+    "experts_cut": 668.0,
+    "predicted_mean_wait": 8.5,
+    "observed_mean_wait": 8.5,
+    "predicted_median_wait": 5.9,
+    "observed_median_wait": 3.5,
+    "orders": 200
+   },
+   {
+    "tokens_watched": 6026.0,
+    "experts_seen_once": 152.0,
+    "experts_cut": 308.0,
+    "predicted_mean_wait": 40.3,
+    "observed_mean_wait": 29.6,
+    "predicted_median_wait": 27.9,
+    "observed_median_wait": 11.0,
+    "orders": 200
+   },
+   {
+    "tokens_watched": 10844.0,
+    "experts_seen_once": 81.0,
+    "experts_cut": 208.0,
+    "predicted_mean_wait": 135.3,
+    "observed_mean_wait": 103.0,
+    "predicted_median_wait": 93.8,
+    "observed_median_wait": 69.0,
+    "orders": 200
+   }
+  ],
+  "chat_replies": [
+   {
+    "tokens_watched": 2187.5,
+    "experts_seen_once": 225.0,
+    "experts_cut": 458.5,
+    "predicted_mean_wait": 10.7,
+    "observed_mean_wait": 25.8,
+    "predicted_median_wait": 7.4,
+    "observed_median_wait": 18.0,
+    "orders": 200
+   },
+   {
+    "tokens_watched": 5217.0,
+    "experts_seen_once": 86.5,
+    "experts_cut": 180.0,
+    "predicted_mean_wait": 62.3,
+    "observed_mean_wait": 84.7,
+    "predicted_median_wait": 43.2,
+    "observed_median_wait": 48.0,
+    "orders": 200
+   },
+   {
+    "tokens_watched": 10163.5,
+    "experts_seen_once": 55.0,
+    "experts_cut": 114.0,
+    "predicted_mean_wait": 187.4,
+    "observed_mean_wait": 220.9,
+    "predicted_median_wait": 129.9,
+    "observed_median_wait": 160.5,
+    "orders": 198
+   }
+  ]
+ },
+ "loads_per_token": [
+  {
+   "room_percent": 25.0,
+   "any_rule_at_least": 29.55,
+   "least_recently_used": 64.66,
+   "fixed_set": 126.32
+  },
+  {
+   "room_percent": 50.0,
+   "any_rule_at_least": 7.72,
+   "least_recently_used": 19.92,
+   "fixed_set": 48.31
+  },
+  {
+   "room_percent": 60.0,
+   "any_rule_at_least": 4.24,
+   "least_recently_used": 11.74,
+   "fixed_set": 30.39
+  },
+  {
+   "room_percent": 80.0,
+   "any_rule_at_least": 0.79,
+   "least_recently_used": 2.44,
+   "fixed_set": 8.01
+  },
+  {
+   "room_percent": 90.0,
+   "any_rule_at_least": 0.16,
+   "least_recently_used": 0.54,
+   "fixed_set": 1.87
+  }
+ ],
+ "cuts_of_the_benchmark": {
+  "trivia-1": {
+   "experts_cut": 102,
+   "median_exact_tokens": 0.0,
+   "tokens_that_touch_a_cut_expert": 10849,
+   "part_of_all_choices": 0.004614
+  },
+  "trivia-3": {
+   "experts_cut": 307,
+   "median_exact_tokens": 0.0,
+   "tokens_that_touch_a_cut_expert": 15397,
+   "part_of_all_choices": 0.01529
+  },
+  "trivia-10": {
+   "experts_cut": 1024,
+   "median_exact_tokens": 0.0,
+   "tokens_that_touch_a_cut_expert": 16557,
+   "part_of_all_choices": 0.067418
+  },
+  "skill-10": {
+   "experts_cut": 1024,
+   "median_exact_tokens": 0.0,
+   "tokens_that_touch_a_cut_expert": 16573,
+   "part_of_all_choices": 0.179761
+  },
+  "idle-40": {
+   "experts_cut": 4096,
+   "median_exact_tokens": 0.0,
+   "tokens_that_touch_a_cut_expert": 16573,
+   "part_of_all_choices": 0.244262
+  },
+  "idle-60": {
+   "experts_cut": 6144,
+   "median_exact_tokens": 0.0,
+   "tokens_that_touch_a_cut_expert": 16573,
+   "part_of_all_choices": 0.451793
+  },
+  "random-10": {
+   "experts_cut": 1024,
+   "median_exact_tokens": 0.0,
+   "tokens_that_touch_a_cut_expert": 16573,
+   "part_of_all_choices": 0.103467
+  },
+  "agent": {
+   "experts_cut": 611,
+   "median_exact_tokens": 4.0,
+   "tokens_that_touch_a_cut_expert": 15769,
+   "part_of_all_choices": 0.027277
+  }
+ },
+ "cuts_with_a_distance": [
+  {
+   "distance": 0.25,
+   "experts_cut": 314,
+   "median_exact_tokens": 9.0,
+   "tokens_that_touch_a_cut_expert": 12633,
+   "sessions_without_a_touch": 0
+  },
+  {
+   "distance": 0.5,
+   "experts_cut": 123,
+   "median_exact_tokens": 29.0,
+   "tokens_that_touch_a_cut_expert": 6961,
+   "sessions_without_a_touch": 0
+  },
+  {
+   "distance": 0.75,
+   "experts_cut": 48,
+   "median_exact_tokens": 168.0,
+   "tokens_that_touch_a_cut_expert": 3079,
+   "sessions_without_a_touch": 1
+  },
+  {
+   "distance": 1.0,
+   "experts_cut": 13,
+   "median_exact_tokens": 370.0,
+   "tokens_that_touch_a_cut_expert": 827,
+   "sessions_without_a_touch": 1
+  }
+ ]
+}

@@ -1,0 +1,387 @@
+{
+ "package": "agent-memory-bounds-and-certified-expert-trimming-probe-v1.0.0",
+ "part": "mutants",
+ "isa": "x86_64",
+ "tar_sha256": "20b764ef6c24cfc22be41af95e99ceb618703de95e00f55e0b6bece22f14a2f4",
+ "verdict": "PASS",
+ "complete": true,
+ "steps": {
+  "build": {
+   "rc": 0,
+   "wall_s": 69.17
+  }
+ },
+ "digest_of": {
+  "mutants": [
+   [
+    "choice: the gain is left out",
+    "Choice.lean",
+    2
+   ],
+   [
+    "choice: the gain of a unit counts its core part once only",
+    "Choice.lean",
+    4
+   ],
+   [
+    "choice: ties with a smaller core part are forgotten",
+    "Choice.lean",
+    2
+   ],
+   [
+    "data: the core part is read from the wrong bits",
+    "Choice.lean",
+    1
+   ],
+   [
+    "data: the first row of units is left out of the sum",
+    "Choice.lean",
+    1
+   ],
+   [
+    "packed: equal digits count as smaller",
+    "Packed.lean",
+    1
+   ],
+   [
+    "packed: the limit is too low by one",
+    "Packed.lean",
+    1
+   ],
+   [
+    "packed: another bit is taken for the top bit",
+    "Packed.lean",
+    4
+   ],
+   [
+    "prompt: the last two experts of a position are not compared",
+    "Strip.lean",
+    2
+   ],
+   [
+    "prompt: the number of an expert may be too high by one",
+    "Strip.lean",
+    1
+   ],
+   [
+    "prompt: positions behind the last block count as checked",
+    "Strip.lean",
+    1
+   ],
+   [
+    "prompt: scores may be off by the whole slack",
+    "Strip.lean",
+    3
+   ],
+   [
+    "text: the last layer is not covered",
+    "Strip.lean",
+    2
+   ],
+   [
+    "text: the scores behind the prefix are read one position late",
+    "Strip.lean",
+    1
+   ],
+   [
+    "text: the number of layers is not compared",
+    "Strip.lean",
+    1
+   ],
+   [
+    "text: one position more is claimed",
+    "Strip.lean",
+    2
+   ],
+   [
+    "rounding: the slack is one unit too small",
+    "Rounded.lean",
+    3
+   ],
+   [
+    "rounding: the format has steps of 1/16 only",
+    "Rounded.lean",
+    2
+   ],
+   [
+    "rounding: the error may be twice as large",
+    "Rounded.lean",
+    6
+   ],
+   [
+    "rounding: the range of the limits is misread by one unit",
+    "Rounded.lean",
+    2
+   ],
+   [
+    "ties: a level score counts as a gap",
+    "Ties.lean",
+    3
+   ],
+   [
+    "ties: a chosen expert may be cut",
+    "Ties.lean",
+    2
+   ],
+   [
+    "ties: the gap is not needed",
+    "Ties.lean",
+    2
+   ],
+   [
+    "ties: the experts may change their order when they are renumbered",
+    "Ties.lean",
+    2
+   ],
+   [
+    "ties: the network is exact one position further",
+    "Ties.lean",
+    1
+   ],
+   [
+    "weights: the sum over all experts may be zero",
+    "Ties.lean",
+    1
+   ],
+   [
+    "weights: the example shows no drift",
+    "Ties.lean",
+    1
+   ],
+   [
+    "certificate: the experts are not in order",
+    "OlmoeOwn.lean",
+    1
+   ],
+   [
+    "certificate: a number that no expert has",
+    "OlmoeOwn.lean",
+    1
+   ],
+   [
+    "certificate: the chosen experts have the score zero",
+    "OlmoeOwn.lean",
+    1
+   ],
+   [
+    "certificate: a cut expert may have the largest score",
+    "OlmoeOwn.lean",
+    1
+   ],
+   [
+    "certificate: a top bit is set",
+    "OlmoeOwn.lean",
+    1
+   ],
+   [
+    "use: a share is halved",
+    "OlmoeUse.lean",
+    3
+   ]
+  ]
+ },
+ "files": 28,
+ "mutants": [
+  {
+   "mutant": "choice: the gain is left out",
+   "rejected_in": "Choice.lean",
+   "errors": 2,
+   "wall_s": 0.66
+  },
+  {
+   "mutant": "choice: the gain of a unit counts its core part once only",
+   "rejected_in": "Choice.lean",
+   "errors": 4,
+   "wall_s": 0.65
+  },
+  {
+   "mutant": "choice: ties with a smaller core part are forgotten",
+   "rejected_in": "Choice.lean",
+   "errors": 2,
+   "wall_s": 0.66
+  },
+  {
+   "mutant": "data: the core part is read from the wrong bits",
+   "rejected_in": "Choice.lean",
+   "errors": 1,
+   "wall_s": 0.66
+  },
+  {
+   "mutant": "data: the first row of units is left out of the sum",
+   "rejected_in": "Choice.lean",
+   "errors": 1,
+   "wall_s": 0.66
+  },
+  {
+   "mutant": "packed: equal digits count as smaller",
+   "rejected_in": "Packed.lean",
+   "errors": 1,
+   "wall_s": 0.86
+  },
+  {
+   "mutant": "packed: the limit is too low by one",
+   "rejected_in": "Packed.lean",
+   "errors": 1,
+   "wall_s": 0.98
+  },
+  {
+   "mutant": "packed: another bit is taken for the top bit",
+   "rejected_in": "Packed.lean",
+   "errors": 4,
+   "wall_s": 1.08
+  },
+  {
+   "mutant": "prompt: the last two experts of a position are not compared",
+   "rejected_in": "Strip.lean",
+   "errors": 2,
+   "wall_s": 1.69
+  },
+  {
+   "mutant": "prompt: the number of an expert may be too high by one",
+   "rejected_in": "Strip.lean",
+   "errors": 1,
+   "wall_s": 1.59
+  },
+  {
+   "mutant": "prompt: positions behind the last block count as checked",
+   "rejected_in": "Strip.lean",
+   "errors": 1,
+   "wall_s": 2.5
+  },
+  {
+   "mutant": "prompt: scores may be off by the whole slack",
+   "rejected_in": "Strip.lean",
+   "errors": 3,
+   "wall_s": 2.21
+  },
+  {
+   "mutant": "text: the last layer is not covered",
+   "rejected_in": "Strip.lean",
+   "errors": 2,
+   "wall_s": 1.99
+  },
+  {
+   "mutant": "text: the scores behind the prefix are read one position late",
+   "rejected_in": "Strip.lean",
+   "errors": 1,
+   "wall_s": 2.31
+  },
+  {
+   "mutant": "text: the number of layers is not compared",
+   "rejected_in": "Strip.lean",
+   "errors": 1,
+   "wall_s": 1.59
+  },
+  {
+   "mutant": "text: one position more is claimed",
+   "rejected_in": "Strip.lean",
+   "errors": 2,
+   "wall_s": 1.69
+  },
+  {
+   "mutant": "rounding: the slack is one unit too small",
+   "rejected_in": "Rounded.lean",
+   "errors": 3,
+   "wall_s": 2.29
+  },
+  {
+   "mutant": "rounding: the format has steps of 1/16 only",
+   "rejected_in": "Rounded.lean",
+   "errors": 2,
+   "wall_s": 2.09
+  },
+  {
+   "mutant": "rounding: the error may be twice as large",
+   "rejected_in": "Rounded.lean",
+   "errors": 6,
+   "wall_s": 2.39
+  },
+  {
+   "mutant": "rounding: the range of the limits is misread by one unit",
+   "rejected_in": "Rounded.lean",
+   "errors": 2,
+   "wall_s": 2.19
+  },
+  {
+   "mutant": "ties: a level score counts as a gap",
+   "rejected_in": "Ties.lean",
+   "errors": 3,
+   "wall_s": 1.19
+  },
+  {
+   "mutant": "ties: a chosen expert may be cut",
+   "rejected_in": "Ties.lean",
+   "errors": 2,
+   "wall_s": 1.09
+  },
+  {
+   "mutant": "ties: the gap is not needed",
+   "rejected_in": "Ties.lean",
+   "errors": 2,
+   "wall_s": 1.09
+  },
+  {
+   "mutant": "ties: the experts may change their order when they are renumbered",
+   "rejected_in": "Ties.lean",
+   "errors": 2,
+   "wall_s": 1.1
+  },
+  {
+   "mutant": "ties: the network is exact one position further",
+   "rejected_in": "Ties.lean",
+   "errors": 1,
+   "wall_s": 1.09
+  },
+  {
+   "mutant": "weights: the sum over all experts may be zero",
+   "rejected_in": "Ties.lean",
+   "errors": 1,
+   "wall_s": 1.18
+  },
+  {
+   "mutant": "weights: the example shows no drift",
+   "rejected_in": "Ties.lean",
+   "errors": 1,
+   "wall_s": 1.19
+  },
+  {
+   "mutant": "certificate: the experts are not in order",
+   "rejected_in": "OlmoeOwn.lean",
+   "errors": 1,
+   "wall_s": 5.7
+  },
+  {
+   "mutant": "certificate: a number that no expert has",
+   "rejected_in": "OlmoeOwn.lean",
+   "errors": 1,
+   "wall_s": 7.4
+  },
+  {
+   "mutant": "certificate: the chosen experts have the score zero",
+   "rejected_in": "OlmoeOwn.lean",
+   "errors": 1,
+   "wall_s": 5.69
+  },
+  {
+   "mutant": "certificate: a cut expert may have the largest score",
+   "rejected_in": "OlmoeOwn.lean",
+   "errors": 1,
+   "wall_s": 10.49
+  },
+  {
+   "mutant": "certificate: a top bit is set",
+   "rejected_in": "OlmoeOwn.lean",
+   "errors": 1,
+   "wall_s": 3.21
+  },
+  {
+   "mutant": "use: a share is halved",
+   "rejected_in": "OlmoeUse.lean",
+   "errors": 3,
+   "wall_s": 0.66
+  }
+ ],
+ "mutants_refused": 33,
+ "cross_isa_digest": "82f6d9b9adbc327fbf024771aad29e58142542c20a12080756e75ac2a6c61b29",
+ "wall_s": 150.8
+}

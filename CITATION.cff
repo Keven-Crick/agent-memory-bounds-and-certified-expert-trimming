@@ -1,0 +1,152 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, its two pure-Init Lean 4.37.0 verification packages, its deterministic C++20 engine, or its offline reproducibility suite, please cite it as below together with the foundational prior art listed under references."
+type: software
+title: "Storage Lower Bounds for Tool-Using Agents and Kernel-Checked Exact Expert Trimming in Sparse and Dense Language Models"
+version: 1.0.0
+date-released: "2026-12-29"
+doi: "10.5281/zenodo.25764983"
+license: Apache-2.0
+repository-code: "https://github.com/Keven-Crick/agent-memory-bounds-and-certified-expert-trimming"
+authors:
+  - family-names: "Crick"
+    given-names: "Keven"
+    email: "kevencrick@icloud.com"
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: "Independent Researcher"
+keywords:
+  - "Lean 4"
+  - "formal verification"
+  - "Mixture-of-Experts"
+  - "expert pruning"
+  - "storage lower bounds"
+  - "agent memory"
+  - "bfloat16 routing"
+  - "dynamic expert caching"
+  - "Qwen4-35B-A3B"
+  - "Muse-Glimmer-1.5-30B"
+  - "NVFP4"
+references:
+  - type: article
+    title: "SHED: Decoupling Parametric Knowledge from Agentic Capabilities in Large Language Models"
+    authors:
+      - family-names: "Liu"
+        given-names: "Zhixuan"
+      - family-names: "Zhu"
+        given-names: "Wenxuan"
+      - family-names: "Wu"
+        given-names: "Yu"
+      - family-names: "Wang"
+        given-names: "Wenjun"
+      - family-names: "He"
+        given-names: "Xuning"
+      - family-names: "Jiang"
+        given-names: "Xue"
+      - family-names: "Dong"
+        given-names: "Yihong"
+    year: 2026
+    url: "https://arxiv.org/abs/2612.43735v1"
+  - type: software
+    title: "Machine-Checked Compilation and Weight-Editing Certificates for Block-Scaled NVFP4 Transformers"
+    authors:
+      - family-names: "Crick"
+        given-names: "Keven"
+    year: 2026
+    doi: "10.5281/zenodo.25734298"
+  - type: article
+    title: "WeightForge: Prefill Routing and Route-Gated Steering for Local Language Model Inference"
+    authors:
+      - family-names: "Beveridge"
+        given-names: "David J."
+    year: 2026
+    doi: "10.5281/zenodo.24963068"
+  - type: article
+    title: "Muse Glimmer 30B: An On-Device Agentic Model"
+    authors:
+      - family-names: "Abtahizadeh"
+        given-names: "Arash Ebrahim"
+      - family-names: "Aghamelu"
+        given-names: "Muna"
+      - family-names: "Ahmed"
+        given-names: "Adil"
+      - family-names: "Acuna"
+        given-names: "Juan C. Angeles"
+      - family-names: "Audran-Reiss"
+        given-names: "Alexis"
+      - family-names: "Avrahamy"
+        given-names: "Asaf"
+    year: 2026
+    url: "https://arxiv.org/abs/2610.24628v3"
+  - type: article
+    title: "Qwen4-35B-A3B on One H100: A Deployment-Centric Analysis of a Hybrid Linear/Sparse-Attention Mixture-of-Experts Model"
+    authors:
+      - family-names: "Yadav"
+        given-names: "Divakar Kumar"
+      - family-names: "Kumar"
+        given-names: "Deepak"
+      - family-names: "Zhao"
+        given-names: "Tian"
+    year: 2026
+    url: "https://arxiv.org/abs/2612.17856v1"
+  - type: article
+    title: "Compiling Deterministic and Continuous Programs into Pretrained Transformer Weights"
+    authors:
+      - family-names: "Marosi"
+        given-names: "Mark"
+    year: 2026
+    url: "https://arxiv.org/abs/2612.04520v1"
+  - type: article
+    title: "Provable Benefits of In-Tool Learning for Large Language Models"
+    authors:
+      - family-names: "Houliston"
+        given-names: "Sam"
+      - family-names: "Odonnat"
+        given-names: "Ambroise"
+      - family-names: "Arnal"
+        given-names: "Charles"
+      - family-names: "Cabannes"
+        given-names: "Vivien"
+    year: 2025
+    url: "https://arxiv.org/abs/2508.20755v1"
+  - type: article
+    title: "REAP the Experts: Why Pruning Prevails for One-Shot MoE compression"
+    authors:
+      - family-names: "Lasby"
+        given-names: "Mike"
+      - family-names: "Lazarevich"
+        given-names: "Ivan"
+      - family-names: "Sinnadurai"
+        given-names: "Nish"
+      - family-names: "Lie"
+        given-names: "Sean"
+      - family-names: "Ioannou"
+        given-names: "Yani"
+      - family-names: "Thangarasa"
+        given-names: "Vithursan"
+    year: 2025
+    url: "https://arxiv.org/abs/2510.13999v3"
+  - type: software
+    title: "autohalo: Single-H100 and 2-GPU 32k Triton Kernels and FP32 Tie-Consistent 256-Expert MoE Routing"
+    authors:
+      - family-names: "West"
+        given-names: "Matt"
+    year: 2026
+    url: "https://github.com/xmattwest/autohalo"
+  - type: software
+    title: "qwen-lab: Qwen4-35B-A3B on One RTX PRO 6000 -- Expert Routing, Indexer Determinism, and Quantisation"
+    authors:
+      - family-names: "Khare"
+        given-names: "Siddhant"
+    year: 2026
+    url: "https://github.com/Siddhant-K-code/qwen-lab"
+  - type: dataset
+    title: "Qwen4-35B-A3B-Expert-and-Quantization-Statistics"
+    authors:
+      - name: "MouseWurX"
+    year: 2026
+    url: "https://huggingface.co/datasets/MouseWurX/Qwen4-35B-A3B-Expert-and-Quantization-Statistics"
+  - type: software
+    title: "Averyputer Phase 2: A 2.5 MB Differentiable Co-Processor, 16-Byte Neural FPGA, and Lean 4 Verification Suite Inside Frozen Qwen3.5-4B"
+    authors:
+      - name: "pizzy00"
+    year: 2026
+    url: "https://github.com/pizzy00/averyputer"

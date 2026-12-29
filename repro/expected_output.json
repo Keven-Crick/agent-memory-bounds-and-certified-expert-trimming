@@ -1,0 +1,147 @@
+{
+ "what": "Pinned deterministic outputs, hashes, integer bounds, and cross-architecture digests verified by verify_all.py and verify.py.",
+ "suite_json_uncompressed_sha256": "b59f5cf8c31f3265eb88ae1cd5f296a6b1dbc010c201a05d77c3cf2ae1ba2762",
+ "suite_item_count": 2047,
+ "companion_asset": {
+  "filename": "recorded-replay-v1.0.0.tar",
+  "sha256": "a2fe8b344bfe6c4e9511f6d894a757e7caa466e73dcde38234fcdadba4ac9bf8",
+  "bytes": 87142400
+ },
+ "engine_self_test_digest": "b08fc27c8d5f7baa",
+ "replay_digests": {
+  "engine": "b08fc27c8d5f7baa",
+  "cuts.glimmer": "c15ad6390f5db56373c0bd997dcdcd1622cd59f2efa5cbc024dc6dae12037792",
+  "cuts.olmoe": "f61971bb225562a0ce15aa9d084804db66afcb8ad0bbe7c8b45e466a62ea5795",
+  "cuts.qwen35": "5f8ed28ad2be38a67cb96a607e3e5e2675dfc17e31e399a6c976ad8e4ca6012b",
+  "cuts.qwen4": "e534c0e2a94ebf936a6e8ef1f1b16a4355934b43c71caf9b49964029e44c1ca8",
+  "results": "17ff5bd0d19f2986af5bd46fe2bf1a4f2479f39f8c71d7265f4055974a914749",
+  "sessions": "5e510c142eee2a57d3cbc05a361fc4c2a11f495605c9948cd795222a860c690f",
+  "cert.OlmoeOwn.lean": "9295e0410c866040476d1087bb55a21d9e05a89735c4bc5cfbca5c89f9cf0b76",
+  "cert.Qwen4Own.lean": "c9f97aa08e5cfdac9ea4321e6bf2f249b93e91dcbd23a72b5561cac6bcd1c0a8",
+  "cert.Qwen4Agent.lean": "26d8a2a0c9f492bc2a55c74480cac0a863c6c699406553727ed54384b336d0aa",
+  "router": "ce0a1495724651584066dcc4fe3d578f7ffd7dad897fd122ae9c7f79d8c47b4a",
+  "engine_error": [
+   33,
+   0
+  ]
+ },
+ "replay_cross_isa_digest": "6a173dac9559ee9d625815a4db1c860f1f8536b78d5168d92672a1e800e6c7e2",
+ "results_files_sha256": {
+  "results/RESULTS.json": "17ff5bd0d19f2986af5bd46fe2bf1a4f2479f39f8c71d7265f4055974a914749",
+  "results/sessions.json": "5e510c142eee2a57d3cbc05a361fc4c2a11f495605c9948cd795222a860c690f",
+  "results/tables.md": "d503e00ea3eae7aac1e80ac305bbc7bca9d80643b3956d9bc72e2c284df1e501",
+  "results/pareto.svg": "40151876e47b7446b938b443cd902b61a9f0ba66e8c91da942a1408317fece31",
+  "results/use.svg": "5162f5ba46fb04c4a510cd7b5940f29901d8d949a118bd747ce867f7e55c5794",
+  "results/exact.svg": "0f0982e94711f024453e299e3f4fc37c5ada5ccb632f44eb3ceee1603072a93a"
+ },
+ "lean_use_modules": {
+  "OlmoeUse": {
+   "file": "lean/probe/MsrProbe/OlmoeUse.lean",
+   "sha256": "4e6964a6d40cfb2a5c211dc631b52333c5ad24797c76c072c245ea97e5e55a29",
+   "units": 1024,
+   "trivia_total": 17179868667,
+   "core_total": 17179868671,
+   "floor_4": {
+    "tau": 4294967166,
+    "least": 1000911241,
+    "p": 976,
+    "q": 323,
+    "g": 410385023864,
+    "pct": 5.8261
+   },
+   "floor_2": {
+    "tau": 8589934333,
+    "least": 2897800978,
+    "p": 1164,
+    "q": 655,
+    "g": 2253366649765,
+    "pct": 16.8674
+   }
+  },
+  "Qwen4Use": {
+   "file": "lean/probe/MsrProbe/Qwen4Use.lean",
+   "sha256": "79772300f5d11e760ece8202e9b06e8fd0bc65adb9905b715d70e0cea29e6ebc",
+   "units": 10240,
+   "trivia_total": 42949669345,
+   "core_total": 42949667983,
+   "floor_4": {
+    "tau": 10737417336,
+    "least": 1462332502,
+    "p": 3863,
+    "q": 752,
+    "g": 2425547383324,
+    "pct": 3.4048
+   },
+   "floor_2": {
+    "tau": 21474834672,
+    "least": 4200206417,
+    "p": 2579,
+    "q": 856,
+    "g": 7550126131999,
+    "pct": 9.7794
+   }
+  },
+  "Qwen35Use": {
+   "file": "lean/probe/MsrProbe/Qwen35Use.lean",
+   "sha256": "978764af3f8cef71d9ee157de163b5cd72cb4016d9965face3baaf5aff8cee27",
+   "units": 147456,
+   "trivia_total": 25769729950,
+   "core_total": 25769729889,
+   "floor_2": {
+    "tau": 12884864975,
+    "least": 10178705019,
+    "p": 1011,
+    "q": 989,
+    "g": 2452460686999,
+    "pct": 39.4987
+   }
+  }
+ },
+ "glimmer_python_exact_floor": {
+  "evaluation_tier": "exact_integer_python_replay_not_lean",
+  "units": 1038336,
+  "floor_4_pct": 16.567,
+  "floor_2_pct": 39.2083,
+  "same_mix_with_lookups_pct": 39.2083,
+  "same_mix_without_lookups_pct": 37.4699
+ },
+ "headline_metrics": {
+  "qwen4_trivia1_recalled": "51/100",
+  "qwen4_trivia1_credits": "4/40",
+  "qwen4_trivia1_capitals": "31/33",
+  "qwen4_trivia1_lookup": "40/40",
+  "qwen4_trivia1_toolcall": "9/9",
+  "qwen4_trivia1_agent_changed_pct": 2.6,
+  "qwen4_trivia1_prose_changed_pct": 16.6,
+  "qwen4_trivia10_recalled": "8/100",
+  "qwen4_trivia10_agent_changed_pct": 9.0,
+  "qwen4_random10_agent_changed_pct": 7.7,
+  "qwen4_skill10_agent_changed_pct": 17.2,
+  "glimmer_trivia1_recalled": "27/58",
+  "glimmer_trivia1_credits": "0/20",
+  "glimmer_trivia1_capitals": "22/24",
+  "glimmer_trivia1_lookup": "40/40",
+  "glimmer_trivia1_toolcall": "10/10",
+  "glimmer_trivia1_agent_changed_pct": 4.6,
+  "glimmer_trivia1_prose_changed_pct": 9.8,
+  "glimmer_trivia10_recalled": "5/58",
+  "glimmer_trivia10_agent_changed_pct": 13.0,
+  "glimmer_random10_agent_changed_pct": 9.1,
+  "qwen4_common_cut_experts": 611,
+  "qwen4_common_cut_texts_exact": "60/60",
+  "qwen4_agent_session_tokens": 16573,
+  "qwen4_agent_cut_session_touched_tokens": 15769,
+  "qwen4_agent_cut_session_touched_pct": 95.1,
+  "qwen4_margin_0p5_session_touched_pct": 42.0,
+  "qwen4_bf16_ties_choices": 479920,
+  "qwen4_bf16_ties_count": 158438,
+  "qwen4_binary32_ties_count": 2,
+  "qwen4_loads_50pct_belady": 7.72,
+  "qwen4_loads_50pct_lru": 19.92,
+  "qwen4_loads_50pct_fixed": 48.31,
+  "prefix_bug_recount": [
+   33,
+   0
+  ]
+ }
+}

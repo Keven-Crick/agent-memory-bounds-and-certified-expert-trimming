@@ -1,0 +1,25 @@
+{
+ "package": "agent-memory-bounds-and-certified-expert-trimming-trim",
+ "part": "fresh",
+ "isa": "aarch64",
+ "tar_sha256": "327ea39074b9c1a8049d04b36932e4b8a0ef5a29a4436d88e462619cccb6baff",
+ "verdict": "PASS",
+ "complete": true,
+ "steps": {
+  "build": {
+   "rc": 0,
+   "wall_s": 11.46
+  },
+  "leanchecker --fresh": {
+   "rc": 0,
+   "wall_s": 71.69
+  }
+ },
+ "digest_of": {
+  "fresh": "MsrTrim",
+  "init": "b169f478e14243e0acc14d96a55f381b4b7627a1ee1d30266666311c75602c5c"
+ },
+ "files": 24,
+ "cross_isa_digest": "c59f962ba2cc10595df331502a6330bc9eb4eb376a006aee0802fe0faf250253",
+ "wall_s": 83.8
+}

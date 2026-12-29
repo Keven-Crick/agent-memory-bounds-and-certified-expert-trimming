@@ -1,0 +1,836 @@
+{
+ "package": "agent-memory-bounds-and-certified-expert-trimming-probe-v1.0.0",
+ "part": "check_fresh",
+ "isa": "aarch64",
+ "tar_sha256": "20b764ef6c24cfc22be41af95e99ceb618703de95e00f55e0b6bece22f14a2f4",
+ "verdict": "PASS",
+ "complete": true,
+ "steps": {
+  "build": {
+   "rc": 0,
+   "wall_s": 101.01
+  },
+  "axioms": {
+   "rc": 0,
+   "wall_s": 0.35
+  },
+  "leanchecker_fresh_audit": {
+   "rc": 0,
+   "wall_s": 97.67
+  },
+  "nanoda": {
+   "rc": 0,
+   "wall_s": 19.07
+  }
+ },
+ "digest_of": {
+  "init": "b169f478e14243e0acc14d96a55f381b4b7627a1ee1d30266666311c75602c5c",
+  "fresh": "Audit",
+  "qwen4use_sha256": "79772300f5d11e760ece8202e9b06e8fd0bc65adb9905b715d70e0cea29e6ebc",
+  "axioms": {
+   "CertEdit.tMulVec_span": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.nullspace_invariance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.edited_eq_on_span": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.orthogonal_of_invariance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.tMulVec_split": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.coeff_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.perturbation_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.coeff_quantized": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.ofInt_zero": [],
+   "CertEdit.ofInt_one": [],
+   "CertEdit.ofInt_add": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.ofInt_sub": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.ofInt_neg": [],
+   "CertEdit.ofInt_mul": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.ofInt_nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.ofInt_pos": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.ofInt_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.ofInt_lt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.Near.nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.Near.zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.Near.mono": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.Near.add": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.Near.sub": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.Near.neg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.Near.mul": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.Near.ofInt_natAbs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.le_of_mul_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.mul_self_nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.Near.of_sq_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.mul_self_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.greedy_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.greedy_eq_of_top1": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.cauchy_schwarz": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.NormLe.nonneg": [],
+   "CertEdit.NormLe.mono": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.NormLe.congr": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.NormLe.dot_near": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.NormLe.add": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.NormLe.mulVec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.NormLe.tMulVec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.NormLe.gram": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.sumTo_congr": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.sumTo_eq_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.sumTo_add": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.sumTo_sub": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.sumTo_mul_left": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.sumTo_mul_right": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.sumTo_comm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.dot_comm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.dot_add_right": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.dot_sub_right": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.dot_sub_left": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.dot_smul_right": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.lowRank_apply": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.dot_mulVec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.sumTo_nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.sumTo_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.sumTo_near": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.dot_self_nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.frobSq_nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.logit_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.top1_logit_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.score_drift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.top1_preserved": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.top1_preserved_pairwise": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.score_patched": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.top1_reduced": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "CertEdit.edited_top1": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.choice_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.collateral": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.byRatio_attains": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.byRatio_best": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.taken_append": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.gain_append": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.gainOf_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.gainRow_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.gainAll_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.floor_of_gain": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.OlmoeOwn.all_ok": [
+    "Classical.choice",
+    "propext"
+   ],
+   "MsrProbe.OlmoeUse.floor_4": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.OlmoeUse.floor_2": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.OlmoeUse.total": [
+    "Classical.choice",
+    "propext"
+   ],
+   "MsrProbe.pow_step": [
+    "propext"
+   ],
+   "MsrProbe.dig_lt": [],
+   "MsrProbe.val_lt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.dig_val": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.val_dig": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.val_congr": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.val_add": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.dig_shift": [
+    "propext"
+   ],
+   "MsrProbe.top_bit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.clear_of_and": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.set_of_and": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.less_of_guard": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.below_of_add": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.Qwen35Use.floor_2": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.Qwen4Agent.all_ok": [
+    "Classical.choice",
+    "propext"
+   ],
+   "MsrProbe.Qwen4Agent.in_range": [
+    "Classical.choice",
+    "propext"
+   ],
+   "MsrProbe.Qwen4Own.all_ok": [
+    "Classical.choice",
+    "propext"
+   ],
+   "MsrProbe.Qwen4Own.in_range": [
+    "Classical.choice",
+    "propext"
+   ],
+   "MsrProbe.Qwen4Use.floor_4": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.Qwen4Use.floor_2": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.Qwen4Use.total": [
+    "Classical.choice",
+    "propext"
+   ],
+   "MsrProbe.limits_eq": [],
+   "MsrProbe.bars_eq": [],
+   "MsrProbe.rangeOk_spec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.Strip.range_spec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.Nearest.mono": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.Nearest.limit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.Strip.Keeps.rounded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.nearest_multiple": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.Text.exact_rounded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.tops_eq": [],
+   "MsrProbe.ones_eq": [],
+   "MsrProbe.pairs_eq": [],
+   "MsrProbe.lasts_eq": [],
+   "MsrProbe.val_mul": [
+    "propext"
+   ],
+   "MsrProbe.lt_of_shift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.dig_high": [
+    "propext"
+   ],
+   "MsrProbe.blockOk_spec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.Strip.ok_spec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.Strip.excluded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.Text.exact": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.Text.exact_deleted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.route_eq_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.route_renumbered": [
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.route_moved_up": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.differ": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.Best.unique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.countP_set": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.Best.exchange": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.every_choice_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.choice_after_edit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.Net.exact": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.sumTo_div": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.renormalized": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrProbe.drift": [],
+   "MsrTrim.length_fields": [
+    "propext"
+   ],
+   "MsrTrim.cellsOk_spec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.le_of_increasing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.length_le_countP": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.le_foldr_max": [
+    "propext"
+   ],
+   "MsrTrim.getD_mem": [
+    "Classical.choice",
+    "propext"
+   ],
+   "MsrTrim.getD_take": [
+    "Classical.choice",
+    "propext"
+   ],
+   "MsrTrim.getD_drop": [
+    "Classical.choice",
+    "propext"
+   ],
+   "MsrTrim.Sheet.excluded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.untouched_of_sheets": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.Moe.run_prefix": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.Moe.run_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.Moe.run_deleted": [
+    "propext"
+   ],
+   "MsrTrim.Moe.generation_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.touched_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.countP_lt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.rank_whole": [
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.rank_le_whole": [
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.no_cut_before": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.rank_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.route_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.route_ne": [
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.not_cut_of_mem": [
+    "propext"
+   ],
+   "MsrTrim.le_rank_of_dominators": [
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.better_isOrder": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.ball_zero": [],
+   "MsrTrim.ball_mono": [],
+   "MsrTrim.countP_or_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.sum_special": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.length_worlds": [
+    "propext"
+   ],
+   "MsrTrim.count_ball_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.recall_count_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.Knows.lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.wrong_self": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.knows_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.size_append": [
+    "propext"
+   ],
+   "MsrTrim.size_replicate": [],
+   "MsrTrim.bits_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.ball_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.errors_save_little": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "MsrTrim.share_of_worlds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "nanoda": 5747
+ },
+ "files": 28,
+ "theorems": 178,
+ "leanchecker_fresh_pass": true,
+ "nanoda_ran": true,
+ "nanoda_declarations": 5747,
+ "cross_isa_digest": "f8d54768a0e3713aee6775b3209579c1428ec04f5e7445c1709c5029ec4eadeb",
+ "wall_s": 238.6
+}
